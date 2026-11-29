@@ -8654,6 +8654,540 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{minutes} phút'**
   String uiDurationMinutes(int minutes);
+
+  /// No description provided for @uiCheckPendingRequestResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra kết quả'**
+  String get uiCheckPendingRequestResult;
+
+  /// No description provided for @uiRequestStillProcessingTryAgainLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Yêu cầu vẫn đang được xử lý. Bạn có thể kiểm tra lại sau giây lát.'**
+  String get uiRequestStillProcessingTryAgainLater;
+
+  /// No description provided for @uiPreviousRequestDidNotCompleteRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Yêu cầu trước chưa hoàn tất. Bạn có thể gửi lại câu hỏi.'**
+  String get uiPreviousRequestDidNotCompleteRetry;
+
+  /// No description provided for @uiRoundTripSuggestions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý chuyến xe khứ hồi'**
+  String get uiRoundTripSuggestions;
+
+  /// No description provided for @uiSelectConversationToTransferAiSummary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn hoặc mở hội thoại với nhà xe để chuyển tiếp nội dung từ Trợ lý AI.'**
+  String get uiSelectConversationToTransferAiSummary;
+
+  /// No description provided for @uiOpenedSupportChatWithoutAiSummary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã mở chat với nhà xe nhưng chưa chuyển được tóm tắt từ Trợ lý AI.'**
+  String get uiOpenedSupportChatWithoutAiSummary;
+
+  /// No description provided for @uiUnableToLoadOutboundTripsTryAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được chuyến đi. Vui lòng thử lại.'**
+  String get uiUnableToLoadOutboundTripsTryAgain;
+
+  /// No description provided for @uiUnableToLoadReturnTripsTryAgain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được chuyến về. Vui lòng thử lại.'**
+  String get uiUnableToLoadReturnTripsTryAgain;
+
+  /// No description provided for @uiOutboundLegNotReadyOrHoldExpired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chặng đi chưa sẵn sàng hoặc giữ chỗ đã hết hạn. Đơn đã tạo được giữ nguyên.'**
+  String get uiOutboundLegNotReadyOrHoldExpired;
+
+  /// No description provided for @uiReturnLegNotReadyOrHoldExpired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chặng về chưa sẵn sàng hoặc giữ chỗ đã hết hạn. Đơn đã tạo được giữ nguyên.'**
+  String get uiReturnLegNotReadyOrHoldExpired;
+
+  /// No description provided for @uiOutboundLegUnverifiedExistingBookingKept.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xác minh được chặng đi. Đơn đã có được giữ nguyên.'**
+  String get uiOutboundLegUnverifiedExistingBookingKept;
+
+  /// No description provided for @uiReturnLegUnverifiedExistingBookingKept.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xác minh được chặng về. Đơn đã có được giữ nguyên.'**
+  String get uiReturnLegUnverifiedExistingBookingKept;
+
+  /// No description provided for @uiLuggageStatusChangedRefreshAndConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạng thái hành lý đã thay đổi. Vui lòng tải lại thông tin và xác nhận.'**
+  String get uiLuggageStatusChangedRefreshAndConfirm;
+
+  /// No description provided for @uiReviewDeleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa đánh giá.'**
+  String get uiReviewDeleted;
+
+  /// No description provided for @uiReviewEditingPeriodExpired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hết thời hạn chỉnh sửa đánh giá.'**
+  String get uiReviewEditingPeriodExpired;
+
+  /// No description provided for @uiReviewUpdated.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã cập nhật đánh giá.'**
+  String get uiReviewUpdated;
+
+  /// No description provided for @uiReviewChangesUnconfirmedRefreshBeforeRetrying.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xác nhận được thay đổi. Hãy tải lại đánh giá trước khi thử lại.'**
+  String get uiReviewChangesUnconfirmedRefreshBeforeRetrying;
+
+  /// No description provided for @uiTicketToReviewNotFound.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy vé để đánh giá.'**
+  String get uiTicketToReviewNotFound;
+
+  /// No description provided for @uiYouHaveAlreadyReviewedThisTrip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã đánh giá chuyến đi này rồi.'**
+  String get uiYouHaveAlreadyReviewedThisTrip;
+
+  /// No description provided for @uiDemoReviewRecordedLocally.
+  ///
+  /// In vi, this message translates to:
+  /// **'[Demo] Đánh giá đã được ghi nhận cục bộ (chế độ thử nghiệm).'**
+  String get uiDemoReviewRecordedLocally;
+
+  /// No description provided for @uiUnableToIdentifyValidTripToSubmitReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể xác định mã chuyến đi hợp lệ để gửi đánh giá.'**
+  String get uiUnableToIdentifyValidTripToSubmitReview;
+
+  /// No description provided for @uiReviewSubmitted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gửi đánh giá.'**
+  String get uiReviewSubmitted;
+
+  /// No description provided for @uiReviewSubmissionUnconfirmedRefreshBeforeResubmitting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xác nhận được đánh giá. Hãy tải lại trước khi gửi lại.'**
+  String get uiReviewSubmissionUnconfirmedRefreshBeforeResubmitting;
+
+  /// No description provided for @uiTicketStatusChangedRefreshDetails.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạng thái vé đã thay đổi. Vui lòng cập nhật thông tin vé.'**
+  String get uiTicketStatusChangedRefreshDetails;
+
+  /// No description provided for @uiReturnedTicketDetailsIncomplete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông tin vé trả về không đầy đủ.'**
+  String get uiReturnedTicketDetailsIncomplete;
+
+  /// No description provided for @uiTicketStatusUnsupportedContactOperator.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạng thái vé chưa được hỗ trợ. Vui lòng liên hệ nhà xe.'**
+  String get uiTicketStatusUnsupportedContactOperator;
+
+  /// No description provided for @uiTicketCancellationStatusNotSynced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trạng thái hủy vé chưa được đồng bộ.'**
+  String get uiTicketCancellationStatusNotSynced;
+
+  /// No description provided for @uiTicketCancellationResponseMismatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phản hồi hủy vé không khớp.'**
+  String get uiTicketCancellationResponseMismatch;
+
+  /// No description provided for @uiCancellationRequestUnconfirmedCheckStatusAndFee.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xác nhận được yêu cầu hủy. Hãy kiểm tra trạng thái vé và mức phí mới trước khi thử lại.'**
+  String get uiCancellationRequestUnconfirmedCheckStatusAndFee;
+
+  /// No description provided for @uiAttachedLuggagePackageCancelledSuffix.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói hành lý gửi kèm đã được hủy.'**
+  String get uiAttachedLuggagePackageCancelledSuffix;
+
+  /// No description provided for @uiAccompanyingLuggageCancelled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói hành lý đi kèm của đơn này đã được hủy.'**
+  String get uiAccompanyingLuggageCancelled;
+
+  /// No description provided for @uiLastActiveTicketCargoAutoCancelWarning.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây là vé còn hiệu lực cuối cùng của đơn. Khi xác nhận hủy vé, toàn bộ gói hành lý đi kèm (Mới tạo) sẽ tự động bị hủy (Đã hủy) cùng với vé.'**
+  String get uiLastActiveTicketCargoAutoCancelWarning;
+
+  /// No description provided for @uiOtherActiveTicketsSelectCargoItemsHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đơn vẫn còn vé hiệu lực khác. Bạn có thể chọn các kiện hành lý muốn hủy kèm lượt này (hoặc bỏ trống để giữ nguyên hành lý):'**
+  String get uiOtherActiveTicketsSelectCargoItemsHint;
+
+  /// No description provided for @uiCargoItemSelectionUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa thể chọn hủy lẻ từng kiện hành lý cho đơn này. Vui lòng liên hệ hỗ trợ nếu cần điều chỉnh.'**
+  String get uiCargoItemSelectionUnavailable;
+
+  /// No description provided for @uiCargoBeyondNewCannotCancelOnline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói hành lý đi kèm đã qua trạng thái Mới tạo nên không thể hủy trực tuyến.'**
+  String get uiCargoBeyondNewCannotCancelOnline;
+
+  /// No description provided for @uiAttachedLuggageFeeLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cước hành lý đi kèm:'**
+  String get uiAttachedLuggageFeeLabel;
+
+  /// No description provided for @uiWillCancelWithTicket.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sẽ hủy kèm vé'**
+  String get uiWillCancelWithTicket;
+
+  /// No description provided for @uiUnableToLoadTicketsWithReason.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể tải danh sách vé: {p0}'**
+  String uiUnableToLoadTicketsWithReason(Object p0);
+
+  /// No description provided for @uiBookingSuccessfulTicketCodeSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt vé thành công! Mã vé {p0} đã được lưu.'**
+  String uiBookingSuccessfulTicketCodeSaved(Object p0);
+
+  /// No description provided for @uiSelectedLuggageItemsCancelledSuffix.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hủy {p0} kiện hành lý đã chọn.'**
+  String uiSelectedLuggageItemsCancelledSuffix(Object p0);
+
+  /// No description provided for @uiTicketCancelledSuccessWithRefund.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy vé {p0} thành công. Số tiền dự kiến hoàn: {p1} đ. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.{p2}'**
+  String uiTicketCancelledSuccessWithRefund(Object p0, Object p1, Object p2);
+
+  /// No description provided for @uiTicketCancelledSuccess.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy vé {p0} thành công. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.{p1}'**
+  String uiTicketCancelledSuccess(Object p0, Object p1);
+
+  /// No description provided for @uiDemoTicketCancelledSuccessWithRefund.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy vé {p0} thành công. Số tiền dự kiến hoàn: {p1} đ. Vui lòng liên hệ hỗ trợ để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.'**
+  String uiDemoTicketCancelledSuccessWithRefund(Object p0, Object p1);
+
+  /// No description provided for @uiDemoTicketCancellationSubmitted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Yêu cầu hủy vé {p0} đã được tiếp nhận. Vui lòng liên hệ hỗ trợ để yêu cầu hoàn tiền sau khi vé được xác nhận hủy; hệ thống không hoàn tiền online.'**
+  String uiDemoTicketCancellationSubmitted(Object p0);
+
+  /// No description provided for @uiUnableToCancelTicketWithReason.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể hủy vé: {p0}'**
+  String uiUnableToCancelTicketWithReason(Object p0);
+
+  /// No description provided for @uiThankYouForReviewingOperatorTrip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cảm ơn bạn đã gửi đánh giá cho chuyến đi của nhà xe {p0}!'**
+  String uiThankYouForReviewingOperatorTrip(Object p0);
+
+  /// No description provided for @uiUnableToLoadTicketDetailsCheckCodePhone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể tải thông tin vé. Vui lòng kiểm tra mã vé, số điện thoại và thử lại. ({p0})'**
+  String uiUnableToLoadTicketDetailsCheckCodePhone(Object p0);
+
+  /// No description provided for @uiGuestTicketCancellationConfirmed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Yêu cầu hủy vé đã được xác nhận. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.{p0}'**
+  String uiGuestTicketCancellationConfirmed(Object p0);
+
+  /// No description provided for @uiSelectedCargoItemsCountToCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chọn hủy {p0} kiện hành lý cùng với vé.'**
+  String uiSelectedCargoItemsCountToCancel(Object p0);
+
+  /// No description provided for @uiShipmentInvalidDetails.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông tin gửi hàng chưa hợp lệ.'**
+  String get uiShipmentInvalidDetails;
+
+  /// No description provided for @uiEnterShipmentItemName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập tên hàng hóa.'**
+  String get uiEnterShipmentItemName;
+
+  /// No description provided for @uiSelectShipmentItemCategory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn loại hàng hóa.'**
+  String get uiSelectShipmentItemCategory;
+
+  /// No description provided for @uiShipmentQuantityMustBePositive.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số lượng phải là số nguyên dương.'**
+  String get uiShipmentQuantityMustBePositive;
+
+  /// No description provided for @uiShipmentItemWeightMin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khối lượng mỗi kiện phải từ 0,1 kg.'**
+  String get uiShipmentItemWeightMin;
+
+  /// No description provided for @uiShipmentItemDimensionsRule.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập đủ ba kích thước dương hoặc để trống cả ba.'**
+  String get uiShipmentItemDimensionsRule;
+
+  /// No description provided for @uiSelectShipmentRouteAndOperator.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn tuyến và nhà xe.'**
+  String get uiSelectShipmentRouteAndOperator;
+
+  /// No description provided for @uiShipmentSendDateFormat.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày gửi phải theo DD-MM-YYYY.'**
+  String get uiShipmentSendDateFormat;
+
+  /// No description provided for @uiSelectShipmentSenderPoint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn điểm gửi.'**
+  String get uiSelectShipmentSenderPoint;
+
+  /// No description provided for @uiSelectShipmentReceiverPoint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn điểm nhận.'**
+  String get uiSelectShipmentReceiverPoint;
+
+  /// No description provided for @uiEnterShipmentSenderName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập họ tên người gửi.'**
+  String get uiEnterShipmentSenderName;
+
+  /// No description provided for @uiEnterShipmentReceiverName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập họ tên người nhận.'**
+  String get uiEnterShipmentReceiverName;
+
+  /// No description provided for @uiInvalidEmailAddress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email không hợp lệ.'**
+  String get uiInvalidEmailAddress;
+
+  /// No description provided for @uiReceiverCccdDigitsRule.
+  ///
+  /// In vi, this message translates to:
+  /// **'CCCD/CMND gồm 9 hoặc 12 chữ số.'**
+  String get uiReceiverCccdDigitsRule;
+
+  /// No description provided for @uiAddAtLeastOneShipmentItem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm ít nhất một kiện hàng.'**
+  String get uiAddAtLeastOneShipmentItem;
+
+  /// No description provided for @uiStandaloneShipmentCounterOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi hàng độc lập chỉ thanh toán tại bến.'**
+  String get uiStandaloneShipmentCounterOnly;
+
+  /// No description provided for @uiShipmentCreationUnconfirmedShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xác minh kết quả tạo đơn; không gửi lại yêu cầu.'**
+  String get uiShipmentCreationUnconfirmedShort;
+
+  /// No description provided for @uiShipmentCancellationUnconfirmedShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xác nhận kết quả hủy đơn gửi hàng.'**
+  String get uiShipmentCancellationUnconfirmedShort;
+
+  /// No description provided for @uiSelectShipmentItemsToCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn kiện hàng cần hủy'**
+  String get uiSelectShipmentItemsToCancel;
+
+  /// No description provided for @uiPartialOrFullShipmentCancelHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một số kiện để hủy lẻ, hoặc chọn tất cả để hủy toàn bộ đơn.'**
+  String get uiPartialOrFullShipmentCancelHint;
+
+  /// No description provided for @uiSelectAtLeastOneItemToCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ít nhất một kiện hàng để hủy.'**
+  String get uiSelectAtLeastOneItemToCancel;
+
+  /// No description provided for @uiWillCancelEntireShipment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sẽ hủy toàn bộ vận đơn.'**
+  String get uiWillCancelEntireShipment;
+
+  /// No description provided for @uiPartialCancelSelectedSummary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy {p0} kiện đã chọn; giữ lại {p1} kiện và tính lại cước.'**
+  String uiPartialCancelSelectedSummary(Object p0, Object p1);
+
+  /// No description provided for @uiPartialShipmentCancelledSummary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hủy {p0} kiện hàng. Còn lại {p1} kiện — Tổng cước mới: {p2}.'**
+  String uiPartialShipmentCancelledSummary(Object p0, Object p1, Object p2);
+
+  /// No description provided for @uiInvalidShipmentCancelSelection.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách kiện hàng cần hủy không hợp lệ.'**
+  String get uiInvalidShipmentCancelSelection;
+
+  /// No description provided for @uiHeight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cao'**
+  String get uiHeight;
+
+  /// No description provided for @uiNextPage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trang sau'**
+  String get uiNextPage;
+
+  /// No description provided for @uiPageOfTotal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trang {p0} / {p1}'**
+  String uiPageOfTotal(Object p0, Object p1);
+
+  /// No description provided for @uiExampleSenderPhone.
+  ///
+  /// In vi, this message translates to:
+  /// **'VD: 0901234567'**
+  String get uiExampleSenderPhone;
+
+  /// No description provided for @uiExampleReceiverPhone.
+  ///
+  /// In vi, this message translates to:
+  /// **'VD: 0907654321'**
+  String get uiExampleReceiverPhone;
+
+  /// No description provided for @uiExampleEmail.
+  ///
+  /// In vi, this message translates to:
+  /// **'VD: email@example.com'**
+  String get uiExampleEmail;
+
+  /// No description provided for @uiExampleWeight5.
+  ///
+  /// In vi, this message translates to:
+  /// **'VD: 5'**
+  String get uiExampleWeight5;
+
+  /// No description provided for @uiExampleWaybillCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'VD: WAY-123456'**
+  String get uiExampleWaybillCode;
+
+  /// No description provided for @uiNationalIdWithValue.
+  ///
+  /// In vi, this message translates to:
+  /// **'CCCD: {p0}'**
+  String uiNationalIdWithValue(Object p0);
+
+  /// No description provided for @uiCancellationUnavailableWithin2Hours30Minutes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể hủy vé vì chuyến xe khởi hành trong vòng dưới 2 giờ 30 phút (theo quy định tối thiểu nhà xe)! Vui lòng liên hệ tổng đài để được trợ giúp.'**
+  String get uiCancellationUnavailableWithin2Hours30Minutes;
+
+  /// No description provided for @uiRatingOutOf5Stars.
+  ///
+  /// In vi, this message translates to:
+  /// **'{p0}/5 sao'**
+  String uiRatingOutOf5Stars(Object p0);
+
+  /// No description provided for @uiSingleStar.
+  ///
+  /// In vi, this message translates to:
+  /// **'1 sao'**
+  String get uiSingleStar;
+
+  /// No description provided for @uiMultipleStars.
+  ///
+  /// In vi, this message translates to:
+  /// **'{p0} sao'**
+  String uiMultipleStars(Object p0);
+
+  /// No description provided for @uiHeightCm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cao (cm)'**
+  String get uiHeightCm;
+
+  /// No description provided for @uiSelectPickUpPoint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn điểm đón'**
+  String get uiSelectPickUpPoint;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/core/network/api_config.dart';
 import 'package:vexgo_app/core/network/token_storage.dart';
 import 'package:vexgo_app/core/network/api_exceptions.dart';
@@ -70,10 +71,11 @@ class TicketReadCubit extends Cubit<TicketReadState> {
             state.ticket?.status != TicketStatus.cancelled) {
           _request++;
           emit(
-            const TicketReadState(
+            TicketReadState(
               TicketReadStatus.failure,
-              error:
-                  'Trạng thái vé đã thay đổi. Vui lòng cập nhật thông tin vé.',
+              error: LocaleController
+                  .strings
+                  .uiTicketStatusChangedRefreshDetails,
             ),
           );
         }
@@ -92,9 +94,11 @@ class TicketReadCubit extends Cubit<TicketReadState> {
     _retry = null;
     _lookupPhone = null;
     emit(
-      const TicketReadState(
+      TicketReadState(
         TicketReadStatus.invalidated,
-        error: 'Phiên đã thay đổi. Vui lòng mở lại thông tin vé.',
+        error: LocaleController
+            .strings
+            .uiYourSessionHasChangedOpenTicketDetailsAgain,
       ),
     );
   }
@@ -154,17 +158,21 @@ class TicketReadCubit extends Cubit<TicketReadState> {
           ticket.ticketCode != _expectedCode ||
           (_expectedId != null && ticket.id != _expectedId) ||
           (!ApiConfig.isDemoMode && !ticket.hasFullDetails)) {
-        throw StateError('Thông tin vé trả về không đầy đủ.');
+        throw StateError(
+          LocaleController.strings.uiReturnedTicketDetailsIncomplete,
+        );
       }
       if (!ApiConfig.isDemoMode &&
           TicketModel.parseSupportedStatus(ticket.rawStatus) == null) {
         throw StateError(
-          'Trạng thái vé chưa được hỗ trợ. Vui lòng liên hệ nhà xe.',
+          LocaleController.strings.uiTicketStatusUnsupportedContactOperator,
         );
       }
       if (ticket.id == _cancelledTicketId &&
           ticket.status != TicketStatus.cancelled) {
-        throw StateError('Trạng thái hủy vé chưa được đồng bộ.');
+        throw StateError(
+          LocaleController.strings.uiTicketCancellationStatusNotSynced,
+        );
       }
       if (ticket.status == TicketStatus.cancelled) {
         _uncertainCancellationCodes.remove(ticket.ticketCode);
@@ -186,8 +194,9 @@ class TicketReadCubit extends Cubit<TicketReadState> {
       emit(
         TicketReadState(
           TicketReadStatus.failure,
-          error:
-              'Không thể tải thông tin vé. Vui lòng kiểm tra mã vé, số điện thoại và thử lại. ($error)',
+          error: LocaleController.strings.uiUnableToLoadTicketDetailsCheckCodePhone(
+            '$error',
+          ),
           cancellationUncertain: _uncertainCancellation,
         ),
       );
@@ -199,6 +208,8 @@ class TicketReadCubit extends Cubit<TicketReadState> {
   Future<void> cancelTicket({
     required TicketModel quotedTicket,
     required String reason,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   }) async {
     if (_mutationInFlight || isClosed || _uncertainCancellation) return;
     if (!_isCurrent) {
@@ -229,19 +240,31 @@ class TicketReadCubit extends Cubit<TicketReadState> {
     emit(const TicketReadState(TicketReadStatus.cancelling));
     String? errorMessage;
     var accepted = false;
+    CargoCancellationResult? cargoCancellation;
     try {
       final response = await owner.bookingRepository.cancelTicket(
         ticketCode: quotedTicket.ticketCode,
         phoneNumber: phone,
         expectedCancelFeeRate: quote.cancelFeeRate,
         reason: reason,
+        ticketCodes: ticketCodes,
+        cargoItemIds: cargoItemIds,
       );
       final payload = response['data'] is Map<String, dynamic>
           ? response['data'] as Map<String, dynamic>
           : response;
-      if (!confirmsCancellation(payload, quotedTicket)) {
-        throw const FormatException('Phản hồi hủy vé không khớp.');
+      if (!confirmsCancellation(
+        payload,
+        quotedTicket,
+        expectedTicketCodes: ticketCodes,
+      )) {
+        throw FormatException(
+          LocaleController.strings.uiTicketCancellationResponseMismatch,
+        );
       }
+      cargoCancellation = CargoCancellationResult.tryParse(
+        payload['cargoCancellation'],
+      );
       accepted = true;
     } catch (error) {
       if (error is ApiException &&
@@ -252,8 +275,22 @@ class TicketReadCubit extends Cubit<TicketReadState> {
       }
       // Includes an expired quote or unknown POST result. Never retry POST
       // automatically: reconcile by a public lookup and ask for confirmation.
-      errorMessage =
-          'Chưa xác nhận được yêu cầu hủy. Hãy kiểm tra trạng thái vé và mức phí mới trước khi thử lại.';
+      if (error is ApiException &&
+          error.errorCode == 'TICKET_CANCELLATION_ACTIVE_SHIPMENT') {
+        errorMessage = LocaleController
+            .strings
+            .uiThisBookingHasAnActiveAccompanyingShipmentContact;
+      } else if (error is ApiException &&
+          (error.errorCode == 'CARGO_SELECTION_NOT_APPLICABLE' ||
+              error.errorCode == 'CONCURRENT_STATUS_UPDATE')) {
+        errorMessage = error.message.trim().isNotEmpty
+            ? error.message.trim()
+            : LocaleController.strings.uiLuggageStatusChangedRefreshAndConfirm;
+      } else {
+        errorMessage = LocaleController
+            .strings
+            .uiCancellationRequestUnconfirmedCheckStatusAndFee;
+      }
     }
     try {
       if (isClosed || request != _request) return;
@@ -269,6 +306,14 @@ class TicketReadCubit extends Cubit<TicketReadState> {
         return;
       }
       final cancelled = state.ticket?.status == TicketStatus.cancelled;
+      final strings = LocaleController.strings;
+      final cargoSuffix = cargoCancellation == null
+          ? ''
+          : cargoCancellation.isFullyCancelled
+          ? ' ${strings.uiAttachedLuggagePackageCancelledSuffix}'
+          : cargoCancellation.cancelledItemIds.isNotEmpty
+          ? ' ${strings.uiSelectedLuggageItemsCancelledSuffix(cargoCancellation.cancelledItemIds.length)}'
+          : '';
       emit(
         TicketReadState(
           state.status,
@@ -276,7 +321,7 @@ class TicketReadCubit extends Cubit<TicketReadState> {
           error: cancelled ? null : errorMessage ?? state.error,
           cancellationUncertain: _uncertainCancellation,
           message: accepted || cancelled
-              ? 'Yêu cầu hủy vé đã được xác nhận. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.'
+              ? strings.uiGuestTicketCancellationConfirmed(cargoSuffix)
               : null,
         ),
       );

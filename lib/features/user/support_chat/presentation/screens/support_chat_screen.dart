@@ -6,7 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/design/discovery_theme.dart';
 import '../../../../../core/network/api_config.dart';
+import '../../../../../data/models/ai_chatbot_model.dart';
 import '../../../../../data/models/operator_model.dart';
+import '../../../../../data/models/support_chat_model.dart';
+import '../../../../../data/repositories/ai_chatbot_repository.dart';
 import '../../../profile/bloc/auth_bloc.dart';
 import '../../../profile/bloc/auth_state.dart';
 import '../../../profile/presentation/widgets/auth_modal_sheet.dart';
@@ -15,8 +18,32 @@ import '../widgets/support_chat_composer.dart';
 import '../widgets/support_chat_conversation_card.dart';
 import '../widgets/support_chat_message_bubble.dart';
 
+class SupportChatLaunchArgs {
+  final String? handoffSessionToken;
+  final int? companyId;
+  final String? clientNote;
+
+  const SupportChatLaunchArgs({
+    this.handoffSessionToken,
+    this.companyId,
+    this.clientNote,
+  });
+}
+
 class SupportChatScreen extends StatefulWidget {
-  const SupportChatScreen({super.key});
+  final String? handoffSessionToken;
+  final int? initialCompanyId;
+  final String? initialClientNote;
+  final AiChatbotRepository? aiChatbotRepository;
+
+  const SupportChatScreen({
+    super.key,
+    this.handoffSessionToken,
+    this.initialCompanyId,
+    this.initialClientNote,
+    this.aiChatbotRepository,
+  });
+
   @override
   State<SupportChatScreen> createState() => _SupportChatScreenState();
 }
@@ -35,10 +62,19 @@ class _SupportChatScreenState extends State<SupportChatScreen>
   int? _composerConversation;
   bool _choosing = false, _confirmClose = false;
   bool _restoreComposerFocus = false;
+  String? _pendingHandoffToken;
+  int? _pendingAutoOpenCompanyId;
+  bool _autoOpenScheduled = false;
+  bool _handingOff = false;
+  bool _handoffFailedNotice = false;
+  int? _authenticatedAccountForHandoff;
+  final Map<int, String> _handoffRequestIds = {};
 
   @override
   void initState() {
     super.initState();
+    _pendingHandoffToken = widget.handoffSessionToken;
+    _pendingAutoOpenCompanyId = widget.initialCompanyId;
     WidgetsBinding.instance.addObserver(this);
     _scroll.addListener(_queueVisibleRead);
   }
@@ -74,6 +110,96 @@ class _SupportChatScreenState extends State<SupportChatScreen>
     });
   }
 
+  AiChatbotRepository? _resolveAiChatbotRepository(BuildContext context) {
+    if (widget.aiChatbotRepository != null) {
+      return widget.aiChatbotRepository;
+    }
+    try {
+      return context.read<AiChatbotRepository>();
+    } catch (_) {
+      return RealAiChatbotRepository();
+    }
+  }
+
+  Future<void> _performHandoffIfNeeded(int companyId) async {
+    final token = _pendingHandoffToken;
+    final cubit = _cubit;
+    if (token == null || cubit == null || cubit.isClosed) return;
+    final session = cubit.state.session;
+    final aiRepo = _resolveAiChatbotRepository(context);
+    if (aiRepo == null) return;
+    final requestId = _handoffRequestIds.putIfAbsent(
+      companyId,
+      generateAiUuidV4,
+    );
+    try {
+      await aiRepo.handoff(
+        sessionToken: token,
+        nhaXeId: companyId,
+        requestId: requestId,
+        clientNote: widget.initialClientNote,
+      );
+      if (!mounted || cubit.isClosed || cubit.state.session != session) return;
+      _pendingHandoffToken = null;
+      _handoffRequestIds.remove(companyId);
+      _handoffFailedNotice = false;
+    } catch (_) {
+      if (!mounted || cubit.isClosed || cubit.state.session != session) return;
+      // Do not block opening support chat if AI handoff fails.
+      _handoffFailedNotice = true;
+    }
+  }
+
+  Future<void> _openCompanyWithHandoff(int companyId) async {
+    final cubit = _cubit;
+    if (cubit == null || cubit.isClosed || _handingOff) return;
+    final session = cubit.state.session;
+    if (session == null) return;
+    setState(() {
+      _handingOff = true;
+      _handoffFailedNotice = false;
+    });
+    try {
+      await _performHandoffIfNeeded(companyId);
+      if (!mounted || cubit.isClosed || cubit.state.session != session) return;
+      await cubit.start(companyId);
+      if (!mounted || cubit.isClosed || cubit.state.session != session) return;
+      if (cubit.state.selected != null) {
+        setState(() => _choosing = false);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _handingOff = false);
+      }
+    }
+  }
+
+  Future<void> _selectConversationWithHandoff(
+    ChatConversation conversation,
+  ) async {
+    final cubit = _cubit;
+    if (cubit == null || cubit.isClosed || _handingOff) return;
+    final session = cubit.state.session;
+    if (_pendingHandoffToken != null) {
+      setState(() {
+        _handingOff = true;
+        _handoffFailedNotice = false;
+      });
+      try {
+        await _performHandoffIfNeeded(conversation.companyId);
+        if (!mounted || cubit.isClosed || cubit.state.session != session) {
+          return;
+        }
+      } finally {
+        if (mounted) {
+          setState(() => _handingOff = false);
+        }
+      }
+    }
+    if (!mounted || cubit.isClosed || cubit.state.session != session) return;
+    await cubit.select(conversation);
+  }
+
   void _toggleCloseConfirmation() {
     if (_confirmClose) {
       _keepConversation();
@@ -93,10 +219,13 @@ class _SupportChatScreenState extends State<SupportChatScreen>
     _restoreComposerFocus = false;
     if (restoreFocus) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        final cubit = _cubit;
         if (mounted &&
+            cubit != null &&
+            !cubit.isClosed &&
             !_confirmClose &&
-            _cubit!.state.session == session &&
-            _cubit!.state.selected?.id == conversation) {
+            cubit.state.session == session &&
+            cubit.state.selected?.id == conversation) {
           _composerFocus.requestFocus();
         }
       });
@@ -112,6 +241,14 @@ class _SupportChatScreenState extends State<SupportChatScreen>
           (mediaQuery.size.height - mediaQuery.viewInsets.bottom < 260);
 
       if (!auth.isAuthenticated || ApiConfig.isDemoMode) {
+        if (!auth.isAuthenticated && _authenticatedAccountForHandoff != null) {
+          _pendingHandoffToken = null;
+          _pendingAutoOpenCompanyId = null;
+          _autoOpenScheduled = false;
+          _handoffFailedNotice = false;
+          _handoffRequestIds.clear();
+          _authenticatedAccountForHandoff = null;
+        }
         return Scaffold(
           backgroundColor: DiscoveryColors.background,
           appBar: AppBar(
@@ -195,11 +332,22 @@ class _SupportChatScreenState extends State<SupportChatScreen>
           ),
         );
       }
+      final currentAccountId = auth.user!.taiKhoanId;
+      if (_authenticatedAccountForHandoff == null) {
+        _authenticatedAccountForHandoff = currentAccountId;
+      } else if (_authenticatedAccountForHandoff != currentAccountId) {
+        _pendingHandoffToken = null;
+        _pendingAutoOpenCompanyId = null;
+        _autoOpenScheduled = false;
+        _handoffFailedNotice = false;
+        _handoffRequestIds.clear();
+        _authenticatedAccountForHandoff = currentAccountId;
+      }
       return BlocBuilder<SupportChatCubit, SupportChatState>(
         builder: (context, state) {
           final cubit = context.read<SupportChatCubit>();
           // A mounted route must never render a prior session's payload.
-          if (state.session != auth.user!.taiKhoanId.toString()) {
+          if (state.session != currentAccountId.toString()) {
             return Scaffold(
               backgroundColor: DiscoveryColors.background,
               appBar: AppBar(
@@ -228,6 +376,19 @@ class _SupportChatScreenState extends State<SupportChatScreen>
             _restoreComposerFocus = false;
           }
           final selected = state.selected;
+          if (_pendingAutoOpenCompanyId != null &&
+              !_autoOpenScheduled &&
+              !_handingOff &&
+              selected == null) {
+            _autoOpenScheduled = true;
+            final companyId = _pendingAutoOpenCompanyId!;
+            _pendingAutoOpenCompanyId = null;
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted && !cubit.isClosed) {
+                unawaited(_openCompanyWithHandoff(companyId));
+              }
+            });
+          }
           _queueVisibleRead();
           return PopScope(
             canPop: selected == null && !_choosing,
@@ -419,11 +580,88 @@ class _SupportChatScreenState extends State<SupportChatScreen>
                     if (state.loading ||
                         state.historyLoading ||
                         state.creating ||
-                        state.closing)
+                        state.closing ||
+                        _handingOff)
                       const LinearProgressIndicator(
                         minHeight: 2,
                         color: DiscoveryColors.primary,
                         backgroundColor: DiscoveryColors.primaryLight,
+                      ),
+                    if (_pendingHandoffToken != null && selected == null)
+                      Container(
+                        key: const Key('support-chat-handoff-banner'),
+                        width: double.infinity,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: isShort ? 4 : 8,
+                        ),
+                        color: DiscoveryColors.infoLight,
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.smart_toy_outlined,
+                              size: 16,
+                              color: DiscoveryColors.info,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                context
+                                    .l10n
+                                    .uiSelectConversationToTransferAiSummary,
+                                style: TextStyle(
+                                  fontFamily: AppTypography.fontFamily,
+                                  fontSize: 11.5,
+                                  color: DiscoveryColors.neutral800,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (_handoffFailedNotice)
+                      Container(
+                        key: const Key('support-chat-handoff-warning-banner'),
+                        width: double.infinity,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: isShort ? 3 : 6,
+                        ),
+                        color: DiscoveryColors.warningLight,
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.info_outline_rounded,
+                              size: 15,
+                              color: DiscoveryColors.warningDark,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                context.l10n.uiOpenedSupportChatWithoutAiSummary,
+                                style: TextStyle(
+                                  fontFamily: AppTypography.fontFamily,
+                                  fontSize: 11,
+                                  color: DiscoveryColors.warningDark,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              padding: EdgeInsets.zero,
+                              tooltip: context.l10n.uiClose,
+                              icon: const Icon(
+                                Icons.close_rounded,
+                                size: 16,
+                                color: DiscoveryColors.warningDark,
+                              ),
+                              onPressed: () =>
+                                  setState(() => _handoffFailedNotice = false),
+                            ),
+                          ],
+                        ),
                       ),
                     Expanded(
                       child: selected != null
@@ -462,13 +700,17 @@ class _SupportChatScreenState extends State<SupportChatScreen>
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              Text(
-                                context.l10n.uiSupportIsTyping,
-                                style: TextStyle(
-                                  fontFamily: AppTypography.fontFamily,
-                                  fontSize: 12,
-                                  color: DiscoveryColors.neutral600,
-                                  fontStyle: FontStyle.italic,
+                              Expanded(
+                                child: Text(
+                                  context.l10n.uiSupportIsTyping,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontFamily: AppTypography.fontFamily,
+                                    fontSize: 12,
+                                    color: DiscoveryColors.neutral600,
+                                    fontStyle: FontStyle.italic,
+                                  ),
                                 ),
                               ),
                             ],
@@ -649,16 +891,8 @@ class _SupportChatScreenState extends State<SupportChatScreen>
                     Icons.chevron_right_rounded,
                     color: DiscoveryColors.neutral400,
                   ),
-                  enabled: !state.creating,
-                  onTap: () async {
-                    final session = state.session;
-                    await _cubit!.start(int.parse(company.id));
-                    if (mounted &&
-                        _cubit!.state.session == session &&
-                        _cubit!.state.selected != null) {
-                      setState(() => _choosing = false);
-                    }
-                  },
+                  enabled: !state.creating && !_handingOff,
+                  onTap: () => _openCompanyWithHandoff(int.parse(company.id)),
                 ),
               );
             },
@@ -710,7 +944,7 @@ class _SupportChatScreenState extends State<SupportChatScreen>
           for (final conversation in state.conversations)
             SupportChatConversationCard(
               conversation: conversation,
-              onTap: () => cubit.select(conversation),
+              onTap: () => unawaited(_selectConversationWithHandoff(conversation)),
             ),
           if (state.hasMore)
             Padding(
@@ -809,6 +1043,7 @@ class _SupportChatScreenState extends State<SupportChatScreen>
       }
       final cubit = _cubit;
       if (cubit == null ||
+          cubit.isClosed ||
           cubit.state.historyLoading ||
           cubit.state.selected == null) {
         return;

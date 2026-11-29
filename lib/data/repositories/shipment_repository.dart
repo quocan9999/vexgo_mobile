@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/api_exceptions.dart';
 import '../../core/network/token_storage.dart';
@@ -34,6 +35,8 @@ abstract class ShipmentRepository {
     required String waybillCode,
     required String phone,
     String? reason,
+    List<int>? itemIds,
+    List<int>? itemIndices,
   });
 }
 
@@ -357,8 +360,18 @@ class RealShipmentRepository implements ShipmentRepository {
     required String waybillCode,
     required String phone,
     String? reason,
+    List<int>? itemIds,
+    List<int>? itemIndices,
   }) async {
     final code = waybillCode.trim().toUpperCase();
+    final uniqueItemIds = itemIds?.toSet().toList();
+    final uniqueItemIndices = itemIndices?.toSet().toList();
+    if ((uniqueItemIds?.any((id) => id <= 0) ?? false) ||
+        (uniqueItemIndices?.any((idx) => idx < 0) ?? false)) {
+      throw ArgumentError(
+        LocaleController.strings.uiInvalidShipmentCancelSelection,
+      );
+    }
     if (code.isEmpty ||
         !validShipmentPhone(phone) ||
         (reason?.trim().length ?? 0) > 255) {
@@ -375,6 +388,10 @@ class RealShipmentRepository implements ShipmentRepository {
             'waybillCode': code,
             'phoneNumber': phone.trim(),
             if (reason?.trim().isNotEmpty ?? false) 'reason': reason!.trim(),
+            if (uniqueItemIds != null && uniqueItemIds.isNotEmpty)
+              'itemIds': uniqueItemIds,
+            if (uniqueItemIndices != null && uniqueItemIndices.isNotEmpty)
+              'itemIndices': uniqueItemIndices,
           },
         ),
       ),

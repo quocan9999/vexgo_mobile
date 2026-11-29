@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'booking_cargo_model.dart';
 
 Map<String, dynamic> shipmentMap(Object? value) {
@@ -82,7 +83,7 @@ class ShipmentValidationException implements Exception {
   ShipmentValidationException(Map<String, String> fields)
     : fields = Map.unmodifiable(fields);
   @override
-  String toString() => 'Thông tin gửi hàng chưa hợp lệ.';
+  String toString() => LocaleController.strings.uiShipmentInvalidDetails;
 }
 
 class ShipmentItem {
@@ -105,19 +106,22 @@ class ShipmentItem {
     this.note = '',
   });
   Map<String, String> get errors {
+    final l10n = LocaleController.strings;
     final errors = <String, String>{};
-    if (name.trim().isEmpty) errors['name'] = 'Nhập tên hàng hóa.';
-    if (categoryId <= 0) errors['categoryId'] = 'Chọn loại hàng hóa.';
+    if (name.trim().isEmpty) errors['name'] = l10n.uiEnterShipmentItemName;
+    if (categoryId <= 0) {
+      errors['categoryId'] = l10n.uiSelectShipmentItemCategory;
+    }
     if (quantity < 1 || quantity > 9007199254740991) {
-      errors['quantity'] = 'Số lượng phải là số nguyên dương.';
+      errors['quantity'] = l10n.uiShipmentQuantityMustBePositive;
     }
     if (!weight.isFinite || weight < 0.1) {
-      errors['weight'] = 'Khối lượng mỗi kiện phải từ 0,1 kg.';
+      errors['weight'] = l10n.uiShipmentItemWeightMin;
     }
     final dimensions = [length, width, height];
     if (dimensions.any((v) => v != null) &&
         !dimensions.every((v) => v != null && v.isFinite && v > 0)) {
-      errors['dimensions'] = 'Nhập đủ ba kích thước dương hoặc để trống cả ba.';
+      errors['dimensions'] = l10n.uiShipmentItemDimensionsRule;
     }
     return errors;
   }
@@ -165,41 +169,46 @@ class ShipmentDraft {
     this.note = '',
   }) : items = List.unmodifiable(items);
   Map<String, String> get errors {
+    final l10n = LocaleController.strings;
     final result = <String, String>{};
-    if (routeId <= 0) result['routeId'] = 'Chọn tuyến và nhà xe.';
+    if (routeId <= 0) result['routeId'] = l10n.uiSelectShipmentRouteAndOperator;
     if (sendDate != null && !validShipmentSendDate(sendDate!)) {
-      result['sendDate'] = 'Ngày gửi phải theo DD-MM-YYYY.';
+      result['sendDate'] = l10n.uiShipmentSendDateFormat;
     }
-    if (senderPointId <= 0) result['senderPointId'] = 'Chọn điểm gửi.';
-    if (receiverPointId <= 0) result['receiverPointId'] = 'Chọn điểm nhận.';
+    if (senderPointId <= 0) {
+      result['senderPointId'] = l10n.uiSelectShipmentSenderPoint;
+    }
+    if (receiverPointId <= 0) {
+      result['receiverPointId'] = l10n.uiSelectShipmentReceiverPoint;
+    }
     if (senderName.trim().isEmpty || senderName.trim().length > 100) {
-      result['sender.fullName'] = 'Nhập họ tên người gửi.';
+      result['sender.fullName'] = l10n.uiEnterShipmentSenderName;
     }
     if (receiverName.trim().isEmpty || receiverName.trim().length > 100) {
-      result['receiver.fullName'] = 'Nhập họ tên người nhận.';
+      result['receiver.fullName'] = l10n.uiEnterShipmentReceiverName;
     }
     if (!validShipmentPhone(senderPhone)) {
-      result['sender.phoneNumber'] = 'Số điện thoại không hợp lệ.';
+      result['sender.phoneNumber'] = l10n.uiInvalidPhoneNumber;
     }
     if (!validShipmentPhone(receiverPhone)) {
-      result['receiver.phoneNumber'] = 'Số điện thoại không hợp lệ.';
+      result['receiver.phoneNumber'] = l10n.uiInvalidPhoneNumber;
     }
     if (senderEmail.trim().isNotEmpty &&
         !RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(senderEmail.trim())) {
-      result['sender.email'] = 'Email không hợp lệ.';
+      result['sender.email'] = l10n.uiInvalidEmailAddress;
     }
     if (receiverCccd.trim().isNotEmpty &&
         !RegExp(r'^(?:\d{9}|\d{12})$').hasMatch(receiverCccd.trim())) {
-      result['receiver.cccd'] = 'CCCD/CMND gồm 9 hoặc 12 chữ số.';
+      result['receiver.cccd'] = l10n.uiReceiverCccdDigitsRule;
     }
-    if (items.isEmpty) result['items'] = 'Thêm ít nhất một kiện hàng.';
+    if (items.isEmpty) result['items'] = l10n.uiAddAtLeastOneShipmentItem;
     for (var i = 0; i < items.length; i++) {
       for (final e in items[i].errors.entries) {
         result['items.$i.${e.key}'] = e.value;
       }
     }
     if (paymentMethod != ShipmentPaymentMethod.counter) {
-      result['paymentMethod'] = 'Gửi hàng độc lập chỉ thanh toán tại bến.';
+      result['paymentMethod'] = l10n.uiStandaloneShipmentCounterOnly;
     }
     return result;
   }
@@ -465,6 +474,12 @@ class ShipmentRecord {
     required String status,
     String? paymentStatus,
     List<ShipmentTimelineEntry>? history,
+    List<ShipmentPackage>? items,
+    int? totalFee,
+    int? baseFee,
+    int? serviceFee,
+    int? discount,
+    int? Function()? outstandingAmount,
   }) => ShipmentRecord(
     trip: trip,
     pickup: pickup,
@@ -478,10 +493,10 @@ class ShipmentRecord {
     tripId: tripId,
     senderPointId: senderPointId,
     receiverPointId: receiverPointId,
-    totalFee: totalFee,
-    baseFee: baseFee,
-    serviceFee: serviceFee,
-    discount: discount,
+    totalFee: totalFee ?? this.totalFee,
+    baseFee: baseFee ?? this.baseFee,
+    serviceFee: serviceFee ?? this.serviceFee,
+    discount: discount ?? this.discount,
     senderName: senderName,
     senderPhone: senderPhone,
     receiverName: receiverName,
@@ -496,8 +511,10 @@ class ShipmentRecord {
     confirmedAt: confirmedAt,
     estimatedFee: estimatedFee,
     paidAmount: paidAmount,
-    outstandingAmount: outstandingAmount,
-    items: items,
+    outstandingAmount: outstandingAmount != null
+        ? outstandingAmount()
+        : this.outstandingAmount,
+    items: items ?? this.items,
     timeline: history ?? timeline,
   );
   factory ShipmentRecord.fromJson(Map<String, dynamic> j) {
@@ -587,13 +604,15 @@ class ShipmentCreationUncertain implements Exception {
   final ShipmentIdentity? identity;
   const ShipmentCreationUncertain({this.identity});
   @override
-  String toString() => 'Chưa xác minh kết quả tạo đơn; không gửi lại yêu cầu.';
+  String toString() =>
+      LocaleController.strings.uiShipmentCreationUnconfirmedShort;
 }
 
 class ShipmentTimelineEntry {
   final String rawStatus;
   final DateTime time;
   const ShipmentTimelineEntry(this.rawStatus, this.time);
+  ShipmentStatus get status => ShipmentStatus.parse(rawStatus);
   factory ShipmentTimelineEntry.fromJson(Map<String, dynamic> j) =>
       ShipmentTimelineEntry(cargoText(j['status']), shipmentDate(j['time']));
 }
@@ -655,14 +674,16 @@ class ShipmentLookup {
     required String status,
     String? paymentStatus,
     List<ShipmentTimelineEntry>? history,
+    int? amount,
+    int? packageCount,
   }) => ShipmentLookup(
     waybillCode: waybillCode,
     orderCode: orderCode,
     rawStatus: status,
     rawOrderStatus: status == 'DA_HUY' ? 'DA_HUY' : rawOrderStatus,
     rawPaymentStatus: paymentStatus ?? rawPaymentStatus,
-    amount: amount,
-    packageCount: packageCount,
+    amount: amount ?? this.amount,
+    packageCount: packageCount ?? this.packageCount,
     paymentMethod: paymentMethod,
     requiresReconciliation: requiresReconciliation,
     expiresAt: expiresAt,
@@ -769,24 +790,75 @@ class ShipmentListEntry {
 
 class ShipmentCancellation {
   final String waybillCode;
+  final String rawStatus;
   final DateTime updatedAt;
   final bool hasPaidBeforeCancel;
   final String message;
+  final List<int> cancelledItemIds;
+  final int? remainingItemsCount;
+  final int? newTotalFee;
+
   const ShipmentCancellation({
     required this.waybillCode,
+    this.rawStatus = 'DA_HUY',
     required this.updatedAt,
     required this.hasPaidBeforeCancel,
     required this.message,
+    this.cancelledItemIds = const [],
+    this.remainingItemsCount,
+    this.newTotalFee,
   });
+
+  ShipmentStatus get status => ShipmentStatus.parse(rawStatus);
+  bool get isPartial => status == ShipmentStatus.created;
+
   factory ShipmentCancellation.fromJson(Map<String, dynamic> json) {
-    if (json['status'] != 'DA_HUY' || json['hasPaidBeforeCancel'] is! bool) {
-      throw const FormatException('Chưa xác nhận kết quả hủy đơn gửi hàng.');
+    final status = json['status'];
+    if ((status != 'DA_HUY' && status != 'MOI_TAO') ||
+        json['hasPaidBeforeCancel'] is! bool) {
+      throw FormatException(
+        LocaleController.strings.uiShipmentCancellationUnconfirmedShort,
+      );
     }
+    final isPartial = status == 'MOI_TAO';
+    final rawCancelledIds = json['cancelledItemIds'];
+    final List<int> cancelledItemIds;
+    if (isPartial) {
+      if (rawCancelledIds is! List || rawCancelledIds.isEmpty) {
+        throw FormatException(
+          LocaleController.strings.uiShipmentCancellationUnconfirmedShort,
+        );
+      }
+      cancelledItemIds = List.unmodifiable(
+        rawCancelledIds.map((id) => cargoInteger(id, minimum: 1)),
+      );
+    } else if (rawCancelledIds is List) {
+      cancelledItemIds = List.unmodifiable(
+        rawCancelledIds.map((id) => cargoInteger(id, minimum: 1)),
+      );
+    } else {
+      cancelledItemIds = const [];
+    }
+    final remainingItemsCount = isPartial
+        ? cargoInteger(json['remainingItemsCount'], minimum: 1)
+        : (json['remainingItemsCount'] == null
+              ? null
+              : cargoInteger(json['remainingItemsCount']));
+    final newTotalFee = isPartial
+        ? cargoInteger(json['newTotalFee'])
+        : (json['newTotalFee'] == null
+              ? null
+              : cargoInteger(json['newTotalFee']));
+
     return ShipmentCancellation(
       waybillCode: cargoText(json['waybillCode']),
+      rawStatus: status as String,
       updatedAt: shipmentDate(json['updatedAt']),
       hasPaidBeforeCancel: json['hasPaidBeforeCancel'] as bool,
       message: cargoText(json['message']),
+      cancelledItemIds: cancelledItemIds,
+      remainingItemsCount: remainingItemsCount,
+      newTotalFee: newTotalFee,
     );
   }
 }

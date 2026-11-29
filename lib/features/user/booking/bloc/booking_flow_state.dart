@@ -1,4 +1,5 @@
 import 'booking_rate_limit.dart';
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/data/models/booking_cargo_model.dart';
 import 'dart:math';
 import 'package:vexgo_app/data/models/booking_quote_model.dart';
@@ -37,17 +38,17 @@ extension BookingStepExtension on BookingStep {
   String get title {
     switch (this) {
       case BookingStep.seatSelection:
-        return 'Chọn chỗ ngồi';
+        return LocaleController.strings.uiSelectSeats2828b0;
       case BookingStep.pickupPoint:
-        return 'Chọn điểm đón';
+        return LocaleController.strings.uiSelectPickUpPoint;
       case BookingStep.dropoffPoint:
-        return 'Chọn điểm trả';
+        return LocaleController.strings.uiSelectDropOff;
       case BookingStep.passengerInfo:
-        return 'Thông tin hành khách';
+        return LocaleController.strings.uiPassengerInformation;
       case BookingStep.tripSummary:
-        return 'Thông tin chuyến đi';
+        return LocaleController.strings.uiTripInformation;
       case BookingStep.payment:
-        return 'Thanh toán vé';
+        return LocaleController.strings.uiPayForTickets;
     }
   }
 

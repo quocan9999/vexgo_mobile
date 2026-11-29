@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -168,10 +169,7 @@ class BookingPassengerDock extends StatelessWidget {
     final expired = state.seatHold == null || state.countdownSeconds <= 0;
     final luggageError = luggageCubit?.validationError;
     final luggageValid =
-        luggageCubit == null ||
-        (luggageError == null &&
-            (luggageCubit!.state.phase == LuggagePhase.idle ||
-                luggageCubit!.policyIsFresh));
+        luggageCubit == null || luggageCubit!.canContinueBooking;
     final enabled =
         state.canProceed &&
         state.cargo.isValid &&
@@ -238,13 +236,18 @@ class BookingPassengerDock extends StatelessWidget {
                     : !state.isPassengerValid
                     ? context.l10n.uiEnterAValidNameAndPhoneNumberTo
                     : !luggageValid
-                    ? (luggageError ??
-                          context
-                              .l10n
-                              .uiCompleteLuggageDetailsOrSelectNoCheckedLuggage)
+                    ? (luggageError != null
+                          ? localizedClientLabel(context, luggageError)
+                          : context
+                                .l10n
+                                .uiCompleteLuggageDetailsOrSelectNoCheckedLuggage)
                     : !state.cargo.isValid
-                    ? (state.cargo.validationError ??
-                          context.l10n.uiCompleteItemDetailsOrTurnOffShippingTo)
+                    ? (state.cargo.validationError != null
+                          ? localizedClientLabel(
+                              context,
+                              state.cargo.validationError!,
+                            )
+                          : context.l10n.uiCompleteItemDetailsOrTurnOffShippingTo)
                     : context.l10n.uiNextReviewBookingPromoCode;
 
                 return Column(

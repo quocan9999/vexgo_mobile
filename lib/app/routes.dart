@@ -85,7 +85,16 @@ class AppRoutes {
       GoRoute(
         path: supportChat,
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const SupportChatScreen(),
+        builder: (context, state) {
+          final args = state.extra is SupportChatLaunchArgs
+              ? state.extra as SupportChatLaunchArgs
+              : null;
+          return SupportChatScreen(
+            handoffSessionToken: args?.handoffSessionToken,
+            initialCompanyId: args?.companyId,
+            initialClientNote: args?.clientNote,
+          );
+        },
       ),
       GoRoute(
         path: searchTrips,

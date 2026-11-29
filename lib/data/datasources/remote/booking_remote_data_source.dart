@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:vexgo_app/data/models/booking_cargo_model.dart';
 import '../../models/booking_model.dart';
 import '../../models/booking_quote_model.dart';
@@ -48,10 +49,39 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
   final Map<String, PassengerInfo> _checkoutContacts = {};
   final Map<String, String> _checkoutCodes = {};
   final Map<String, bool> _guestCheckouts = {};
-  bool isGuestCheckout(int bookingId) =>
-      _guestCheckouts[bookingId.toString()] == true;
+  int _sessionVersion = TokenStorage.sessionVersion;
+  StreamSubscription<void>? _sessionSubscription;
 
-  BookingRemoteDataSourceImpl({required this.client});
+  void _clearCheckoutCache() {
+    _checkoutContacts.clear();
+    _checkoutCodes.clear();
+    _guestCheckouts.clear();
+  }
+
+  void _syncSessionCache() {
+    final currentVersion = TokenStorage.sessionVersion;
+    if (_sessionVersion != currentVersion) {
+      _sessionVersion = currentVersion;
+      _clearCheckoutCache();
+    }
+  }
+
+  bool isGuestCheckout(int bookingId) {
+    _syncSessionCache();
+    return _guestCheckouts[bookingId.toString()] == true;
+  }
+
+  BookingRemoteDataSourceImpl({required this.client}) {
+    _sessionSubscription = TokenStorage.sessionChanges.listen((_) {
+      _sessionVersion = TokenStorage.sessionVersion;
+      _clearCheckoutCache();
+    });
+  }
+
+  void dispose() {
+    _sessionSubscription?.cancel();
+    _sessionSubscription = null;
+  }
 
   @override
   Future<BookingQuoteModel> getBookingQuote({
@@ -125,6 +155,8 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     if (holdToken == null || holdToken.isEmpty) {
       throw ArgumentError('Cần mã giữ ghế còn hiệu lực để tạo đơn.');
     }
+    _syncSessionCache();
+    final startSessionVersion = TokenStorage.sessionVersion;
     final guest = !await TokenStorage.hasAccessToken();
     final contactPayload = contact.toJson();
     // The API accepts an omitted optional email, but rejects an empty string.
@@ -161,9 +193,12 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
     if (res is Map<String, dynamic>) {
       final data = res['data'] ?? res;
       final booking = BookingModel.fromJson(data as Map<String, dynamic>);
-      _checkoutContacts[booking.bookingId.toString()] = contact;
-      _checkoutCodes[booking.bookingId.toString()] = booking.bookingCode;
-      _guestCheckouts[booking.bookingId.toString()] = guest;
+      _syncSessionCache();
+      if (startSessionVersion == TokenStorage.sessionVersion) {
+        _checkoutContacts[booking.bookingId.toString()] = contact;
+        _checkoutCodes[booking.bookingId.toString()] = booking.bookingCode;
+        _guestCheckouts[booking.bookingId.toString()] = guest;
+      }
       return booking;
     }
     throw Exception('Invalid create booking response');
@@ -171,9 +206,11 @@ class BookingRemoteDataSourceImpl implements BookingRemoteDataSource {
 
   @override
   Future<BookingModel> getBookingById(dynamic bookingId) async {
+    _syncSessionCache();
     final guest =
         _guestCheckouts[bookingId.toString()] ??
         !await TokenStorage.hasAccessToken();
+    _syncSessionCache();
     final contact = _checkoutContacts[bookingId.toString()];
     final code = _checkoutCodes[bookingId.toString()];
     if (guest && (contact == null || code == null || code.isEmpty)) {

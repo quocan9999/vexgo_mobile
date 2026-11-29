@@ -7,10 +7,12 @@ import 'package:vexgo_app/app/routes.dart';
 import 'package:vexgo_app/core/constants/app_typography.dart';
 import 'package:vexgo_app/core/design/discovery_theme.dart';
 import 'package:vexgo_app/core/network/token_storage.dart';
+import 'package:vexgo_app/data/models/city_model.dart';
 import 'package:vexgo_app/data/models/trip_model.dart';
 import 'package:vexgo_app/data/repositories/ai_chatbot_repository.dart';
 import 'package:vexgo_app/data/repositories/trip_repository.dart';
 import 'package:vexgo_app/features/user/ai_chatbot/ai_chatbot_cubit.dart';
+import 'package:vexgo_app/features/user/support_chat/presentation/screens/support_chat_screen.dart';
 import '../widgets/ai_chatbot_composer.dart';
 import '../widgets/ai_chatbot_exchange_item.dart';
 import '../widgets/ai_chatbot_status_banners.dart';
@@ -23,6 +25,7 @@ class AiChatbotScreen extends StatefulWidget {
   final int? initialCompanyId;
   final void Function(TripModel trip, DateTime departureDate)?
   onOpenVerifiedTrip;
+  final void Function(AiRoundTripSearchTarget target)? onOpenRoundTripSearch;
   final VoidCallback? onOpenSupportChat;
 
   const AiChatbotScreen({
@@ -32,6 +35,7 @@ class AiChatbotScreen extends StatefulWidget {
     this.tripRepository,
     this.initialCompanyId,
     this.onOpenVerifiedTrip,
+    this.onOpenRoundTripSearch,
     this.onOpenSupportChat,
   });
 
@@ -83,7 +87,7 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
 
   void _handleIdentityReset() {
     _tripLookupGeneration++;
-    if (!mounted) return;
+    if (!mounted || _cubit.isClosed) return;
     setState(() {
       _pendingSentQuestion = null;
       _verifyingTripId = null;
@@ -142,6 +146,7 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
 
   void _handleQuickAsk(String question) {
     if (_cubit.state.sending ||
+        _cubit.state.recoveringRequest ||
         _cubit.state.loadingHistory ||
         _cubit.state.uncertain) {
       return;
@@ -229,6 +234,7 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
     try {
       final trip = await repo.getTripById(suggested.tripId.toString());
       if (!mounted ||
+          _cubit.isClosed ||
           lookupGeneration != _tripLookupGeneration ||
           sessionVersion != TokenStorage.sessionVersion ||
           _cubit.state.companyId != companyId) {
@@ -263,6 +269,7 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
       }
     } catch (_) {
       if (!mounted ||
+          _cubit.isClosed ||
           lookupGeneration != _tripLookupGeneration ||
           sessionVersion != TokenStorage.sessionVersion ||
           _cubit.state.companyId != companyId) {
@@ -275,12 +282,55 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
     }
   }
 
+  void _handleOpenRoundTripSearch(AiRoundTripSearchTarget target) {
+    if (widget.onOpenRoundTripSearch != null) {
+      widget.onOpenRoundTripSearch!(target);
+      return;
+    }
+    final uri = target.toRouteUri(AppRoutes.roundTripSearch);
+    final depDate = DateTime.parse(target.departureDate);
+    final retDate = DateTime.parse(target.returnDate);
+    context.push(
+      uri.toString(),
+      extra: <String, dynamic>{
+        'fromCity': CityModel(
+          id: target.originQueryValue,
+          name: target.origin,
+          region: '',
+          isPopular: false,
+          backendValue: target.originQueryValue,
+        ),
+        'toCity': CityModel(
+          id: target.destinationQueryValue,
+          name: target.destination,
+          region: '',
+          isPopular: false,
+          backendValue: target.destinationQueryValue,
+        ),
+        'date': depDate,
+        'returnDate': retDate,
+        'ticketCount': 1,
+        'isRoundTrip': true,
+      },
+    );
+  }
+
   void _handleOpenSupportChat() {
     if (widget.onOpenSupportChat != null) {
       widget.onOpenSupportChat!();
       return;
     }
-    context.push(AppRoutes.supportChat);
+    final token = _cubit.state.sessionToken;
+    final companyId = _cubit.state.companyId;
+    context.push(
+      AppRoutes.supportChat,
+      extra: (token != null || companyId != null)
+          ? SupportChatLaunchArgs(
+              handoffSessionToken: token,
+              companyId: companyId,
+            )
+          : null,
+    );
   }
 
   @override
@@ -303,7 +353,9 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
             if (_composerController.text != state.draft) {
               _syncControllerWithDraft(state.draft);
             }
-            if (!state.sending && _pendingSentQuestion != null) {
+            if (!state.sending &&
+                !state.recoveringRequest &&
+                _pendingSentQuestion != null) {
               setState(() => _pendingSentQuestion = null);
             }
             if (state.exchanges.length != _lastExchangeCount) {
@@ -313,7 +365,10 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
           },
           builder: (context, state) {
             final canQuickAsk =
-                !state.sending && !state.loadingHistory && !state.uncertain;
+                !state.sending &&
+                !state.recoveringRequest &&
+                !state.loadingHistory &&
+                !state.uncertain;
             final pendingBubbleText =
                 _pendingSentQuestion ?? state.draft.trim();
 
@@ -365,13 +420,14 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
                             canInteract: canQuickAsk,
                             verifyingTripId: _verifyingTripId,
                             onSelectTrip: _handleSelectTrip,
+                            onOpenRoundTripSearch: _handleOpenRoundTripSearch,
                             onSelectFollowUpQuestion: _handleQuickAsk,
                             onOpenSupportChat: _handleOpenSupportChat,
                           );
                         }),
 
-                        // Pending exchange while POST is in flight
-                        if (state.sending)
+                        // Pending exchange while POST or recovery check is in flight
+                        if (state.sending || state.recoveringRequest)
                           AiChatbotPendingExchange(
                             pendingQuestion: pendingBubbleText,
                           ),
@@ -401,6 +457,10 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
                             message: state.error,
                             hasKnownSession: state.sessionToken != null,
                             loadingHistory: state.loadingHistory,
+                            canRecoverRequest: state.canRecoverPendingRequest,
+                            recoveringRequest: state.recoveringRequest,
+                            onRecoverRequest: () =>
+                                _cubit.recoverPendingRequest(),
                             onReadHistory: () => _cubit.readHistory(),
                             onNewConversationKeepDraft: () =>
                                 _handleStartNewConversation(keepDraft: true),
@@ -421,7 +481,7 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
                     },
                     onSend: _handleSend,
                     canSend: state.canSend,
-                    sending: state.sending,
+                    sending: state.sending || state.recoveringRequest,
                     isDense: isShort,
                   ),
                 ],
@@ -482,7 +542,10 @@ class _AiChatbotScreenState extends State<AiChatbotScreen> {
             key: const Key('ai-chatbot-read-history-btn'),
             tooltip: context.l10n.uiViewSavedResponses,
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            onPressed: (state.sending || state.loadingHistory)
+            onPressed:
+                (state.sending ||
+                    state.recoveringRequest ||
+                    state.loadingHistory)
                 ? null
                 : () => _cubit.readHistory(),
             icon: const Icon(Icons.history_rounded, color: Colors.white),

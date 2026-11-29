@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import '../../../../core/localization/locale_controller.dart';
 import '../../../../core/network/api_exceptions.dart';
 
 /// A definite HTTP rejection, not an unknown create outcome. It never schedules
@@ -20,11 +21,11 @@ class BookingRateLimit extends Equatable {
     existingOrder: existingOrder,
   );
   String get title => unpaidBookings
-      ? 'Cần kiểm tra các đơn trước'
-      : 'Bạn đang thao tác quá nhanh';
+      ? LocaleController.strings.uiCheckExistingBookings
+      : LocaleController.strings.uiTooManyRequests;
   String get message => unpaidBookings
-      ? 'Số điện thoại hoặc tài khoản đang có nhiều đơn chưa thanh toán hoặc lượt giữ chỗ hết hạn. Vui lòng kiểm tra các đơn trước hoặc quay lại sau 30 phút theo hướng dẫn của hệ thống.'
-      : 'Hệ thống đang tạm giới hạn số lần thao tác. Vui lòng chờ một lúc rồi thử lại.';
+      ? LocaleController.strings.uiThisPhoneNumberOrAccountHasMultipleUnpaid
+      : LocaleController.strings.uiRequestsAreTemporarilyLimitedWaitAWhileAnd;
   @override
   List<Object?> get props => [unpaidBookings, existingOrder];
 }

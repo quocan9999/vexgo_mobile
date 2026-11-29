@@ -7,6 +7,7 @@ import 'api_config.dart';
 import 'api_exceptions.dart';
 import 'api_response.dart';
 import 'token_storage.dart';
+import '../localization/locale_controller.dart';
 
 /// Central HTTP Client for VexGo Mobile per rule-api.md
 class ApiClient {
@@ -57,6 +58,7 @@ class ApiClient {
             headers: {
               'Content-Type': 'application/json; charset=utf-8',
               'Accept': 'application/json',
+              'Accept-Language': LocaleController.instance.value.languageCode,
             },
             body: jsonEncode({'refreshToken': refreshToken}),
           )
@@ -206,6 +208,7 @@ class ApiClient {
     final headers = <String, String>{
       'Content-Type': 'application/json; charset=utf-8',
       'Accept': 'application/json',
+      'Accept-Language': LocaleController.instance.value.languageCode,
     };
 
     if (requiresAuth) {
@@ -228,7 +231,12 @@ class ApiClient {
     }
 
     if (extraHeaders != null) {
-      headers.addAll(extraHeaders);
+      for (final entry in extraHeaders.entries) {
+        if (entry.key.toLowerCase() == 'accept-language') {
+          headers.remove('Accept-Language');
+        }
+        headers[entry.key] = entry.value;
+      }
     }
 
     return headers;

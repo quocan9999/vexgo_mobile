@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import '../../bloc/booking_rate_limit.dart';
@@ -35,12 +36,12 @@ class BookingRateLimitView extends StatelessWidget {
             Semantics(
               liveRegion: true,
               child: Text(
-                notice.title,
+                localizedClientLabel(context, notice.title),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
             const SizedBox(height: 12),
-            Text(notice.message),
+            Text(localizedClientLabel(context, notice.message)),
             const SizedBox(height: 12),
             Text(
               hasAnyOrder || notice.existingOrder

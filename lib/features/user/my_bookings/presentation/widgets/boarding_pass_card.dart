@@ -11,6 +11,7 @@ import 'package:vexgo_app/core/utils/currency_formatter.dart';
 import 'package:vexgo_app/data/models/ticket_model.dart';
 import '../../bloc/my_tickets_bloc.dart';
 import '../../bloc/ticket_read_cubit.dart';
+import 'ticket_cargo_section.dart';
 import 'ticket_qr_modal.dart';
 
 class BoardingPassCard extends StatefulWidget {
@@ -559,9 +560,31 @@ class _BoardingPassCardState extends State<BoardingPassCard> {
                   isBold: true,
                 ),
 
-                if (ticket.cargoItems.isNotEmpty ||
-                    (ticket.cargoFee ?? 0) > 0) ...[
+                if (ticket.hasAttachedCargo) ...[
                   const Divider(),
+                  if ((ticket.cargoWaybillCode?.trim().isNotEmpty ?? false) ||
+                      (ticket.cargoStatus?.trim().isNotEmpty ?? false))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          if (ticket.cargoWaybillCode?.trim().isNotEmpty ??
+                              false)
+                            Text(
+                              '${context.l10n.uiShipmentCode1eaa4b}: ${ticket.cargoWaybillCode!.trim()}',
+                              style: DiscoveryTextStyles.bodySmall.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: DiscoveryColors.neutral900,
+                              ),
+                            ),
+                          if (ticket.cargoStatus?.trim().isNotEmpty ?? false)
+                            TicketCargoStatusBadge(status: ticket.cargoStatus),
+                        ],
+                      ),
+                    ),
                   OrderCargoDetails(
                     items: ticket.cargoItems,
                     fee: ticket.cargoFee,

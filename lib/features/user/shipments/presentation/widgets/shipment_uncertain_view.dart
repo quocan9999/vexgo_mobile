@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -57,7 +58,7 @@ class ShipmentUncertainView extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  state.createError ??
+                  localizedClientValidation(context, state.createError) ??
                       context.l10n.uiANetworkIssueOccurredOrTheResponseIs,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
@@ -208,7 +209,7 @@ class ShipmentUncertainView extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(
-                state.refreshError!,
+                localizedClientLabel(context, state.refreshError!),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: AppTypography.fontFamily,

@@ -178,6 +178,68 @@ class CancellationQuote extends Equatable {
   ];
 }
 
+class CargoCancellationResult extends Equatable {
+  final String status;
+  final List<int> cancelledItemIds;
+  final int remainingItemsCount;
+
+  const CargoCancellationResult({
+    required this.status,
+    this.cancelledItemIds = const [],
+    required this.remainingItemsCount,
+  });
+
+  bool get isFullyCancelled =>
+      status.toUpperCase() == 'DA_HUY' || remainingItemsCount == 0;
+
+  factory CargoCancellationResult.fromJson(Map<String, dynamic> json) {
+    final status = (json['status'] as String?)?.trim() ?? '';
+    if (status.isEmpty) {
+      throw const FormatException('Trạng thái hủy hành lý không hợp lệ.');
+    }
+    final rawIds = json['cancelledItemIds'];
+    final ids = <int>[];
+    if (rawIds is List) {
+      for (final raw in rawIds) {
+        final parsed = raw is num ? raw : num.tryParse(raw.toString());
+        if (parsed != null &&
+            parsed.isFinite &&
+            parsed >= 1 &&
+            parsed == parsed.roundToDouble()) {
+          ids.add(parsed.toInt());
+        }
+      }
+    }
+    final rawRemaining = json['remainingItemsCount'];
+    final remaining = rawRemaining is num
+        ? rawRemaining.toInt()
+        : int.tryParse(rawRemaining?.toString() ?? '') ?? 0;
+    return CargoCancellationResult(
+      status: status,
+      cancelledItemIds: List.unmodifiable(ids),
+      remainingItemsCount: remaining < 0 ? 0 : remaining,
+    );
+  }
+
+  static CargoCancellationResult? tryParse(dynamic raw) {
+    if (raw is! Map<String, dynamic>) return null;
+    try {
+      return CargoCancellationResult.fromJson(raw);
+    } on FormatException {
+      return null;
+    }
+  }
+
+  Map<String, dynamic> toJson() => {
+    'status': status,
+    'cancelledItemIds': cancelledItemIds,
+    'remainingItemsCount': remainingItemsCount,
+  };
+
+  @override
+  List<Object?> get props => [status, cancelledItemIds, remainingItemsCount];
+}
+
 class TicketModel extends Equatable {
   final String id;
   final String ticketCode;
@@ -207,6 +269,9 @@ class TicketModel extends Equatable {
   final DateTime? departureAt;
   final List<EvidenceCargo> cargoItems;
   final int? cargoFee, originalTicketSubtotal, ticketSubtotal;
+  final String? cargoWaybillCode;
+  final String? cargoStatus;
+  final List<TicketModel> bookingTickets;
   final String? promotionCode;
 
   const TicketModel({
@@ -241,6 +306,9 @@ class TicketModel extends Equatable {
     this.cargoFee,
     this.originalTicketSubtotal,
     this.ticketSubtotal,
+    this.cargoWaybillCode,
+    this.cargoStatus,
+    this.bookingTickets = const [],
     this.promotionCode,
   });
 
@@ -401,6 +469,30 @@ class TicketModel extends Equatable {
           )
         : null;
 
+    String? trimmedOrNull(dynamic value) {
+      if (value is! String) return null;
+      final trimmed = value.trim();
+      return trimmed.isEmpty ? null : trimmed;
+    }
+
+    final cargoWaybillCode = trimmedOrNull(
+      json['cargoWaybillCode'] ?? json['maVanDon'],
+    );
+    final cargoStatus = trimmedOrNull(
+      json['cargoStatus'] ?? json['trangThaiHangHoa'],
+    );
+    final rawBookingTickets = json['bookingTickets'];
+    final bookingTickets = rawBookingTickets is List
+        ? List<TicketModel>.unmodifiable(
+            rawBookingTickets.whereType<Map<String, dynamic>>().map(
+              (item) => TicketModel.fromJson({
+                ...item,
+                'bookingTickets': null,
+              }),
+            ),
+          )
+        : const <TicketModel>[];
+
     return TicketModel(
       id: id,
       ticketCode: ticketCode,
@@ -444,6 +536,9 @@ class TicketModel extends Equatable {
       cargoFee: evidenceMoney(json['cargoFee']),
       originalTicketSubtotal: evidenceMoney(json['originalTicketSubtotal']),
       ticketSubtotal: evidenceMoney(json['ticketSubtotal']),
+      cargoWaybillCode: cargoWaybillCode,
+      cargoStatus: cargoStatus,
+      bookingTickets: bookingTickets,
       promotionCode: json['promotionCode'] as String?,
     );
   }
@@ -466,6 +561,10 @@ class TicketModel extends Equatable {
     if (dropoffSnapshot != null) 'diemTraSnapshot': dropoffSnapshot!.toJson(),
     'cargoItems': cargoItems.map((item) => item.toJson()).toList(),
     if (cargoFee != null) 'cargoFee': cargoFee,
+    if (cargoWaybillCode != null) 'cargoWaybillCode': cargoWaybillCode,
+    if (cargoStatus != null) 'cargoStatus': cargoStatus,
+    if (bookingTickets.isNotEmpty)
+      'bookingTickets': bookingTickets.map((item) => item.toJson()).toList(),
     if (originalTicketSubtotal != null)
       'originalTicketSubtotal': originalTicketSubtotal,
     if (ticketSubtotal != null) 'ticketSubtotal': ticketSubtotal,
@@ -517,6 +616,9 @@ class TicketModel extends Equatable {
     int? cargoFee,
     int? originalTicketSubtotal,
     int? ticketSubtotal,
+    String? cargoWaybillCode,
+    String? cargoStatus,
+    List<TicketModel>? bookingTickets,
     String? promotionCode,
   }) {
     return TicketModel(
@@ -552,9 +654,30 @@ class TicketModel extends Equatable {
       originalTicketSubtotal:
           originalTicketSubtotal ?? this.originalTicketSubtotal,
       ticketSubtotal: ticketSubtotal ?? this.ticketSubtotal,
+      cargoWaybillCode: cargoWaybillCode ?? this.cargoWaybillCode,
+      cargoStatus: cargoStatus ?? this.cargoStatus,
+      bookingTickets: bookingTickets ?? this.bookingTickets,
       promotionCode: promotionCode ?? this.promotionCode,
     );
   }
+
+  bool get hasAttachedCargo =>
+      cargoItems.isNotEmpty ||
+      (cargoFee ?? 0) > 0 ||
+      (cargoWaybillCode?.trim().isNotEmpty ?? false) ||
+      (cargoStatus?.trim().isNotEmpty ?? false);
+
+  bool get isCargoNew => cargoStatus?.trim().toUpperCase() == 'MOI_TAO';
+
+  bool get isCargoCancelled => cargoStatus?.trim().toUpperCase() == 'DA_HUY';
+
+  bool get isCargoActiveBeyondNew =>
+      (cargoStatus?.trim().isNotEmpty ?? false) &&
+      !isCargoNew &&
+      !isCargoCancelled;
+
+  bool get isBlockedByActiveShipment =>
+      cancellation?.reason?.trim().toUpperCase() == 'ACTIVE_SHIPMENT';
 
   DateTime? get pickupAt => pickupSnapshot?.at(departureAt);
   DateTime? get dropoffAt => dropoffSnapshot?.at(departureAt);
@@ -641,22 +764,22 @@ class TicketModel extends Equatable {
     return diff.inMinutes / 60.0;
   }
 
-  /// Cancellation permitted per backend quote, or if hoursUntilDeparture >= 12.0
+  /// Cancellation permitted per backend quote, or if hoursUntilDeparture >= 2.5
   bool get canCancel {
     if (status != TicketStatus.upcoming) return false;
     if (cancellation != null) {
       return cancellation!.eligible;
     }
-    return hoursUntilDeparture >= 12.0;
+    return hoursUntilDeparture >= 2.5;
   }
 
-  /// Cancellation fee rate: 0.1 (10%) if > 24h, 0.2 (20%) if 12h - 24h
+  /// Cancellation fee rate: 0.1 (10%) if > 24h, 0.2 (20%) if 2.5h - 24h
   double get cancelFeeRate {
     if (cancellation != null) {
       return cancellation!.cancelFeeRate;
     }
     if (hoursUntilDeparture > 24.0) return 0.1;
-    if (hoursUntilDeparture >= 12.0) return 0.2;
+    if (hoursUntilDeparture >= 2.5) return 0.2;
     return 0.0;
   }
 
@@ -689,6 +812,9 @@ class TicketModel extends Equatable {
     departureAt,
     cargoItems,
     cargoFee,
+    cargoWaybillCode,
+    cargoStatus,
+    bookingTickets,
     originalTicketSubtotal,
     ticketSubtotal,
     promotionCode,

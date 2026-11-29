@@ -3,10 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'locale_controller.dart';
 
 /// Use only for client labels/errors at render boundaries, never user chat or policy content.
-String localizedClientLabel(
-  BuildContext context,
-  String value,
-) => switch (value) {
+String localizedClientLabel(BuildContext context, String value) => switch (value) {
   "Trang chủ" => context.l10n.uiHome,
   "Vé của tôi" => context.l10n.uiMyTickets,
   "Gửi hàng" => context.l10n.uiShipments,
@@ -41,13 +38,10 @@ String localizedClientLabel(
   "Nhà xe" => context.l10n.uiBusOperator,
   "Tài khoản và hỗ trợ" => context.l10n.uiAccountAndSupport,
   "Bạn muốn đi đâu?" => context.l10n.uiWhereWouldYouLikeToGo,
-  "Tìm chuyến xe phù hợp cho hành trình của bạn." =>
-    context.l10n.uiFindTheRightBusForYourJourney,
+  "Tìm chuyến xe phù hợp cho hành trình của bạn." => context.l10n.uiFindTheRightBusForYourJourney,
   "Chưa tải được dữ liệu tìm chuyến" => context.l10n.uiUnableToLoadTripSearch,
-  "Kiểm tra kết nối và thử lại nhé." =>
-    context.l10n.uiCheckYourConnectionAndTryAgain,
-  "Tìm tỉnh thành, bến xe, văn phòng..." =>
-    context.l10n.uiSearchCitiesStationsOrOffices,
+  "Kiểm tra kết nối và thử lại nhé." => context.l10n.uiCheckYourConnectionAndTryAgain,
+  "Tìm tỉnh thành, bến xe, văn phòng..." => context.l10n.uiSearchCitiesStationsOrOffices,
   "Địa điểm phổ biến" => context.l10n.uiPopularLocations,
   "Tất cả địa điểm" => context.l10n.uiAllLocations,
   "Không tìm thấy địa điểm phù hợp" => context.l10n.uiNoMatchingLocations,
@@ -55,32 +49,24 @@ String localizedClientLabel(
   "Tỉnh/thành phố" => context.l10n.uiProvinceOrCity,
   "Ưu đãi nhà xe" => context.l10n.uiOperatorOffers,
   "Làm mới ưu đãi" => context.l10n.uiRefreshOffers,
-  "Chưa tải được ưu đãi của nhà xe này." =>
-    context.l10n.uiUnableToLoadThisOperatorSOffers,
+  "Chưa tải được ưu đãi của nhà xe này." => context.l10n.uiUnableToLoadThisOperatorSOffers,
   "Thử lại ưu đãi" => context.l10n.uiRetryOffers,
-  "Hiện chưa có ưu đãi đang mở cho nhà xe này." =>
-    context.l10n.uiThereAreNoCurrentOffersForThisOperator,
-  "Điều kiện áp dụng được kiểm tra lại khi đặt vé." =>
-    context.l10n.uiEligibilityIsCheckedAgainWhenYouBook,
+  "Hiện chưa có ưu đãi đang mở cho nhà xe này." => context.l10n.uiThereAreNoCurrentOffersForThisOperator,
+  "Điều kiện áp dụng được kiểm tra lại khi đặt vé." => context.l10n.uiEligibilityIsCheckedAgainWhenYouBook,
   "Đã sao chép mã ưu đãi." => context.l10n.uiOfferCodeCopied,
   "Nhà xe uy tín đối tác" => context.l10n.uiOurBusOperatorPartners,
   "Tuyến đường phổ biến" => context.l10n.uiPopularRoutes,
   "Từ " => context.l10n.uiFrom,
   "Xem giá vé" => context.l10n.uiViewFares,
   "ƯU ĐÃI THÀNH VIÊN MỚI" => context.l10n.uiNewMemberOffer,
-  "Giảm ngay 20% cho chuyến xe đầu tiên" =>
-    context.l10n.uiSave20OnYourFirstTrip,
-  "Nhập mã HELLOVEXGO • Tối đa 60.000đ" =>
-    context.l10n.uiUseHellovexgoUpToVnd60000,
+  "Giảm ngay 20% cho chuyến xe đầu tiên" => context.l10n.uiSave20OnYourFirstTrip,
+  "Nhập mã HELLOVEXGO • Tối đa 60.000đ" => context.l10n.uiUseHellovexgoUpToVnd60000,
   "HOT DEAL TUẦN NÀY" => context.l10n.uiThisWeekSDeal,
-  "Tuyến Sài Gòn - Đà Lạt giảm 50.000đ" =>
-    context.l10n.uiSaveVnd50000OnSaigonDaLat,
-  "Áp dụng cho nhà xe Phương Trang & Thành Bưởi" =>
-    context.l10n.uiForPhNgTrangThNhBI,
+  "Tuyến Sài Gòn - Đà Lạt giảm 50.000đ" => context.l10n.uiSaveVnd50000OnSaigonDaLat,
+  "Áp dụng cho nhà xe Phương Trang & Thành Bưởi" => context.l10n.uiForPhNgTrangThNhBI,
   "BẢO HIỂM CHUYẾN ĐI" => context.l10n.uiTripProtection,
   "Cam kết giữ chỗ 100% an tâm" => context.l10n.uiTravelWithAGuaranteedSeat,
-  "Đền bù gấp rưỡi nếu nhà xe không có chỗ" =>
-    context.l10n.uiLabel150CompensationIfTheOperatorCannotProvideYour,
+  "Đền bù gấp rưỡi nếu nhà xe không có chỗ" => context.l10n.uiLabel150CompensationIfTheOperatorCannotProvideYour,
   "Ưu đãi nổi bật" => context.l10n.uiFeaturedOffers,
   "Xem tất cả" => context.l10n.uiViewAll,
   "Khứ hồi" => context.l10n.uiRoundTrip,
@@ -88,21 +74,16 @@ String localizedClientLabel(
   "Ngày đi" => context.l10n.uiDepartureDate,
   "Ngày về" => context.l10n.uiReturnDate,
   "Tìm chuyến" => context.l10n.uiFindTrips,
-  "Dịch vụ Gửi hàng hóa theo xe khách liên tỉnh sẽ sớm ra mắt theo đề cương!" =>
-    context.l10n.uiIntercityParcelShippingIsComingSoon,
+  "Dịch vụ Gửi hàng hóa theo xe khách liên tỉnh sẽ sớm ra mắt theo đề cương!" => context.l10n.uiIntercityParcelShippingIsComingSoon,
   "Sắp có" => context.l10n.uiComingSoon,
   "Chắc chắn có chỗ 100%" => context.l10n.uiGuaranteedSeats,
-  "Hoàn tiền 150% nếu nhà xe không giữ đúng chỗ của bạn." =>
-    context.l10n.uiLabel150RefundIfTheOperatorDoesNotHonour,
+  "Hoàn tiền 150% nếu nhà xe không giữ đúng chỗ của bạn." => context.l10n.uiLabel150RefundIfTheOperatorDoesNotHonour,
   "Hỗ trợ khách hàng 24/7" => context.l10n.uiLabel247CustomerSupport,
-  "Tổng đài viên luôn sẵn sàng giải đáp và xử lý phát sinh trên hành trình." =>
-    context.l10n.uiOurSupportTeamIsHereToHelpThroughout,
+  "Tổng đài viên luôn sẵn sàng giải đáp và xử lý phát sinh trên hành trình." => context.l10n.uiOurSupportTeamIsHereToHelpThroughout,
   "Nhiều ưu đãi & Giá minh bạch" => context.l10n.uiGreatOffersTransparentFares,
-  "Giá vé niêm yết rõ ràng từ nhà xe, không phụ phí ẩn." =>
-    context.l10n.uiClearlyListedOperatorFaresWithNoHiddenCharges,
+  "Giá vé niêm yết rõ ràng từ nhà xe, không phụ phí ẩn." => context.l10n.uiClearlyListedOperatorFaresWithNoHiddenCharges,
   "Vé điện tử nhanh chóng" => context.l10n.uiConvenientETickets,
-  "Lên xe chỉ với một chạm quét mã QR trên điện thoại." =>
-    context.l10n.uiBoardWithAScanOfTheQrCode,
+  "Lên xe chỉ với một chạm quét mã QR trên điện thoại." => context.l10n.uiBoardWithAScanOfTheQrCode,
   "Cam kết dịch vụ từ VexGo" => context.l10n.uiTheVexgoServicePromise,
   "Chat với nhà xe" => context.l10n.uiChatWithOperator,
   "Số điện thoại" => context.l10n.uiPhoneNumber,
@@ -111,34 +92,25 @@ String localizedClientLabel(
   "Đổi mật khẩu thành công." => context.l10n.uiPasswordChangedSuccessfully,
   "Đổi mật khẩu" => context.l10n.uiChangePassword,
   "Bảo vệ tài khoản của bạn" => context.l10n.uiKeepYourAccountSecure,
-  "Nhập mật khẩu hiện tại và mật khẩu mới. Không chia sẻ mật khẩu với người khác." =>
-    context.l10n.uiEnterYourCurrentAndNewPasswordsDoNot,
+  "Nhập mật khẩu hiện tại và mật khẩu mới. Không chia sẻ mật khẩu với người khác." => context.l10n.uiEnterYourCurrentAndNewPasswordsDoNot,
   "Mật khẩu hiện tại" => context.l10n.uiCurrentPassword,
   "mật khẩu hiện tại" => context.l10n.uiCurrentPassword03603d,
   "Nhập mật khẩu hiện tại." => context.l10n.uiEnterYourCurrentPassword,
   "Mật khẩu mới" => context.l10n.uiNewPassword,
   "mật khẩu mới" => context.l10n.uiNewPassword31bb86,
-  "Mật khẩu cần dài 8–72 byte UTF-8." =>
-    context.l10n.uiPasswordMustBe872Utf8Bytes,
-  "Mật khẩu mới phải khác mật khẩu hiện tại." =>
-    context.l10n.uiYourNewPasswordMustDifferFromYourCurrent,
+  "Mật khẩu cần dài 8–72 byte UTF-8." => context.l10n.uiPasswordMustBe872Utf8Bytes,
+  "Mật khẩu mới phải khác mật khẩu hiện tại." => context.l10n.uiYourNewPasswordMustDifferFromYourCurrent,
   "Xác nhận mật khẩu mới" => context.l10n.uiConfirmNewPassword,
   "mật khẩu xác nhận" => context.l10n.uiPasswordConfirmation,
   "Mật khẩu xác nhận không khớp." => context.l10n.uiPasswordsDoNotMatch,
   "Đang lưu…" => context.l10n.uiSaving,
   "Lưu mật khẩu" => context.l10n.uiSavePassword,
-  "Phiên đã thay đổi. Vui lòng mở lại Quên mật khẩu." =>
-    context.l10n.uiYourSessionHasChangedOpenForgotPasswordAgain,
-  "Chưa xác nhận được kết quả từ máy chủ. Nếu vừa đặt lại mật khẩu, hãy thử đăng nhập bằng mật khẩu mới; nếu chưa được, yêu cầu OTP mới." =>
-    context.l10n.uiTheServerResultCouldNotBeConfirmedTry,
-  "Không thể hoàn tất. Vui lòng thử lại." =>
-    context.l10n.uiUnableToCompletePleaseTryAgain,
-  "Mã OTP đã hết hạn. Vui lòng gửi lại mã." =>
-    context.l10n.uiThisCodeHasExpiredRequestANewCode,
-  "Xác thực đã hết hạn. Vui lòng yêu cầu OTP mới." =>
-    context.l10n.uiVerificationHasExpiredRequestANewCode,
-  "8–72 byte UTF-8; ký tự có dấu có thể chiếm nhiều byte." =>
-    context.l10n.uiLabel872Utf8BytesAccentedCharactersMay,
+  "Phiên đã thay đổi. Vui lòng mở lại Quên mật khẩu." => context.l10n.uiYourSessionHasChangedOpenForgotPasswordAgain,
+  "Chưa xác nhận được kết quả từ máy chủ. Nếu vừa đặt lại mật khẩu, hãy thử đăng nhập bằng mật khẩu mới; nếu chưa được, yêu cầu OTP mới." => context.l10n.uiTheServerResultCouldNotBeConfirmedTry,
+  "Không thể hoàn tất. Vui lòng thử lại." => context.l10n.uiUnableToCompletePleaseTryAgain,
+  "Mã OTP đã hết hạn. Vui lòng gửi lại mã." => context.l10n.uiThisCodeHasExpiredRequestANewCode,
+  "Xác thực đã hết hạn. Vui lòng yêu cầu OTP mới." => context.l10n.uiVerificationHasExpiredRequestANewCode,
+  "8–72 byte UTF-8; ký tự có dấu có thể chiếm nhiều byte." => context.l10n.uiLabel872Utf8BytesAccentedCharactersMay,
   "Ẩn mật khẩu" => context.l10n.uiHidePassword,
   "Hiện mật khẩu" => context.l10n.uiShowPassword,
   "Hai mật khẩu chưa khớp." => context.l10n.uiPasswordsDoNotMatchYet,
@@ -147,22 +119,18 @@ String localizedClientLabel(
   "Xác thực số điện thoại" => context.l10n.uiVerifyPhoneNumber,
   "Đặt mật khẩu mới" => context.l10n.uiSetANewPassword,
   "Đặt lại mật khẩu thành công" => context.l10n.uiPasswordResetSuccessfully,
-  "Nhập số điện thoại đã đăng ký để yêu cầu mã xác thực." =>
-    context.l10n.uiEnterYourRegisteredPhoneNumberToRequestA,
+  "Nhập số điện thoại đã đăng ký để yêu cầu mã xác thực." => context.l10n.uiEnterYourRegisteredPhoneNumberToRequestA,
   "Ví dụ: 0912345678" => context.l10n.uiExample0912345678,
   "Mã OTP" => context.l10n.uiVerificationCode,
   "Nhập đủ 6 chữ số." => context.l10n.uiEnterAll6Digits,
   "Gửi lại mã OTP" => context.l10n.uiResendCode,
-  "Sau khi đặt lại mật khẩu, các phiên đăng nhập cũ sẽ hết hiệu lực." =>
-    context.l10n.uiResettingYourPasswordWillEndYourExistingSign,
-  "Vui lòng đăng nhập bằng mật khẩu mới để tiếp tục." =>
-    context.l10n.uiSignInWithYourNewPasswordToContinue,
+  "Sau khi đặt lại mật khẩu, các phiên đăng nhập cũ sẽ hết hiệu lực." => context.l10n.uiResettingYourPasswordWillEndYourExistingSign,
+  "Vui lòng đăng nhập bằng mật khẩu mới để tiếp tục." => context.l10n.uiSignInWithYourNewPasswordToContinue,
   "Yêu cầu mã OTP" => context.l10n.uiRequestCode,
   "Xác nhận OTP" => context.l10n.uiVerifyCode,
   "Đặt lại mật khẩu" => context.l10n.uiResetPassword,
   "Về đăng nhập" => context.l10n.uiBackToSignIn,
-  "Đổi số điện thoại / Bắt đầu lại" =>
-    context.l10n.uiChangePhoneNumberStartAgain,
+  "Đổi số điện thoại / Bắt đầu lại" => context.l10n.uiChangePhoneNumberStartAgain,
   "Không thể tải phiên đăng nhập." => context.l10n.uiUnableToLoadYourSession,
   "Điểm tích lũy VexGo" => context.l10n.uiVexgoPoints,
   "Thông tin cá nhân" => context.l10n.uiPersonalInformation,
@@ -173,17 +141,12 @@ String localizedClientLabel(
   "Chưa cập nhật email" => context.l10n.uiNoEmailAdded,
   "Chỉnh sửa hồ sơ" => context.l10n.uiEditProfile,
   "Chào mừng bạn đến với VexGo" => context.l10n.uiWelcomeToVexgo,
-  "Đăng nhập để đặt vé thuận tiện và quản lý thông tin chuyến đi" =>
-    context.l10n.uiSignInForEasierBookingAndToManage,
+  "Đăng nhập để đặt vé thuận tiện và quản lý thông tin chuyến đi" => context.l10n.uiSignInForEasierBookingAndToManage,
   "ĐĂNG NHẬP / ĐĂNG KÝ" => context.l10n.uiSignInSignUp,
-  "Bạn có chắc chắn muốn đăng xuất khỏi tài khoản VexGo không?" =>
-    context.l10n.uiAreYouSureYouWantToSignOut,
-  "Vui lòng nhập đầy đủ Số điện thoại và Mật khẩu" =>
-    context.l10n.uiEnterYourPhoneNumberAndPassword,
-  "Vui lòng nhập đầy đủ thông tin đăng ký" =>
-    context.l10n.uiCompleteAllRegistrationFields,
-  "Vui lòng nhập đủ 6 chữ số mã OTP" =>
-    context.l10n.uiEnterTheFull6DigitVerificationCode,
+  "Bạn có chắc chắn muốn đăng xuất khỏi tài khoản VexGo không?" => context.l10n.uiAreYouSureYouWantToSignOut,
+  "Vui lòng nhập đầy đủ Số điện thoại và Mật khẩu" => context.l10n.uiEnterYourPhoneNumberAndPassword,
+  "Vui lòng nhập đầy đủ thông tin đăng ký" => context.l10n.uiCompleteAllRegistrationFields,
+  "Vui lòng nhập đủ 6 chữ số mã OTP" => context.l10n.uiEnterTheFull6DigitVerificationCode,
   "Đăng ký tài khoản VexGo" => context.l10n.uiCreateAVexgoAccount,
   "Đăng nhập VexGo" => context.l10n.uiSignInToVexgo,
   "Nhập họ và tên đầy đủ" => context.l10n.uiEnterYourFullName,
@@ -193,8 +156,7 @@ String localizedClientLabel(
   "Quên mật khẩu?" => context.l10n.uiForgotPassword1630fc,
   "TIẾP TỤC (XÁC THỰC OTP)" => context.l10n.uiContinueVerifyPhone,
   "ĐĂNG NHẬP NGAY" => context.l10n.uiSignInfe480c,
-  "Bằng việc tiếp tục, bạn đồng ý với Điều khoản sử dụng của VexGo" =>
-    context.l10n.uiByContinuingYouAgreeToVexgoSTerms,
+  "Bằng việc tiếp tục, bạn đồng ý với Điều khoản sử dụng của VexGo" => context.l10n.uiByContinuingYouAgreeToVexgoSTerms,
   "Xác thực mã OTP" => context.l10n.uiVerifyYourCode,
   "(Gợi ý mã thử nghiệm: 123456)" => context.l10n.uiTestCodeHint123456,
   "QUAY LẠI" => context.l10n.uiBackb26cc0,
@@ -204,8 +166,7 @@ String localizedClientLabel(
   "Cập nhật hồ sơ tài khoản VexGo" => context.l10n.uiUpdateYourVexgoProfile,
   "Đã xác thực" => context.l10n.uiVerified,
   "Chưa xác thực" => context.l10n.uiNotVerified,
-  "Số điện thoại dùng để đăng nhập và tra cứu vé, không thể thay đổi." =>
-    context.l10n.uiYourPhoneNumberIsUsedToSignIn,
+  "Số điện thoại dùng để đăng nhập và tra cứu vé, không thể thay đổi." => context.l10n.uiYourPhoneNumberIsUsedToSignIn,
   "Số CCCD / CMND" => context.l10n.uiNationalIdNumber,
   "12 chữ số" => context.l10n.uiLabel12Digits,
   "Ngày sinh (YYYY-MM-DD)" => context.l10n.uiDateOfBirthYyyyMmDd,
@@ -213,21 +174,17 @@ String localizedClientLabel(
   "Điểm tích lũy VexGo Points" => context.l10n.uiVexgoRewardPoints,
   "điểm" => context.l10n.uiPoints,
   "Đổi điểm" => context.l10n.uiRedeemPoints,
-  "Bạn đã đạt hạng thành viên cao nhất!" =>
-    context.l10n.uiYouHaveReachedTheHighestMembershipTier,
+  "Bạn đã đạt hạng thành viên cao nhất!" => context.l10n.uiYouHaveReachedTheHighestMembershipTier,
   "Voucher 30.000đ mọi chuyến xe" => context.l10n.uiVnd30000VoucherForAnyTrip,
-  "Voucher 50.000đ chặng Đà Lạt/Vũng Tàu" =>
-    context.l10n.uiVnd50000VoucherForDaLatVung,
-  "Voucher 100.000đ chặng Bắc - Nam" =>
-    context.l10n.uiVnd100000VoucherForNorthSouthTrips,
+  "Voucher 50.000đ chặng Đà Lạt/Vũng Tàu" => context.l10n.uiVnd50000VoucherForDaLatVung,
+  "Voucher 100.000đ chặng Bắc - Nam" => context.l10n.uiVnd100000VoucherForNorthSouthTrips,
   "Điểm thưởng VexGo Points" => context.l10n.uiVexgoRewardPoints7b38b8,
   "Khả dụng để đổi thưởng" => context.l10n.uiAvailableToRedeem,
   "ĐỔI ĐIỂM LẤY VOUCHER" => context.l10n.uiRedeemPointsForVouchers,
   "Đổi mã" => context.l10n.uiRedeem,
   "LỊCH SỬ TÍCH & DÙNG ĐIỂM" => context.l10n.uiPointsHistory,
   "Chưa có lịch sử giao dịch điểm." => context.l10n.uiNoPointsTransactionsYet,
-  "Không thể mở vé. Vui lòng thử lại trong Vé của tôi." =>
-    context.l10n.uiUnableToOpenTheTicketTryAgainIn,
+  "Không thể mở vé. Vui lòng thử lại trong Vé của tôi." => context.l10n.uiUnableToOpenTheTicketTryAgainIn,
   "Đọc tất cả" => context.l10n.uiMarkAllAsRead,
   "Chuyến đi" => context.l10n.uiTrips,
   "Ưu đãi" => context.l10n.uiOffers,
@@ -235,16 +192,13 @@ String localizedClientLabel(
   "Đăng nhập để xem thông báo." => context.l10n.uiSignInToViewNotifications,
   "Không thể tải thông báo." => context.l10n.uiUnableToLoadNotifications,
   "Chưa có thông báo nào" => context.l10n.uiNoNotificationsYet,
-  "Bạn chưa có thông báo trong mục này. Các cập nhật chuyến đi và ưu đãi sẽ xuất hiện tại đây." =>
-    context.l10n.uiThereAreNoNotificationsInThisCategoryTrip,
+  "Bạn chưa có thông báo trong mục này. Các cập nhật chuyến đi và ưu đãi sẽ xuất hiện tại đây." => context.l10n.uiThereAreNoNotificationsInThisCategoryTrip,
   "Bộ lọc" => context.l10n.uiFilters,
   "Đang tìm kiếm chuyến xe..." => context.l10n.uiSearchingForTrips,
   "Có lỗi xảy ra" => context.l10n.uiSomethingWentWrong,
-  "Không thể tải danh sách chuyến xe lúc này." =>
-    context.l10n.uiUnableToLoadTripsRightNow,
+  "Không thể tải danh sách chuyến xe lúc này." => context.l10n.uiUnableToLoadTripsRightNow,
   "Không tìm thấy chuyến xe phù hợp" => context.l10n.uiNoMatchingTrips,
-  "Không có chuyến xe nào thỏa mãn các tiêu chí lọc của bạn. Hãy thử thay đổi bộ lọc." =>
-    context.l10n.uiNoTripsMatchYourFiltersTryChangingThe,
+  "Không có chuyến xe nào thỏa mãn các tiêu chí lọc của bạn. Hãy thử thay đổi bộ lọc." => context.l10n.uiNoTripsMatchYourFiltersTryChangingThe,
   "Thiết lập lại bộ lọc" => context.l10n.uiResetFilters,
   "Hôm nay" => context.l10n.uiToday,
   "Ngày mai" => context.l10n.uiTomorrow,
@@ -255,8 +209,7 @@ String localizedClientLabel(
   "Chi tiết chuyến xe" => context.l10n.uiTripDetails,
   "Chọn chuyến" => context.l10n.uiSelectTrip,
   "Không thể tải chi tiết chuyến" => context.l10n.uiUnableToLoadTripDetails,
-  "Đã xảy ra lỗi khi tải dữ liệu." =>
-    context.l10n.uiAnErrorOccurredWhileLoadingData,
+  "Đã xảy ra lỗi khi tải dữ liệu." => context.l10n.uiAnErrorOccurredWhileLoadingData,
   "Đóng chi tiết chuyến" => context.l10n.uiCloseTripDetails,
   "Thử lại tải chi tiết chuyến" => context.l10n.uiRetryLoadingTripDetails,
   "Hình ảnh xe" => context.l10n.uiVehiclePhotos,
@@ -266,15 +219,11 @@ String localizedClientLabel(
   "Giá chỉ từ" => context.l10n.uiFaresFrom,
   "CHỌN CHUYẾN NÀY" => context.l10n.uiSelectThisTrip,
   "CHUYẾN XE ĐÃ HẾT CHỖ" => context.l10n.uiSoldOut,
-  "Chưa có hình ảnh thực tế cho chuyến xe này" =>
-    context.l10n.uiNoVehiclePhotosAreAvailableForThisTrip,
-  "Chưa có thông tin tiện ích cho chuyến xe này" =>
-    context.l10n.uiNoAmenityInformationIsAvailableForThisTrip,
+  "Chưa có hình ảnh thực tế cho chuyến xe này" => context.l10n.uiNoVehiclePhotosAreAvailableForThisTrip,
+  "Chưa có thông tin tiện ích cho chuyến xe này" => context.l10n.uiNoAmenityInformationIsAvailableForThisTrip,
   "Điều kiện hủy vé" => context.l10n.uiCancellationConditions,
-  "Mở chi tiết vé để xem điều kiện, phí hủy và số tiền hoàn do hệ thống xác nhận trước khi hủy." =>
-    context.l10n.uiOpenTicketDetailsToCheckConfirmedCancellationConditions,
-  "Lưu ý: Vào dịp Lễ/Tết chính sách hoàn hủy vé sẽ tuân theo quy định riêng của nhà xe." =>
-    context.l10n.uiNoteDuringPublicHolidaysTheOperatorSSpecial,
+  "Mở chi tiết vé để xem điều kiện, phí hủy và số tiền hoàn do hệ thống xác nhận trước khi hủy." => context.l10n.uiOpenTicketDetailsToCheckConfirmedCancellationConditions,
+  "Lưu ý: Vào dịp Lễ/Tết chính sách hoàn hủy vé sẽ tuân theo quy định riêng của nhà xe." => context.l10n.uiNoteDuringPublicHolidaysTheOperatorSSpecial,
   "Bộ lọc tìm kiếm" => context.l10n.uiSearchFilters,
   "Thiết lập lại" => context.l10n.uiReset,
   "GIỜ XUẤT BẾN" => context.l10n.uiDepartureTime,
@@ -287,31 +236,25 @@ String localizedClientLabel(
   "Đặt vé" => context.l10n.uiBookTickets,
   "Thanh toán" => context.l10n.uiPayment,
   "Thoát khỏi đặt vé?" => context.l10n.uiLeaveBooking,
-  "Đơn hiện tại chưa hoàn tất xác minh. Kiểm tra trong Vé của tôi trước khi tạo đơn khác." =>
-    context.l10n.uiThisBookingHasNotBeenFullyVerifiedCheck,
-  "Bạn có chắc chắn muốn rời khỏi tiến trình đặt vé này không? Vị trí ghế đang giữ sẽ được giải phóng cho người khác." =>
-    context.l10n.uiLeaveThisBookingYourHeldSeatsWillBe,
+  "Đơn hiện tại chưa hoàn tất xác minh. Kiểm tra trong Vé của tôi trước khi tạo đơn khác." => context.l10n.uiThisBookingHasNotBeenFullyVerifiedCheck,
+  "Bạn có chắc chắn muốn rời khỏi tiến trình đặt vé này không? Vị trí ghế đang giữ sẽ được giải phóng cho người khác." => context.l10n.uiLeaveThisBookingYourHeldSeatsWillBe,
   "Tiếp tục đặt vé" => context.l10n.uiContinueBooking,
   "Rời khỏi" => context.l10n.uiLeave,
   "Hết thời gian" => context.l10n.uiTimeExpired,
   "hết hạn" => context.l10n.uiExpired,
   "Hết giờ giữ ghế" => context.l10n.uiSeatHoldExpired,
-  "Thời gian giữ ghế tạm thời (10 phút) đã kết thúc. Vị trí ghế đã được giải phóng để nhường cho khách khác. Vui lòng chọn lại chỗ ngồi để tiếp tục." =>
-    context.l10n.uiTheTemporary10MinuteSeatHoldHasEnded,
+  "Thời gian giữ ghế tạm thời (10 phút) đã kết thúc. Vị trí ghế đã được giải phóng để nhường cho khách khác. Vui lòng chọn lại chỗ ngồi để tiếp tục." => context.l10n.uiTheTemporary10MinuteSeatHoldHasEnded,
   "Đã hiểu" => context.l10n.uiGotIt,
   "Phiên tài khoản đã thay đổi." => context.l10n.uiYourAccountSessionHasChanged,
-  "Vui lòng mở lại đặt vé. Nếu đã gửi tạo đơn, hãy đăng nhập đúng tài khoản và kiểm tra Vé của tôi trước khi tạo đơn khác. Ghế chưa tạo đơn sẽ được yêu cầu giải phóng hoặc tự hết hạn theo máy chủ." =>
-    context.l10n.uiOpenBookingAgainIfYouSubmittedABooking,
+  "Vui lòng mở lại đặt vé. Nếu đã gửi tạo đơn, hãy đăng nhập đúng tài khoản và kiểm tra Vé của tôi trước khi tạo đơn khác. Ghế chưa tạo đơn sẽ được yêu cầu giải phóng hoặc tự hết hạn theo máy chủ." => context.l10n.uiOpenBookingAgainIfYouSubmittedABooking,
   "Rời khỏi đặt vé" => context.l10n.uiLeaveBooking6d56ab,
   "Đã sao chép mã vé vào bộ nhớ tạm!" => context.l10n.uiTicketCodeCopied,
   "Thông tin vé" => context.l10n.uiTicketInformation,
-  "Phiên đã thay đổi. Vui lòng mở lại vé của bạn." =>
-    context.l10n.uiYourSessionHasChangedOpenYourTicketAgain,
+  "Phiên đã thay đổi. Vui lòng mở lại vé của bạn." => context.l10n.uiYourSessionHasChangedOpenYourTicketAgain,
   "Về trang chủ" => context.l10n.uiGoToHome,
   "Vé điện tử VexGo" => context.l10n.uiVexgoETicket,
   "Đặt vé thành công!" => context.l10n.uiBookingSuccessful,
-  "Giao dịch đã được hệ thống xác nhận" =>
-    context.l10n.uiYourPaymentHasBeenConfirmed,
+  "Giao dịch đã được hệ thống xác nhận" => context.l10n.uiYourPaymentHasBeenConfirmed,
   "Mã vé:" => context.l10n.uiTicketCode,
   "Sao chép mã vé" => context.l10n.uiCopyTicketCode,
   "Đã thanh toán" => context.l10n.uiPaid,
@@ -322,44 +265,32 @@ String localizedClientLabel(
   "Chỗ ngồi:" => context.l10n.uiSeats,
   "Tổng thanh toán:" => context.l10n.uiTotalPayment,
   "Số lượng vé:" => context.l10n.uiNumberOfTickets,
-  "Đưa mã này cho phụ xe khi lên xe" =>
-    context.l10n.uiShowThisCodeToTheAttendantWhenBoarding,
-  "Chưa có xác nhận thanh toán để hiển thị mã lên xe." =>
-    context.l10n.uiPaymentMustBeConfirmedBeforeABoardingCode,
+  "Đưa mã này cho phụ xe khi lên xe" => context.l10n.uiShowThisCodeToTheAttendantWhenBoarding,
+  "Chưa có xác nhận thanh toán để hiển thị mã lên xe." => context.l10n.uiPaymentMustBeConfirmedBeforeABoardingCode,
   "Thông tin hành khách" => context.l10n.uiPassengerInformation,
   "Họ tên:" => context.l10n.uiFullName2d81b7,
   "Số điện thoại:" => context.l10n.uiPhoneNumber3179db,
-  "Lưu mã vé và số điện thoại đã dùng khi đặt vé để tra cứu vé không cần đăng nhập." =>
-    context.l10n.uiSaveYourTicketCodeAndBookingPhoneNumber,
+  "Lưu mã vé và số điện thoại đã dùng khi đặt vé để tra cứu vé không cần đăng nhập." => context.l10n.uiSaveYourTicketCodeAndBookingPhoneNumber,
   "Xem vé của tôi" => context.l10n.uiViewMyTickets,
   "Chưa cập nhật" => context.l10n.uiNotProvided,
   "Chuyến xe chưa có ghế mở bán." => context.l10n.uiNoSeatsAreOnSaleForThisTrip,
-  "Vui lòng nhập họ và tên hành khách" =>
-    context.l10n.uiEnterThePassengerSFullName,
-  "Họ và tên cần ít nhất 2 ký tự" =>
-    context.l10n.uiFullNameMustHaveAtLeast2Characters,
-  "Vui lòng nhập số điện thoại liên hệ" =>
-    context.l10n.uiEnterAContactPhoneNumber,
-  "Số điện thoại không hợp lệ (ví dụ: 0912345678 hoặc +84912345678)" =>
-    context.l10n.uiInvalidPhoneNumberEG0912345678Or84912345678,
-  "Email không đúng định dạng (ví dụ: ten@email.com)" =>
-    context.l10n.uiInvalidEmailAddressEGNameEmailCom,
+  "Vui lòng nhập họ và tên hành khách" => context.l10n.uiEnterThePassengerSFullName,
+  "Họ và tên cần ít nhất 2 ký tự" => context.l10n.uiFullNameMustHaveAtLeast2Characters,
+  "Vui lòng nhập số điện thoại liên hệ" => context.l10n.uiEnterAContactPhoneNumber,
+  "Số điện thoại không hợp lệ (ví dụ: 0912345678 hoặc +84912345678)" => context.l10n.uiInvalidPhoneNumberEG0912345678Or84912345678,
+  "Email không đúng định dạng (ví dụ: ten@email.com)" => context.l10n.uiInvalidEmailAddressEGNameEmailCom,
   "Thông tin liên hệ cho đơn đặt vé" => context.l10n.uiBookingContactDetails,
-  "Dùng để xác nhận thông tin đặt chỗ và liên hệ đón trả trong chuyến đi này." =>
-    context.l10n.uiUsedToConfirmYourBookingAndArrangePick,
+  "Dùng để xác nhận thông tin đặt chỗ và liên hệ đón trả trong chuyến đi này." => context.l10n.uiUsedToConfirmYourBookingAndArrangePick,
   "Họ và tên" => context.l10n.uiFullNamead9f29,
   "Ví dụ: Nguyễn Văn An" => context.l10n.uiExampleNguyNVNAn,
-  "Hỗ trợ số di động Việt Nam bắt đầu bằng 0 hoặc +84." =>
-    context.l10n.uiVietnameseMobileNumbersStartingWith0Or84,
+  "Hỗ trợ số di động Việt Nam bắt đầu bằng 0 hoặc +84." => context.l10n.uiVietnameseMobileNumbersStartingWith0Or84,
   "Email (tùy chọn)" => context.l10n.uiEmailOptional,
   "Ví dụ: nguyenvanan@gmail.com" => context.l10n.uiExampleNameGmailCom,
-  "Không bắt buộc. Nếu nhập, vui lòng dùng đúng định dạng email." =>
-    context.l10n.uiOptionalIfEnteredUseAValidEmailAddress,
+  "Không bắt buộc. Nếu nhập, vui lòng dùng đúng định dạng email." => context.l10n.uiOptionalIfEnteredUseAValidEmailAddress,
   "Đang cập nhật giá vé & ưu đãi..." => context.l10n.uiUpdatingFaresOffers,
   "Cập nhật giá vé" => context.l10n.uiUpdateFare,
   "Xem lại thông tin chuyến đi" => context.l10n.uiReviewYourBooking,
-  "Vui lòng kiểm tra kỹ thông tin hành trình và hành khách trước khi sang bước thanh toán." =>
-    context.l10n.uiCheckYourJourneyAndPassengerDetailsBeforeProceeding,
+  "Vui lòng kiểm tra kỹ thông tin hành trình và hành khách trước khi sang bước thanh toán." => context.l10n.uiCheckYourJourneyAndPassengerDetailsBeforeProceeding,
   "Sửa đón/trả" => context.l10n.uiEditPickUpDropOff,
   "Chỗ ngồi đã chọn" => context.l10n.uiSelectedSeats,
   "Đổi ghế" => context.l10n.uiChangeSeats,
@@ -371,8 +302,7 @@ String localizedClientLabel(
   "Mã hợp lệ" => context.l10n.uiValidCode,
   "Bỏ mã" => context.l10n.uiRemoveCode,
   "Chọn hoặc nhập mã khuyến mãi" => context.l10n.uiSelectOrEnterAPromoCode,
-  "Nhập mã để hệ thống kiểm tra điều kiện" =>
-    context.l10n.uiEnterACodeToCheckEligibility,
+  "Nhập mã để hệ thống kiểm tra điều kiện" => context.l10n.uiEnterACodeToCheckEligibility,
   "Chi tiết thanh toán" => context.l10n.uiPaymentDetails,
   "Chưa có giá vé" => context.l10n.uiFareUnavailable,
   "Phí dịch vụ" => context.l10n.uiServiceFee,
@@ -381,82 +311,61 @@ String localizedClientLabel(
   "Giảm giá ưu đãi" => context.l10n.uiPromotionalDiscount,
   "Phí hành lý tham khảo (tạm tính)" => context.l10n.uiEstimatedLuggageFee,
   "Tiền vé sau ưu đãi" => context.l10n.uiFareAfterDiscounts,
-  "Cước vật phẩm thanh toán riêng tại bến" =>
-    context.l10n.uiItemFeesArePaidSeparatelyAtTheStation,
+  "Cước vật phẩm thanh toán riêng tại bến" => context.l10n.uiItemFeesArePaidSeparatelyAtTheStation,
   "Tổng tiền cần thanh toán" => context.l10n.uiTotalDue,
   "Xác định khi tạo đơn" => context.l10n.uiCalculatedWhenBookingIsCreated,
-  "Giá vé và ưu đãi được hệ thống xác nhận theo ghế, chuyến đi và thông tin liên hệ. Vé chỉ có hiệu lực sau khi xác minh thanh toán." =>
-    context.l10n.uiFaresAndOffersAreConfirmedBasedOnYour,
+  "Giá vé và ưu đãi được hệ thống xác nhận theo ghế, chuyến đi và thông tin liên hệ. Vé chỉ có hiệu lực sau khi xác minh thanh toán." => context.l10n.uiFaresAndOffersAreConfirmedBasedOnYour,
   "Kết quả tạo đơn chưa xác định" => context.l10n.uiBookingResultNotConfirmed,
-  "Máy chủ chưa phản hồi trạng thái tạo đơn. Không gửi lại yêu cầu để tránh trừ tiền nhiều lần. Vui lòng kiểm tra mục \"Vé của tôi\" hoặc liên hệ tổng đài." =>
-    context.l10n.uiTheServerHasNotConfirmedThisBookingDo,
+  "Máy chủ chưa phản hồi trạng thái tạo đơn. Không gửi lại yêu cầu để tránh trừ tiền nhiều lần. Vui lòng kiểm tra mục \"Vé của tôi\" hoặc liên hệ tổng đài." => context.l10n.uiTheServerHasNotConfirmedThisBookingDo,
   "Số tiền thanh toán" => context.l10n.uiPaymentAmount,
   "Thông tin chuyến đi" => context.l10n.uiTripInformation,
   "Chọn phương thức thanh toán" => context.l10n.uiSelectPaymentMethod,
   "Chuyển khoản VietQR" => context.l10n.uiVietqrBankTransfer,
-  "Quét mã QR tự động xác nhận 24/7 (Hỗ trợ mọi ngân hàng & ví điện tử)" =>
-    context.l10n.uiScanTheQrCodeForAutomaticConfirmation24,
+  "Quét mã QR tự động xác nhận 24/7 (Hỗ trợ mọi ngân hàng & ví điện tử)" => context.l10n.uiScanTheQrCodeForAutomaticConfirmation24,
   "Khuyên dùng" => context.l10n.uiRecommended,
   "Ví MoMo" => context.l10n.uiMomoWallet,
-  "Thanh toán tức thì qua ứng dụng MoMo (Demo)" =>
-    context.l10n.uiInstantPaymentWithMomoDemo,
+  "Thanh toán tức thì qua ứng dụng MoMo (Demo)" => context.l10n.uiInstantPaymentWithMomoDemo,
   "Ví ZaloPay" => context.l10n.uiZalopayWallet,
-  "Thanh toán an toàn với ví ZaloPay hoặc Zalo (Demo)" =>
-    context.l10n.uiSecurePaymentWithZalopayOrZaloDemo,
+  "Thanh toán an toàn với ví ZaloPay hoặc Zalo (Demo)" => context.l10n.uiSecurePaymentWithZalopayOrZaloDemo,
   "Thẻ ATM nội địa" => context.l10n.uiDomesticBankCard,
-  "Internet Banking hơn 40 ngân hàng Việt Nam (Demo)" =>
-    context.l10n.uiInternetBankingWithOver40VietnameseBanksDemo,
+  "Internet Banking hơn 40 ngân hàng Việt Nam (Demo)" => context.l10n.uiInternetBankingWithOver40VietnameseBanksDemo,
   "Thẻ quốc tế" => context.l10n.uiInternationalCard,
-  "Thanh toán thẻ Visa, MasterCard, JCB (Demo)" =>
-    context.l10n.uiPayWithVisaMastercardOrJcbDemo,
-  "Chỉ xuất vé sau khi hệ thống xác nhận thanh toán" =>
-    context.l10n.uiTicketsAreIssuedOnlyAfterPaymentIsConfirmed,
+  "Thanh toán thẻ Visa, MasterCard, JCB (Demo)" => context.l10n.uiPayWithVisaMastercardOrJcbDemo,
+  "Chỉ xuất vé sau khi hệ thống xác nhận thanh toán" => context.l10n.uiTicketsAreIssuedOnlyAfterPaymentIsConfirmed,
   "Đã xác nhận thanh toán" => context.l10n.uiPaymentConfirmed,
-  "Hệ thống đã ghi nhận thanh toán thành công cho đơn hàng này. Vé điện tử đang được đồng bộ và xử lý phát hành. Vui lòng nhấn \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới để làm mới trạng thái vé." =>
-    context.l10n.uiPaymentForThisBookingHasBeenConfirmedYour,
+  "Hệ thống đã ghi nhận thanh toán thành công cho đơn hàng này. Vé điện tử đang được đồng bộ và xử lý phát hành. Vui lòng nhấn \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới để làm mới trạng thái vé." => context.l10n.uiPaymentForThisBookingHasBeenConfirmedYour,
   "Đơn đặt vé đã hết hạn thanh toán" => context.l10n.uiPaymentDeadlineExpired,
-  "Thời gian giữ chỗ và thanh toán của đơn đã kết thúc. Vui lòng không thực hiện chuyển khoản cho đơn này. Nếu đã chuyển tiền sát giờ, vui lòng nhấn \"Kiểm tra kết quả thanh toán\" hoặc liên hệ tổng đài hỗ trợ." =>
-    context.l10n.uiTheSeatHoldAndPaymentDeadlineHaveExpired,
+  "Thời gian giữ chỗ và thanh toán của đơn đã kết thúc. Vui lòng không thực hiện chuyển khoản cho đơn này. Nếu đã chuyển tiền sát giờ, vui lòng nhấn \"Kiểm tra kết quả thanh toán\" hoặc liên hệ tổng đài hỗ trợ." => context.l10n.uiTheSeatHoldAndPaymentDeadlineHaveExpired,
   "Thời gian thanh toán còn lại:" => context.l10n.uiTimeLeftToPay,
   "Sao chép mã đặt vé" => context.l10n.uiCopyBookingCode,
   "Tiền vé sau ưu đãi:" => context.l10n.uiFareAfterDiscountsfb669a,
   "Tổng đơn thanh toán:" => context.l10n.uiTotalBookingPayment,
-  "Lưu mã vé và tra cứu bằng số điện thoại liên hệ để kiểm tra đơn sau khi rời màn hình." =>
-    context.l10n.uiSaveYourTicketCodeAndContactPhoneNumber,
+  "Lưu mã vé và tra cứu bằng số điện thoại liên hệ để kiểm tra đơn sau khi rời màn hình." => context.l10n.uiSaveYourTicketCodeAndContactPhoneNumber,
   "Thông tin chuyển khoản VietQR" => context.l10n.uiVietqrTransferDetails,
-  "Quét mã QR qua app ngân hàng hoặc sao chép thông tin chuyển khoản chính xác bên dưới:" =>
-    context.l10n.uiScanTheQrCodeWithYourBankingApp,
+  "Quét mã QR qua app ngân hàng hoặc sao chép thông tin chuyển khoản chính xác bên dưới:" => context.l10n.uiScanTheQrCodeWithYourBankingApp,
   "Sao chép nội dung chuyển khoản" => context.l10n.uiCopyTransferReference,
   "Sao chép số tài khoản" => context.l10n.uiCopyAccountNumber,
   "Sao chép số tiền" => context.l10n.uiCopyAmount,
-  "Không tải được QR. Bạn có thể chuyển khoản theo thông tin và nội dung bên trên." =>
-    context.l10n.uiUnableToLoadTheQrCodeUseThe,
+  "Không tải được QR. Bạn có thể chuyển khoản theo thông tin và nội dung bên trên." => context.l10n.uiUnableToLoadTheQrCodeUseThe,
   "Giao dịch thanh toán đang chờ xử lý" => context.l10n.uiPaymentIsPending,
   "đường dẫn thanh toán" => context.l10n.uiPaymentLink,
   "Lưu ý về vé điện tử" => context.l10n.uiAboutYourETicket,
   "Lưu ý khi đơn hàng hết hạn" => context.l10n.uiWhenABookingExpires,
   "Hướng dẫn sau khi chuyển tiền" => context.l10n.uiAfterMakingATransfer,
-  "Đơn hiện tại chưa đủ điều kiện thanh toán hoặc chưa xác minh được trạng thái. " =>
-    context.l10n.uiThisBookingCannotBePaidYetOrIts,
-  "Vui lòng không chuyển thêm tiền. Nhấn \"Kiểm tra kết quả thanh toán\" " =>
-    context.l10n.uiDoNotTransferMoreMoneyTapCheckPayment,
-  "để kiểm tra đơn hiện tại hoặc liên hệ hỗ trợ nếu đã chuyển khoản." =>
-    context.l10n.uiToCheckThisBookingOrContactSupportIf,
+  "Đơn hiện tại chưa đủ điều kiện thanh toán hoặc chưa xác minh được trạng thái. " => context.l10n.uiThisBookingCannotBePaidYetOrIts,
+  "Vui lòng không chuyển thêm tiền. Nhấn \"Kiểm tra kết quả thanh toán\" " => context.l10n.uiDoNotTransferMoreMoneyTapCheckPayment,
+  "để kiểm tra đơn hiện tại hoặc liên hệ hỗ trợ nếu đã chuyển khoản." => context.l10n.uiToCheckThisBookingOrContactSupportIf,
   "Vui lòng chọn chỗ" => context.l10n.uiSelectYourSeats,
   "Chọn điểm trả" => context.l10n.uiSelectDropOff,
   "Nhập thông tin" => context.l10n.uiEnterDetails,
-  "Phí gửi hàng được xác định khi tạo đơn" =>
-    context.l10n.uiShippingFeeIsCalculatedWhenBookingIsCreated,
+  "Phí gửi hàng được xác định khi tạo đơn" => context.l10n.uiShippingFeeIsCalculatedWhenBookingIsCreated,
   "Đang xác minh giá" => context.l10n.uiVerifyingFare,
   "Kiểm tra đơn hiện tại" => context.l10n.uiCheckCurrentBooking,
   "Tạo đơn & Thanh toán" => context.l10n.uiBookPay,
   "Gửi hàng kèm vé" => context.l10n.uiItemsWithYourTicket,
-  "Nhập đủ dài, rộng, cao; mỗi chiều phải lớn hơn 0." =>
-    context.l10n.uiEnterLengthWidthAndHeightEachMustBe,
-  "Kích thước dài, rộng, cao phải là số hợp lệ lớn hơn 0." =>
-    context.l10n.uiLengthWidthAndHeightMustBeValidNumbers,
-  "Kích thước tối đa cho phép là 150 × 80 × 80 cm." =>
-    context.l10n.uiMaximumDimensionsAre1508080Cm,
+  "Nhập đủ dài, rộng, cao; mỗi chiều phải lớn hơn 0." => context.l10n.uiEnterLengthWidthAndHeightEachMustBe,
+  "Kích thước dài, rộng, cao phải là số hợp lệ lớn hơn 0." => context.l10n.uiLengthWidthAndHeightMustBeValidNumbers,
+  "Kích thước tối đa cho phép là 150 × 80 × 80 cm." => context.l10n.uiMaximumDimensionsAre1508080Cm,
   "Hàng" => context.l10n.uiItems,
   "Hàng nhẹ" => context.l10n.uiLightItems,
   "Hàng cồng kềnh" => context.l10n.uiBulkyItems,
@@ -466,47 +375,33 @@ String localizedClientLabel(
   "Tiêu chuẩn" => context.l10n.uiStandard,
   "Dễ vỡ" => context.l10n.uiFragile,
   "Giá trị cao" => context.l10n.uiHighValue,
-  "Đăng ký gửi kiện hàng, xe máy hoặc xe đạp đi cùng chuyến xe" =>
-    context.l10n.uiRegisterParcelsAMotorbikeOrABicycleFor,
-  "Đơn hàng đã tạo hoặc đang xử lý. Thông tin gửi hàng đã được khóa để đảm bảo đồng bộ." =>
-    context.l10n.uiThisBookingHasBeenCreatedOrIsProcessing,
-  "Cước vật phẩm thanh toán riêng tại bến. Thông tin người nhận được lấy theo thông tin liên hệ đặt vé và sức chứa được máy chủ xác nhận khi tạo đơn." =>
-    context.l10n.uiItemFeesArePaidSeparatelyAtTheStation6c5a15,
+  "Đăng ký gửi kiện hàng, xe máy hoặc xe đạp đi cùng chuyến xe" => context.l10n.uiRegisterParcelsAMotorbikeOrABicycleFor,
+  "Đơn hàng đã tạo hoặc đang xử lý. Thông tin gửi hàng đã được khóa để đảm bảo đồng bộ." => context.l10n.uiThisBookingHasBeenCreatedOrIsProcessing,
+  "Cước vật phẩm thanh toán riêng tại bến. Thông tin người nhận được lấy theo thông tin liên hệ đặt vé và sức chứa được máy chủ xác nhận khi tạo đơn." => context.l10n.uiItemFeesArePaidSeparatelyAtTheStation6c5a15,
   "Không tải được tùy chọn gửi hàng." => context.l10n.uiUnableToLoadItemOptions,
-  "Đang kiểm tra dịch vụ gửi hàng, sức chứa và điểm gửi/nhận..." =>
-    context.l10n.uiCheckingShippingServiceCapacityAndDropOffCollection,
+  "Đang kiểm tra dịch vụ gửi hàng, sức chứa và điểm gửi/nhận..." => context.l10n.uiCheckingShippingServiceCapacityAndDropOffCollection,
   "Bỏ gửi hàng" => context.l10n.uiRemoveItems,
-  "Chuyến xe không nhận gửi hàng." =>
-    context.l10n.uiThisTripDoesNotAcceptItemsForShipping,
-  "Vui lòng tắt gửi hàng kèm vé để tiếp tục đặt vé hành khách như bình thường." =>
-    context.l10n.uiTurnOffItemsWithYourTicketToContinue,
-  "Chuyến xe chưa cấu hình điểm gửi/nhận hàng hợp lệ." =>
-    context.l10n.uiThisTripHasNoValidItemDropOff,
-  "Sức chứa gửi hàng còn lại trên chuyến" =>
-    context.l10n.uiRemainingItemCapacityOnThisTrip,
-  "Điểm gửi & nhận hàng trên tuyến" =>
-    context.l10n.uiItemDropOffCollectionPoints,
+  "Chuyến xe không nhận gửi hàng." => context.l10n.uiThisTripDoesNotAcceptItemsForShipping,
+  "Vui lòng tắt gửi hàng kèm vé để tiếp tục đặt vé hành khách như bình thường." => context.l10n.uiTurnOffItemsWithYourTicketToContinue,
+  "Chuyến xe chưa cấu hình điểm gửi/nhận hàng hợp lệ." => context.l10n.uiThisTripHasNoValidItemDropOff,
+  "Sức chứa gửi hàng còn lại trên chuyến" => context.l10n.uiRemainingItemCapacityOnThisTrip,
+  "Điểm gửi & nhận hàng trên tuyến" => context.l10n.uiItemDropOffCollectionPoints,
   "Điểm gửi hàng *" => context.l10n.uiItemDropOffPoint,
   "Điểm nhận hàng *" => context.l10n.uiItemCollectionPoint,
-  "Chuyến xe chưa có danh mục hàng hóa hợp lệ. Không thể thêm kiện hàng." =>
-    context.l10n.uiNoValidItemCategoriesAreAvailableForThis,
+  "Chuyến xe chưa có danh mục hàng hóa hợp lệ. Không thể thêm kiện hàng." => context.l10n.uiNoValidItemCategoriesAreAvailableForThis,
   "Thêm kiện hàng" => context.l10n.uiAddItem,
-  "Chưa có kiện hàng nào. Nhấn \"Thêm kiện hàng\" để khai báo thông tin hàng gửi." =>
-    context.l10n.uiNoItemsAddedTapAddItemToEnter,
+  "Chưa có kiện hàng nào. Nhấn \"Thêm kiện hàng\" để khai báo thông tin hàng gửi." => context.l10n.uiNoItemsAddedTapAddItemToEnter,
   "Sửa kiện hàng" => context.l10n.uiEditItem,
   "Xóa kiện hàng" => context.l10n.uiRemoveItem,
   "Thêm kiện hàng mới" => context.l10n.uiAddNewItem,
   "Phân loại kiện hàng" => context.l10n.uiItemCategory,
   "Tên kiện hàng *" => context.l10n.uiItemName,
-  "VD: Xe máy Honda Vision / Xe đạp thể thao" =>
-    context.l10n.uiEGHondaVisionMotorbikeSportsBicycle,
-  "VD: Thùng quà, tài liệu, vali..." =>
-    context.l10n.uiEGGiftBoxDocumentsSuitcase,
+  "VD: Xe máy Honda Vision / Xe đạp thể thao" => context.l10n.uiEGHondaVisionMotorbikeSportsBicycle,
+  "VD: Thùng quà, tài liệu, vali..." => context.l10n.uiEGGiftBoxDocumentsSuitcase,
   "Số lượng *" => context.l10n.uiQuantity,
   "Khối lượng cố định (kg)" => context.l10n.uiFixedWeightKg,
   "Khối lượng (kg, ≤40) *" => context.l10n.uiWeightKg40,
-  "Kích thước tùy chọn (cm - tối đa 150 × 80 × 80 cm)" =>
-    context.l10n.uiOptionalDimensionsCmMaximum1508080Cm,
+  "Kích thước tùy chọn (cm - tối đa 150 × 80 × 80 cm)" => context.l10n.uiOptionalDimensionsCmMaximum1508080Cm,
   "Dài (≤150)" => context.l10n.uiLength150,
   "Rộng (≤80)" => context.l10n.uiWidth80,
   "Cao (≤80)" => context.l10n.uiHeight80,
@@ -524,155 +419,109 @@ String localizedClientLabel(
   "Hành lý đi kèm" => context.l10n.uiAccompaniedLuggage,
   "Phiên đặt vé đã kết thúc." => context.l10n.uiThisBookingSessionHasEnded,
   "Bỏ phần đang nhập?" => context.l10n.uiDiscardUnsavedDetails,
-  "Mục chưa lưu sẽ bị bỏ. Các kiện đã lưu vẫn được giữ nguyên." =>
-    context.l10n.uiUnsavedDetailsWillBeDiscardedSavedItemsWill,
+  "Mục chưa lưu sẽ bị bỏ. Các kiện đã lưu vẫn được giữ nguyên." => context.l10n.uiUnsavedDetailsWillBeDiscardedSavedItemsWill,
   "Nhập tiếp" => context.l10n.uiKeepEditing,
   "Bỏ phần đang nhập" => context.l10n.uiDiscardUnsavedDetails5d5a16,
   "Cước phí dự tính" => context.l10n.uiEstimatedFee,
-  "Cước được dự tính theo gói của nhà xe và có thể thay đổi sau khi kiểm tra vật phẩm. Thanh toán tại bến khi giao vật phẩm, không cộng vào tiền vé thanh toán trực tuyến." =>
-    context.l10n.uiThisEstimateUsesTheOperatorSPackagesAnd,
-  "Lưu hoặc hủy mục đang nhập trước khi hoàn tất." =>
-    context.l10n.uiSaveOrDiscardTheCurrentItemBeforeFinishing,
+  "Cước được dự tính theo gói của nhà xe và có thể thay đổi sau khi kiểm tra vật phẩm. Thanh toán tại bến khi giao vật phẩm, không cộng vào tiền vé thanh toán trực tuyến." => context.l10n.uiThisEstimateUsesTheOperatorSPackagesAnd,
+  "Lưu hoặc hủy mục đang nhập trước khi hoàn tất." => context.l10n.uiSaveOrDiscardTheCurrentItemBeforeFinishing,
   "Thông tin hành lý" => context.l10n.uiLuggageInformation,
-  "Hành lý xách tay được miễn phí trong hạn mức nhà xe. Thêm kiện ký gửi hoặc phương tiện để xem cước dự tính. Các lựa chọn được quản lý riêng theo từng chặng." =>
-    context.l10n.uiCarryOnLuggageIsFreeWithinTheOperator,
+  "Hành lý xách tay được miễn phí trong hạn mức nhà xe. Thêm kiện ký gửi hoặc phương tiện để xem cước dự tính. Các lựa chọn được quản lý riêng theo từng chặng." => context.l10n.uiCarryOnLuggageIsFreeWithinTheOperator,
   "Hạn mức xách tay theo nhà xe" => context.l10n.uiOperatorCarryOnAllowance,
-  "Mỗi hành khách được mang một kiện xách tay trong hạn mức. Kiện vượt hạn mức cần kiểm tra điều kiện ký gửi. Hạn mức áp dụng theo chuyến đang chọn." =>
-    context.l10n.uiEachPassengerMayBringOneCarryOnItem,
+  "Mỗi hành khách được mang một kiện xách tay trong hạn mức. Kiện vượt hạn mức cần kiểm tra điều kiện ký gửi. Hạn mức áp dụng theo chuyến đang chọn." => context.l10n.uiEachPassengerMayBringOneCarryOnItem,
   "Phương tiện" => context.l10n.uiVehicles,
   "Cần kiểm tra lại" => context.l10n.uiNeedsReview,
-  "Phiên đã thay đổi. Vui lòng mở lại đặt vé." =>
-    context.l10n.uiYourSessionHasChangedOpenBookingAgain,
+  "Phiên đã thay đổi. Vui lòng mở lại đặt vé." => context.l10n.uiYourSessionHasChangedOpenBookingAgain,
   "Sửa hành lý" => context.l10n.uiEditLuggage,
   "Thêm hành lý ký gửi" => context.l10n.uiAddCheckedLuggage,
   "Xem hành lý" => context.l10n.uiViewLuggage,
-  "Nhập khối lượng xách tay hợp lệ (> 0 kg)." =>
-    context.l10n.uiEnterAValidCarryOnWeight0Kg,
-  "Số kiện xách tay phải từ 1 trở lên." =>
-    context.l10n.uiCarryOnQuantityMustBeAtLeast1,
+  "Nhập khối lượng xách tay hợp lệ (> 0 kg)." => context.l10n.uiEnterAValidCarryOnWeight0Kg,
+  "Số kiện xách tay phải từ 1 trở lên." => context.l10n.uiCarryOnQuantityMustBeAtLeast1,
   "Hành lý ký gửi" => context.l10n.uiCheckedLuggage,
   "Xe đạp đi kèm" => context.l10n.uiAccompanyingBicycle,
-  "Nhập đủ cả 3 chiều Dài, Rộng, Cao (hoặc để trống cả 3)." =>
-    context.l10n.uiEnterAllThreeDimensionsOrLeaveAllThree,
-  "Kích thước Dài, Rộng, Cao phải là số hợp lệ lớn hơn 0." =>
-    context.l10n.uiLengthWidthAndHeightMustBeValidNumbers8bcef9,
-  "Khối lượng hàng phải là số hợp lệ lớn hơn 0." =>
-    context.l10n.uiItemWeightMustBeAValidNumberGreater,
+  "Nhập đủ cả 3 chiều Dài, Rộng, Cao (hoặc để trống cả 3)." => context.l10n.uiEnterAllThreeDimensionsOrLeaveAllThree,
+  "Kích thước Dài, Rộng, Cao phải là số hợp lệ lớn hơn 0." => context.l10n.uiLengthWidthAndHeightMustBeValidNumbers8bcef9,
+  "Khối lượng hàng phải là số hợp lệ lớn hơn 0." => context.l10n.uiItemWeightMustBeAValidNumberGreater,
   "Kiện hành lý" => context.l10n.uiLuggageItem,
   "Vui lòng nhập tên kiện hành lý." => context.l10n.uiEnterALuggageItemName,
-  "Số lượng phải là số nguyên ≥ 1." =>
-    context.l10n.uiQuantityMustBeAWholeNumber1,
-  "Vui lòng kiểm tra lại khối lượng và kích thước kiện hành lý." =>
-    context.l10n.uiCheckTheLuggageWeightAndDimensions,
-  "Kiện xách tay đã thay đổi. Vui lòng mở lại thao tác chuyển ký gửi." =>
-    context.l10n.uiTheCarryOnItemHasChangedStartThe,
+  "Số lượng phải là số nguyên ≥ 1." => context.l10n.uiQuantityMustBeAWholeNumber1,
+  "Vui lòng kiểm tra lại khối lượng và kích thước kiện hành lý." => context.l10n.uiCheckTheLuggageWeightAndDimensions,
+  "Kiện xách tay đã thay đổi. Vui lòng mở lại thao tác chuyển ký gửi." => context.l10n.uiTheCarryOnItemHasChangedStartThe,
   "Đóng thông báo" => context.l10n.uiDismissMessage,
-  "Đơn hàng đã tạo hoặc đang xử lý. Thông tin hành lý đi kèm đã được khóa để đảm bảo đồng bộ." =>
-    context.l10n.uiThisBookingHasBeenCreatedOrIsProcessing81566a,
-  "Phiên đăng nhập đã thay đổi. Vui lòng mở lại đặt vé để khai báo hành lý." =>
-    context.l10n.uiYourSignInSessionHasChangedOpenBooking,
-  "Đang chọn: Không thêm hành lý ký gửi (chỉ đặt vé hành khách)." =>
-    context.l10n.uiSelectedNoCheckedLuggagePassengerTicketsOnly,
-  "Xem chính sách & Khai báo hành lý đi kèm" =>
-    context.l10n.uiViewPolicyAddLuggage,
-  "Đang tải chính sách hành lý của nhà xe và sức chứa trên chuyến..." =>
-    context.l10n.uiLoadingTheOperatorSLuggagePolicyAndTrip,
+  "Đơn hàng đã tạo hoặc đang xử lý. Thông tin hành lý đi kèm đã được khóa để đảm bảo đồng bộ." => context.l10n.uiThisBookingHasBeenCreatedOrIsProcessing81566a,
+  "Phiên đăng nhập đã thay đổi. Vui lòng mở lại đặt vé để khai báo hành lý." => context.l10n.uiYourSignInSessionHasChangedOpenBooking,
+  "Đang chọn: Không thêm hành lý ký gửi (chỉ đặt vé hành khách)." => context.l10n.uiSelectedNoCheckedLuggagePassengerTicketsOnly,
+  "Xem chính sách & Khai báo hành lý đi kèm" => context.l10n.uiViewPolicyAddLuggage,
+  "Đang tải chính sách hành lý của nhà xe và sức chứa trên chuyến..." => context.l10n.uiLoadingTheOperatorSLuggagePolicyAndTrip,
   "Không thêm hành lý ký gửi" => context.l10n.uiNoCheckedLuggage,
-  "Không tải được chính sách hành lý." =>
-    context.l10n.uiUnableToLoadTheLuggagePolicy,
-  "Chính sách hành lý đã quá hạn 5 phút. Vui lòng tải lại để tiếp tục." =>
-    context.l10n.uiThisLuggagePolicyIsOver5MinutesOld,
+  "Không tải được chính sách hành lý." => context.l10n.uiUnableToLoadTheLuggagePolicy,
+  "Chính sách hành lý đã quá hạn 5 phút. Vui lòng tải lại để tiếp tục." => context.l10n.uiThisLuggagePolicyIsOver5MinutesOld,
   "Tải lại chính sách" => context.l10n.uiRefreshPolicy,
   "1. Hành lý xách tay miễn phí" => context.l10n.ui1FreeCarryOnLuggage,
   "Quy định xách tay" => context.l10n.uiCarryOnRules,
-  "Mỗi hành khách được khai báo một kiện xách tay trong hạn mức. Kiện vượt hạn mức có thể chuyển sang ký gửi khi chuyến xe còn nhận." =>
-    context.l10n.uiEachPassengerMayRegisterOneCarryOnItem,
+  "Mỗi hành khách được khai báo một kiện xách tay trong hạn mức. Kiện vượt hạn mức có thể chuyển sang ký gửi khi chuyến xe còn nhận." => context.l10n.uiEachPassengerMayRegisterOneCarryOnItem,
   "Sửa kiện xách tay" => context.l10n.uiEditCarryOnItem,
   "Xóa kiện xách tay" => context.l10n.uiRemoveCarryOnItem,
   "Chuyển sang hành lý ký gửi" => context.l10n.uiMoveToCheckedLuggage,
   "Khai báo kiện xách tay" => context.l10n.uiAddCarryOnItem,
   "Khai báo kiện xách tay miễn phí" => context.l10n.uiAddFreeCarryOnItem,
   "Lưu kiện xách tay" => context.l10n.uiSaveCarryOnItem,
-  "Chuyến xe không nhận hành lý ký gửi." =>
-    context.l10n.uiThisTripDoesNotAcceptCheckedLuggage,
-  "Bạn vẫn có thể mang hành lý xách tay miễn phí đúng hạn mức hoặc bấm \"Không thêm hành lý ký gửi\" để tiếp tục đặt vé." =>
-    context.l10n.uiYouCanStillBringFreeCarryOnLuggage,
-  "Số lượng và loại hành lý phụ thuộc sức chứa còn lại của chuyến xe. Hệ thống sẽ kiểm tra khi bạn chọn hành lý." =>
-    context.l10n.uiLuggageQuantitiesAndTypesDependOnRemainingCapacity,
-  "Chuyến xe chưa cấu hình điểm gửi/nhận hành lý ký gửi hợp lệ." =>
-    context.l10n.uiThisTripHasNoValidCheckedLuggageDrop,
+  "Chuyến xe không nhận hành lý ký gửi." => context.l10n.uiThisTripDoesNotAcceptCheckedLuggage,
+  "Bạn vẫn có thể mang hành lý xách tay miễn phí đúng hạn mức hoặc bấm \"Không thêm hành lý ký gửi\" để tiếp tục đặt vé." => context.l10n.uiYouCanStillBringFreeCarryOnLuggage,
+  "Số lượng và loại hành lý phụ thuộc sức chứa còn lại của chuyến xe. Hệ thống sẽ kiểm tra khi bạn chọn hành lý." => context.l10n.uiLuggageQuantitiesAndTypesDependOnRemainingCapacity,
+  "Chuyến xe chưa cấu hình điểm gửi/nhận hành lý ký gửi hợp lệ." => context.l10n.uiThisTripHasNoValidCheckedLuggageDrop,
   "Xe đạp / Xe máy" => context.l10n.uiBicycleMotorbike,
-  "Điểm gửi & nhận hành lý ký gửi trên tuyến" =>
-    context.l10n.uiCheckedLuggageDropOffCollectionPoints,
+  "Điểm gửi & nhận hành lý ký gửi trên tuyến" => context.l10n.uiCheckedLuggageDropOffCollectionPoints,
   "Điểm gửi hành lý *" => context.l10n.uiLuggageDropOffPoint,
   "Điểm nhận hành lý *" => context.l10n.uiLuggageCollectionPoint,
   "Sửa hành lý ký gửi" => context.l10n.uiEditCheckedLuggage,
   "Xóa hành lý ký gửi" => context.l10n.uiRemoveCheckedLuggage,
   "Thêm phương tiện gửi kèm" => context.l10n.uiAddAccompanyingVehicle,
   "Thêm kiện hành lý ký gửi" => context.l10n.uiAddCheckedLuggageItem,
-  "Chọn gói hành lý (S / M / L / XL):" =>
-    context.l10n.uiSelectLuggagePackageSMLXl,
+  "Chọn gói hành lý (S / M / L / XL):" => context.l10n.uiSelectLuggagePackageSMLXl,
   "Loại phương tiện đi kèm:" => context.l10n.uiAccompanyingVehicleType,
-  "Phân nhóm xe máy (Phí tham khảo):" =>
-    context.l10n.uiMotorbikeCategoryEstimatedFee,
+  "Phân nhóm xe máy (Phí tham khảo):" => context.l10n.uiMotorbikeCategoryEstimatedFee,
   "Tên phương tiện *" => context.l10n.uiVehicleName,
   "Tên kiện hành lý *" => context.l10n.uiLuggageItemName,
-  "VD: Xe máy Honda Vision / Xe đạp Giant" =>
-    context.l10n.uiEGHondaVisionMotorbikeGiantBicycle,
+  "VD: Xe máy Honda Vision / Xe đạp Giant" => context.l10n.uiEGHondaVisionMotorbikeGiantBicycle,
   "VD: Vali hành lý, thùng quà..." => context.l10n.uiEGSuitcaseGiftBox,
   "Khối lượng quy định (kg)" => context.l10n.uiSpecifiedWeightKg,
   "Khối lượng (kg) *" => context.l10n.uiWeightKg,
   "Kích thước chi tiết" => context.l10n.uiDetailedDimensions,
-  "Kích thước và khối lượng quy đổi" =>
-    context.l10n.uiDimensionsAndVolumetricWeight,
-  "Nhập số đo thực tế theo cm. Khối lượng quy đổi = Dài × Rộng × Cao / 5.000, làm tròn một chữ số thập phân. Khối lượng tính cước là số lớn hơn giữa cân nặng và khối lượng quy đổi. Không dùng kích thước tối đa của gói thay cho số đo thực tế." =>
-    context.l10n.uiEnterActualDimensionsInCmVolumetricWeightLength,
+  "Kích thước và khối lượng quy đổi" => context.l10n.uiDimensionsAndVolumetricWeight,
+  "Nhập số đo thực tế theo cm. Khối lượng quy đổi = Dài × Rộng × Cao / 5.000, làm tròn một chữ số thập phân. Khối lượng tính cước là số lớn hơn giữa cân nặng và khối lượng quy đổi. Không dùng kích thước tối đa của gói thay cho số đo thực tế." => context.l10n.uiEnterActualDimensionsInCmVolumetricWeightLength,
   "Dài (cm)" => context.l10n.uiLengthCm,
   "Rộng (cm)" => context.l10n.uiWidthCm,
   "Bảo quản và ghi chú" => context.l10n.uiHandlingAndNotes,
-  "Chọn dịch vụ phù hợp nếu kiện dễ vỡ hoặc có giá trị. Phụ phí hiển thị theo chính sách nhà xe." =>
-    context.l10n.uiSelectSuitableHandlingForFragileOrValuableItems,
+  "Chọn dịch vụ phù hợp nếu kiện dễ vỡ hoặc có giá trị. Phụ phí hiển thị theo chính sách nhà xe." => context.l10n.uiSelectSuitableHandlingForFragileOrValuableItems,
   "Ghi chú (tùy chọn)" => context.l10n.uiNotesOptional,
   "Cập nhật mục ký gửi" => context.l10n.uiUpdateCheckedItem,
   "Lưu mục ký gửi" => context.l10n.uiSaveCheckedItem,
   "Đang kiểm tra điều kiện gói" => context.l10n.uiCheckingPackageEligibility,
-  "Đây là cước dự tính theo gói của nhà xe. Thanh toán tại bến khi giao vật phẩm, không cộng vào tiền vé thanh toán trực tuyến." =>
-    context.l10n.uiThisFeeIsEstimatedUsingTheOperatorS,
+  "Đây là cước dự tính theo gói của nhà xe. Thanh toán tại bến khi giao vật phẩm, không cộng vào tiền vé thanh toán trực tuyến." => context.l10n.uiThisFeeIsEstimatedUsingTheOperatorS,
   "Hàng dễ vỡ" => context.l10n.uiFragileItems,
   "Hàng giá trị cao" => context.l10n.uiHighValueItems,
   "Xe số" => context.l10n.uiManualMotorbike,
   "Xe phân khối lớn" => context.l10n.uiLargeDisplacementMotorbike,
-  "Thời gian giữ ghế đã hết. Vui lòng chọn lại ghế." =>
-    context.l10n.uiYourSeatHoldHasExpiredSelectYourSeats,
-  "Nhập họ tên và số điện thoại hợp lệ để tiếp tục" =>
-    context.l10n.uiEnterAValidNameAndPhoneNumberTo,
-  "Hoàn tất hành lý đi kèm hoặc chọn \"Không thêm hành lý ký gửi\"" =>
-    context.l10n.uiCompleteLuggageDetailsOrSelectNoCheckedLuggage,
-  "Hoàn tất thông tin gửi hàng hoặc tắt gửi hàng để tiếp tục" =>
-    context.l10n.uiCompleteItemDetailsOrTurnOffShippingTo,
-  "Tiếp theo: xem lại đặt vé & mã ưu đãi" =>
-    context.l10n.uiNextReviewBookingPromoCode,
+  "Thời gian giữ ghế đã hết. Vui lòng chọn lại ghế." => context.l10n.uiYourSeatHoldHasExpiredSelectYourSeats,
+  "Nhập họ tên và số điện thoại hợp lệ để tiếp tục" => context.l10n.uiEnterAValidNameAndPhoneNumberTo,
+  "Hoàn tất hành lý đi kèm hoặc chọn \"Không thêm hành lý ký gửi\"" => context.l10n.uiCompleteLuggageDetailsOrSelectNoCheckedLuggage,
+  "Hoàn tất thông tin gửi hàng hoặc tắt gửi hàng để tiếp tục" => context.l10n.uiCompleteItemDetailsOrTurnOffShippingTo,
+  "Tiếp theo: xem lại đặt vé & mã ưu đãi" => context.l10n.uiNextReviewBookingPromoCode,
   "Kiểm tra kết quả thanh toán" => context.l10n.uiCheckPaymentResult,
   "Đã thanh toán:" => context.l10n.uiPaidf4bf31,
   "Giá trị đơn:" => context.l10n.uiBookingValue,
-  "Đã xác nhận thanh toán. Nhấn kiểm tra để nhận vé." =>
-    context.l10n.uiPaymentConfirmedTapCheckToGetYourTickets,
-  "Đơn đặt vé đã hết hạn thanh toán." =>
-    context.l10n.uiTheBookingPaymentDeadlineHasExpired,
-  "Kết quả chưa xác định. Vui lòng kiểm tra Vé của tôi." =>
-    context.l10n.uiResultUnconfirmedCheckMyTickets,
-  "Đơn đã tạo vẫn được giữ nguyên. Hãy kiểm tra đơn hiện tại trước khi tiếp tục; không tạo đơn thay thế." =>
-    context.l10n.uiYourExistingBookingIsPreservedCheckItBefore,
-  "Thông tin bạn đã nhập được giữ lại. Trước khi tiếp tục, hệ thống sẽ kiểm tra lại chỗ trống và thời gian giữ ghế." =>
-    context.l10n.uiYourEnteredDetailsAreKeptSeatAvailabilityAnd,
+  "Đã xác nhận thanh toán. Nhấn kiểm tra để nhận vé." => context.l10n.uiPaymentConfirmedTapCheckToGetYourTickets,
+  "Đơn đặt vé đã hết hạn thanh toán." => context.l10n.uiTheBookingPaymentDeadlineHasExpired,
+  "Kết quả chưa xác định. Vui lòng kiểm tra Vé của tôi." => context.l10n.uiResultUnconfirmedCheckMyTickets,
+  "Đơn đã tạo vẫn được giữ nguyên. Hãy kiểm tra đơn hiện tại trước khi tiếp tục; không tạo đơn thay thế." => context.l10n.uiYourExistingBookingIsPreservedCheckItBefore,
+  "Thông tin bạn đã nhập được giữ lại. Trước khi tiếp tục, hệ thống sẽ kiểm tra lại chỗ trống và thời gian giữ ghế." => context.l10n.uiYourEnteredDetailsAreKeptSeatAvailabilityAnd,
   "Kiểm tra vé/đơn" => context.l10n.uiCheckTicketBooking,
   "Quay lại đặt vé" => context.l10n.uiBackToBooking,
   "Liên hệ hỗ trợ" => context.l10n.uiContactSupport,
-  "Không thể tải sơ đồ ghế. Vui lòng thử lại." =>
-    context.l10n.uiUnableToLoadTheSeatMapTryAgain,
+  "Không thể tải sơ đồ ghế. Vui lòng thử lại." => context.l10n.uiUnableToLoadTheSeatMapTryAgain,
   "Điểm đón" => context.l10n.uiPickUpcdcaa5,
-  "Bạn sẽ chọn điểm đón/trả ở bước tiếp theo" =>
-    context.l10n.uiYouWillSelectPickUpDropOffPoints,
+  "Bạn sẽ chọn điểm đón/trả ở bước tiếp theo" => context.l10n.uiYouWillSelectPickUpDropOffPoints,
   "Tiếp theo: chọn điểm trả" => context.l10n.uiNextSelectDropOff,
   "Tiếp theo: thông tin hành khách" => context.l10n.uiNextPassengerDetails,
   "Chi tiết ghế đã chọn" => context.l10n.uiSelectedSeatDetails,
@@ -686,11 +535,9 @@ String localizedClientLabel(
   "đã hoàn thành" => context.l10n.uiCompleted,
   "chưa tới" => context.l10n.uiUpcomingStep,
   "Nhập mã khuyến mãi để tiếp tục." => context.l10n.uiEnterAPromoCodeToContinue,
-  "Chưa xác nhận được mã. Vui lòng thử lại." =>
-    context.l10n.uiUnableToVerifyTheCodeTryAgain,
+  "Chưa xác nhận được mã. Vui lòng thử lại." => context.l10n.uiUnableToVerifyTheCodeTryAgain,
   "Mã khuyến mãi" => context.l10n.uiPromoCode,
-  "Nhập mã để kiểm tra ưu đãi cho chuyến đi của bạn." =>
-    context.l10n.uiEnterACodeToCheckOffersForYour,
+  "Nhập mã để kiểm tra ưu đãi cho chuyến đi của bạn." => context.l10n.uiEnterACodeToCheckOffersForYour,
   "Nhập mã khuyến mãi" => context.l10n.uiEnterPromoCode,
   "Ví dụ: VEXGO30" => context.l10n.uiExampleVexgo30,
   "Đang kiểm tra…" => context.l10n.uiChecking,
@@ -707,10 +554,8 @@ String localizedClientLabel(
   "Cửa lên xuống" => context.l10n.uiDoor,
   "Chưa có sơ đồ ghế." => context.l10n.uiNoSeatMapAvailable,
   "Cuối xe" => context.l10n.uiRear,
-  "Chưa có điểm dừng cho chuyến xe này. Vui lòng quay lại chọn chuyến khác." =>
-    context.l10n.uiNoStopsAreAvailableForThisTripGo,
-  "Mã giảm giá không hợp lệ hoặc đã hết hạn!" =>
-    context.l10n.uiThePromoCodeIsInvalidOrExpired,
+  "Chưa có điểm dừng cho chuyến xe này. Vui lòng quay lại chọn chuyến khác." => context.l10n.uiNoStopsAreAvailableForThisTripGo,
+  "Mã giảm giá không hợp lệ hoặc đã hết hạn!" => context.l10n.uiThePromoCodeIsInvalidOrExpired,
   "Chọn mã giảm giá VexGo" => context.l10n.uiSelectAVexgoPromoCode,
   "Nhập mã khuyến mãi..." => context.l10n.uiEnterPromoCodeac6007,
   "Gỡ bỏ" => context.l10n.uiRemove,
@@ -724,25 +569,20 @@ String localizedClientLabel(
   "Số điện thoại không hợp lệ." => context.l10n.uiInvalidPhoneNumber,
   "Tra cứu chứng từ thanh toán" => context.l10n.uiLookUpPaymentReceipt,
   "Đăng nhập để xem tất cả vé" => context.l10n.uiSignInToViewAllTickets,
-  "Nhập mã vé (VXG-...) hoặc SĐT tra cứu..." =>
-    context.l10n.uiEnterTicketCodeVxgOrPhoneNumber,
+  "Nhập mã vé (VXG-...) hoặc SĐT tra cứu..." => context.l10n.uiEnterTicketCodeVxgOrPhoneNumber,
   "Xóa tìm kiếm" => context.l10n.uiClearSearch,
   "Sắp đi" => context.l10n.uiUpcoming,
   "Đã đi" => context.l10n.uiPastTrips,
   "Không thể tải danh sách vé" => context.l10n.uiUnableToLoadTickets,
-  "Đã xảy ra lỗi trong quá trình tải dữ liệu. Vui lòng thử lại." =>
-    context.l10n.uiAnErrorOccurredWhileLoadingDataTryAgain,
+  "Đã xảy ra lỗi trong quá trình tải dữ liệu. Vui lòng thử lại." => context.l10n.uiAnErrorOccurredWhileLoadingDataTryAgain,
   "Không tìm thấy vé phù hợp" => context.l10n.uiNoMatchingTickets,
   "Xóa bộ lọc tìm kiếm" => context.l10n.uiClearSearchFilters,
   "Chưa có chuyến xe nào sắp đi" => context.l10n.uiNoUpcomingTrips,
-  "Khám phá ngay hàng trăm chuyến xe khách liên tỉnh chất lượng cao với giá ưu đãi!" =>
-    context.l10n.uiDiscoverIntercityBusTripsAtGreatFares,
+  "Khám phá ngay hàng trăm chuyến xe khách liên tỉnh chất lượng cao với giá ưu đãi!" => context.l10n.uiDiscoverIntercityBusTripsAtGreatFares,
   "Chưa có lịch sử chuyến đi" => context.l10n.uiNoPastTripsYet,
-  "Các chuyến xe bạn đã hoàn thành sẽ hiển thị tại đây để bạn có thể xem lại hoặc đánh giá." =>
-    context.l10n.uiYourCompletedTripsWillAppearHereSoYou,
+  "Các chuyến xe bạn đã hoàn thành sẽ hiển thị tại đây để bạn có thể xem lại hoặc đánh giá." => context.l10n.uiYourCompletedTripsWillAppearHereSoYou,
   "Không có vé nào bị hủy" => context.l10n.uiNoCancelledTickets,
-  "Các vé đã hủy được hiển thị tại đây. Để yêu cầu hoàn tiền, vui lòng liên hệ hỗ trợ." =>
-    context.l10n.uiCancelledTicketsAppearHereContactSupportToRequest,
+  "Các vé đã hủy được hiển thị tại đây. Để yêu cầu hoàn tiền, vui lòng liên hệ hỗ trợ." => context.l10n.uiCancelledTicketsAppearHereContactSupportToRequest,
   "Tìm chuyến ngay" => context.l10n.uiFindATrip,
   "Chi tiết vé xe" => context.l10n.uiTicketDetails,
   "Đang tải thông tin vé..." => context.l10n.uiLoadingTicketDetails,
@@ -750,24 +590,20 @@ String localizedClientLabel(
   "Đã sao chép số liên hệ." => context.l10n.uiContactNumberCopied,
   "Cập nhật trạng thái vé" => context.l10n.uiRefreshTicketStatus,
   "Thông tin liên hệ chuyến đi" => context.l10n.uiTripContactDetails,
-  "Nhà xe chưa cung cấp số liên hệ." =>
-    context.l10n.uiTheOperatorHasNotProvidedAContactNumber,
+  "Nhà xe chưa cung cấp số liên hệ." => context.l10n.uiTheOperatorHasNotProvidedAContactNumber,
   "Sao chép số" => context.l10n.uiCopyNumber,
   "Tìm chuyến khác" => context.l10n.uiFindAnotherTrip,
   "Hủy vé" => context.l10n.uiCancelTicket,
   "Đánh giá chuyến đi" => context.l10n.uiRateYourTrip,
   "Đặt lại chuyến xe này" => context.l10n.uiBookThisTripAgain,
-  "Vé này đã bị hủy. Hệ thống không hoàn tiền online. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền theo chính sách nhà xe." =>
-    context.l10n.uiThisTicketHasBeenCancelledOnlineRefundsAre,
+  "Vé này đã bị hủy. Hệ thống không hoàn tiền online. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền theo chính sách nhà xe." => context.l10n.uiThisTicketHasBeenCancelledOnlineRefundsAre,
   "Tìm vé mới" => context.l10n.uiFindANewTicket,
-  "Phiên đã thay đổi. Vui lòng mở lại thông tin vé." =>
-    context.l10n.uiYourSessionHasChangedOpenTicketDetailsAgain,
+  "Phiên đã thay đổi. Vui lòng mở lại thông tin vé." => context.l10n.uiYourSessionHasChangedOpenTicketDetailsAgain,
   "Nhà xe VexGo" => context.l10n.uiVexgoOperator,
   "Xe khách chất lượng cao" => context.l10n.uiQualityBusService,
   "Mã QR lên xe, chạm để phóng to" => context.l10n.uiBoardingQrCodeTapToEnlarge,
   "Chạm để phóng to mã QR" => context.l10n.uiTapToEnlargeQrCode,
-  "Dùng mã này khi lên xe tại điểm đón" =>
-    context.l10n.uiUseThisCodeWhenBoardingAtYourPick,
+  "Dùng mã này khi lên xe tại điểm đón" => context.l10n.uiUseThisCodeWhenBoardingAtYourPick,
   "Chỗ ngồi" => context.l10n.uiSeat,
   "Ngày khởi hành" => context.l10n.uiDepartureDate6d003e,
   "Hành khách:" => context.l10n.uiPassenger,
@@ -778,75 +614,52 @@ String localizedClientLabel(
   "Chưa có dữ liệu" => context.l10n.uiNoDataAvailable,
   "Lý do hủy:" => context.l10n.uiCancellationReason525ac0,
   "Hủy theo yêu cầu" => context.l10n.uiCancelledOnRequest,
-  "Vé đã bị hủy. Mã QR không khả dụng." =>
-    context.l10n.uiThisTicketIsCancelledTheQrCodeIs,
+  "Vé đã bị hủy. Mã QR không khả dụng." => context.l10n.uiThisTicketIsCancelledTheQrCodeIs,
   "Chuyến đi đã hoàn thành." => context.l10n.uiThisTripIsCompleted,
   "Chưa có xác nhận thanh toán" => context.l10n.uiPaymentNotYetConfirmed,
-  "Mã QR chưa khả dụng cho vé này." =>
-    context.l10n.uiTheQrCodeIsNotAvailableForThis,
+  "Mã QR chưa khả dụng cho vé này." => context.l10n.uiTheQrCodeIsNotAvailableForThis,
   "Chưa thanh toán" => context.l10n.uiUnpaid,
   "Thay đổi kế hoạch cá nhân" => context.l10n.uiChangeOfPlans,
-  "Chưa xác minh kết quả hủy trước đó. Vui lòng kiểm tra trạng thái." =>
-    context.l10n.uiThePreviousCancellationResultIsUnconfirmedCheckIts,
-  "Không có thông tin phí hủy hợp lệ." =>
-    context.l10n.uiNoValidCancellationFeeIsAvailable,
-  "Không thể tải thông tin vé và phí hủy. Vui lòng thử lại." =>
-    context.l10n.uiUnableToLoadTicketDetailsAndCancellationFees,
-  "Đặt nhầm ngày/giờ khởi hành" =>
-    context.l10n.uiBookedTheWrongDepartureDateTime,
-  "Tìm được phương tiện di chuyển khác" =>
-    context.l10n.uiFoundAlternativeTransport,
-  "Lý do sức khỏe / việc bận đột xuất" =>
-    context.l10n.uiHealthReasonsUnexpectedCommitments,
-  "Đang tải phí hủy hiện tại..." =>
-    context.l10n.uiLoadingCurrentCancellationFee,
+  "Chưa xác minh kết quả hủy trước đó. Vui lòng kiểm tra trạng thái." => context.l10n.uiThePreviousCancellationResultIsUnconfirmedCheckIts,
+  "Không có thông tin phí hủy hợp lệ." => context.l10n.uiNoValidCancellationFeeIsAvailable,
+  "Không thể tải thông tin vé và phí hủy. Vui lòng thử lại." => context.l10n.uiUnableToLoadTicketDetailsAndCancellationFees,
+  "Đặt nhầm ngày/giờ khởi hành" => context.l10n.uiBookedTheWrongDepartureDateTime,
+  "Tìm được phương tiện di chuyển khác" => context.l10n.uiFoundAlternativeTransport,
+  "Lý do sức khỏe / việc bận đột xuất" => context.l10n.uiHealthReasonsUnexpectedCommitments,
+  "Đang tải phí hủy hiện tại..." => context.l10n.uiLoadingCurrentCancellationFee,
   "Hủy vé xe" => context.l10n.uiCancelBusTicket,
   "Không thể hủy vé" => context.l10n.uiUnableToCancelTicket,
-  "Không đủ điều kiện hủy vé trực tuyến" =>
-    context.l10n.uiThisTicketIsNotEligibleForOnlineCancellation,
+  "Không đủ điều kiện hủy vé trực tuyến" => context.l10n.uiThisTicketIsNotEligibleForOnlineCancellation,
   "Sao chép" => context.l10n.uiCopy,
   "Đã hiểu và Đóng" => context.l10n.uiGotItClose,
   "Tiền vé đã thanh toán:" => context.l10n.uiTicketAmountPaid,
   "Giá trị vé:" => context.l10n.uiTicketValue,
   "Số tiền dự kiến hoàn lại:" => context.l10n.uiEstimatedRefundAmount,
-  "Hệ thống không hoàn tiền online. Sau khi hủy vé, vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền theo chính sách nhà xe." =>
-    context.l10n.uiOnlineRefundsAreNotAvailableAfterCancellingContact,
+  "Hệ thống không hoàn tiền online. Sau khi hủy vé, vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền theo chính sách nhà xe." => context.l10n.uiOnlineRefundsAreNotAvailableAfterCancellingContact,
   "Chọn lý do hủy vé" => context.l10n.uiSelectCancellationReason,
   "Nhập lý do cụ thể" => context.l10n.uiEnterASpecificReason,
-  "Vui lòng nêu rõ lý do hủy..." =>
-    context.l10n.uiPleaseDescribeYourReasonForCancelling,
+  "Vui lòng nêu rõ lý do hủy..." => context.l10n.uiPleaseDescribeYourReasonForCancelling,
   "Xác nhận hủy vé" => context.l10n.uiConfirmCancellation,
   "Giữ vé / Đóng" => context.l10n.uiKeepTicketClose,
-  "Chưa xác minh kết quả hủy. Chỉ kiểm tra trạng thái, không gửi lại yêu cầu." =>
-    context.l10n.uiCancellationResultIsUnconfirmedCheckStatusOnlyDo,
+  "Chưa xác minh kết quả hủy. Chỉ kiểm tra trạng thái, không gửi lại yêu cầu." => context.l10n.uiCancellationResultIsUnconfirmedCheckStatusOnlyDo,
   "Số tiền dự kiến hoàn: " => context.l10n.uiEstimatedRefundff7ba3,
-  "Hệ thống không hoàn tiền online. Sau khi hủy vé, " =>
-    context.l10n.uiOnlineRefundsAreNotAvailableAfterCancelling,
-  "vui lòng liên hệ hỗ trợ và cung cấp mã vé " =>
-    context.l10n.uiContactSupportWithYourTicketCode,
-  "để yêu cầu hoàn tiền theo chính sách nhà xe." =>
-    context.l10n.uiToRequestARefundUnderTheOperatorS,
-  "Tôi đồng ý hủy vé với mức phí trên." =>
-    context.l10n.uiIAgreeToCancelWithTheFeeShown,
-  "Tra cứu vé không cần đăng nhập" =>
-    context.l10n.uiLookUpATicketWithoutSigningIn,
-  "Nhập mã vé và số điện thoại đã dùng khi đặt vé." =>
-    context.l10n.uiEnterYourTicketCodeAndThePhoneNumber,
+  "Hệ thống không hoàn tiền online. Sau khi hủy vé, " => context.l10n.uiOnlineRefundsAreNotAvailableAfterCancelling,
+  "vui lòng liên hệ hỗ trợ và cung cấp mã vé " => context.l10n.uiContactSupportWithYourTicketCode,
+  "để yêu cầu hoàn tiền theo chính sách nhà xe." => context.l10n.uiToRequestARefundUnderTheOperatorS,
+  "Tôi đồng ý hủy vé với mức phí trên." => context.l10n.uiIAgreeToCancelWithTheFeeShown,
+  "Tra cứu vé không cần đăng nhập" => context.l10n.uiLookUpATicketWithoutSigningIn,
+  "Nhập mã vé và số điện thoại đã dùng khi đặt vé." => context.l10n.uiEnterYourTicketCodeAndThePhoneNumber,
   "Mã vé" => context.l10n.uiTicketCode3c82be,
   "Vui lòng nhập mã vé." => context.l10n.uiEnterATicketCode,
   "Tra cứu vé" => context.l10n.uiLookUpTicket,
-  "Hệ thống không hoàn tiền online. Để yêu cầu hoàn tiền sau khi hủy vé, vui lòng liên hệ hỗ trợ và cung cấp mã vé. Đăng nhập để chat với nhà xe." =>
-    context.l10n.uiOnlineRefundsAreNotAvailableAfterCancellingContact311d2f,
-  "Phiên tài khoản đã thay đổi. Vui lòng mở lại đánh giá." =>
-    context.l10n.uiYourAccountSessionHasChangedOpenTheReview,
+  "Hệ thống không hoàn tiền online. Để yêu cầu hoàn tiền sau khi hủy vé, vui lòng liên hệ hỗ trợ và cung cấp mã vé. Đăng nhập để chat với nhà xe." => context.l10n.uiOnlineRefundsAreNotAvailableAfterCancellingContact311d2f,
+  "Phiên tài khoản đã thay đổi. Vui lòng mở lại đánh giá." => context.l10n.uiYourAccountSessionHasChangedOpenTheReview,
   "Đã chỉnh sửa" => context.l10n.uiEdited,
   "Không có nội dung nhận xét." => context.l10n.uiNoWrittenReview,
   "Sửa đánh giá" => context.l10n.uiEditReview,
   "Xóa đánh giá" => context.l10n.uiDeleteReview,
-  "Đã hết thời hạn chỉnh sửa 3 ngày." =>
-    context.l10n.uiThe3DayEditingPeriodHasEnded,
-  "Xóa đánh giá và phản hồi kèm theo?" =>
-    context.l10n.uiDeleteThisReviewAndItsReplies,
+  "Đã hết thời hạn chỉnh sửa 3 ngày." => context.l10n.uiThe3DayEditingPeriodHasEnded,
+  "Xóa đánh giá và phản hồi kèm theo?" => context.l10n.uiDeleteThisReviewAndItsReplies,
   "Giữ lại" => context.l10n.uiKeep,
   "Xác nhận xóa" => context.l10n.uiConfirmDeletion,
   "Điểm bạn hài lòng nhất" => context.l10n.uiWhatDidYouLikeMost,
@@ -862,12 +675,10 @@ String localizedClientLabel(
   "Hủy chỉnh sửa" => context.l10n.uiCancelEditing,
   "Tải lại đánh giá" => context.l10n.uiRefreshReview,
   "Về đánh giá" => context.l10n.uiAboutReviews,
-  "Gửi đánh giá trong 7 ngày kể từ khi khởi hành. Bạn có thể sửa trong 3 ngày sau khi gửi. Quyền sửa do máy chủ xác nhận. Bạn có thể xóa đánh giá của mình." =>
-    context.l10n.uiSubmitAReviewWithin7DaysOfDeparture,
+  "Gửi đánh giá trong 7 ngày kể từ khi khởi hành. Bạn có thể sửa trong 3 ngày sau khi gửi. Quyền sửa do máy chủ xác nhận. Bạn có thể xóa đánh giá của mình." => context.l10n.uiSubmitAReviewWithin7DaysOfDeparture,
   "Mã vé điện tử (E-Ticket)" => context.l10n.uiETicketCode,
   "Mã vé: " => context.l10n.uiTicketCode782acf,
-  "Đưa mã này cho Phụ xe hoặc Tài xế quét soát vé khi lên xe" =>
-    context.l10n.uiShowThisCodeToTheAttendantOrDriver,
+  "Đưa mã này cho Phụ xe hoặc Tài xế quét soát vé khi lên xe" => context.l10n.uiShowThisCodeToTheAttendantOrDriver,
   "Ghế" => context.l10n.uiSeatfd20bf,
   "Tổng tiền" => context.l10n.uiTotal,
   "Xem vé & QR" => context.l10n.uiViewTicketQr,
@@ -876,81 +687,61 @@ String localizedClientLabel(
   "Xem đánh giá" => context.l10n.uiViewReview,
   "Đặt vé khứ hồi" => context.l10n.uiBookARoundTrip,
   "Thiếu dữ liệu chuyến đi" => context.l10n.uiTripDetailsMissing,
-  "Không tìm thấy thông tin cặp chuyến đã chọn. Vui lòng quay lại tìm chuyến." =>
-    context.l10n.uiTheSelectedTripPairCouldNotBeFound,
+  "Không tìm thấy thông tin cặp chuyến đã chọn. Vui lòng quay lại tìm chuyến." => context.l10n.uiTheSelectedTripPairCouldNotBeFound,
   "Quay lại tìm kiếm" => context.l10n.uiBackToSearch,
   "Lượt đi" => context.l10n.uiOutbound,
   "Lượt về" => context.l10n.uiReturn,
   "Rời khỏi trang thanh toán?" => context.l10n.uiLeavePayment,
-  "Đơn hàng của bạn đã được ghi nhận trên hệ thống. Việc rời khỏi đây sẽ không tự động hủy đơn. Bạn có thể tra cứu và thanh toán lại tại mục \"Vé của tôi\"." =>
-    context.l10n.uiYourBookingHasBeenRecordedLeavingWillNot,
+  "Đơn hàng của bạn đã được ghi nhận trên hệ thống. Việc rời khỏi đây sẽ không tự động hủy đơn. Bạn có thể tra cứu và thanh toán lại tại mục \"Vé của tôi\"." => context.l10n.uiYourBookingHasBeenRecordedLeavingWillNot,
   "Thoát khỏi đặt vé khứ hồi?" => context.l10n.uiLeaveRoundTripBooking,
-  "Bạn có chắc chắn muốn rời khỏi tiến trình đặt vé không? Vị trí ghế đang giữ sẽ được giải phóng cho hành khách khác." =>
-    context.l10n.uiLeaveThisBookingYourHeldSeatsWillBea1380d,
+  "Bạn có chắc chắn muốn rời khỏi tiến trình đặt vé không? Vị trí ghế đang giữ sẽ được giải phóng cho hành khách khác." => context.l10n.uiLeaveThisBookingYourHeldSeatsWillBea1380d,
   "Chưa chọn ghế" => context.l10n.uiNoSeatsSelected,
   "Phiên đăng nhập đã thay đổi" => context.l10n.uiSignInSessionChanged,
-  "Tài khoản đã đăng xuất hoặc thay đổi phiên. Vui lòng quay lại tìm kiếm chuyến đi mới." =>
-    context.l10n.uiYouHaveSignedOutOrYourSessionHas,
+  "Tài khoản đã đăng xuất hoặc thay đổi phiên. Vui lòng quay lại tìm kiếm chuyến đi mới." => context.l10n.uiYouHaveSignedOutOrYourSessionHas,
   "Về Trang chủ" => context.l10n.uiGoToHome8a211a,
   "Thông tin tìm kiếm không hợp lệ." => context.l10n.uiInvalidSearchDetails,
   "Tìm chuyến khứ hồi" => context.l10n.uiFindRoundTrips,
   "Không thể tìm chuyến" => context.l10n.uiUnableToFindTrips,
-  "Dữ liệu tuyến đường hoặc ngày đi/về không hợp lệ." =>
-    context.l10n.uiTheRouteOrDepartureReturnDatesAreInvalid,
+  "Dữ liệu tuyến đường hoặc ngày đi/về không hợp lệ." => context.l10n.uiTheRouteOrDepartureReturnDatesAreInvalid,
   "Lượt đi (Đã chọn)" => context.l10n.uiOutboundSelected,
   "Lượt về (Đã chọn)" => context.l10n.uiReturnSelected,
-  "Chuyến đi không tương thích với chuyến về đã chọn." =>
-    context.l10n.uiThisOutboundTripDoesNotMatchTheSelected,
-  "Vui lòng chọn chuyến đi trước hoặc kiểm tra giờ khởi hành." =>
-    context.l10n.uiSelectAnOutboundTripFirstOrCheckThe,
-  "Chuyến về phải khởi hành sau khi chuyến đi đến nơi (kể cả chuyến qua đêm)." =>
-    context.l10n.uiTheReturnTripMustDepartAfterTheOutbound,
+  "Chuyến đi không tương thích với chuyến về đã chọn." => context.l10n.uiThisOutboundTripDoesNotMatchTheSelected,
+  "Vui lòng chọn chuyến đi trước hoặc kiểm tra giờ khởi hành." => context.l10n.uiSelectAnOutboundTripFirstOrCheckThe,
+  "Chuyến về phải khởi hành sau khi chuyến đi đến nơi (kể cả chuyến qua đêm)." => context.l10n.uiTheReturnTripMustDepartAfterTheOutbound,
   "đi" => context.l10n.uiOutbound4e8b02,
   "về" => context.l10n.uiReturn36c588,
-  "Lưu ý: Tải lại sẽ làm mới cả hai chặng và đặt lại lựa chọn." =>
-    context.l10n.uiNoteRefreshingReloadsBothLegsAndResetsYour,
+  "Lưu ý: Tải lại sẽ làm mới cả hai chặng và đặt lại lựa chọn." => context.l10n.uiNoteRefreshingReloadsBothLegsAndResetsYour,
   "lượt đi" => context.l10n.uiOutboundeff5da,
   "lượt về" => context.l10n.uiReturn8bcd7d,
   "Đổi chuyến" => context.l10n.uiChangeTrip,
   "Đi: Chưa chọn" => context.l10n.uiOutboundNotSelected,
   "Về: Chưa chọn" => context.l10n.uiReturnNotSelected,
-  "Thông tin hành khách được giữ theo đơn đã tạo. Bạn có thể đổi ghế và điểm đón/trả của chiều còn lại." =>
-    context.l10n.uiPassengerDetailsAreKeptFromTheExistingBooking,
-  "Thông tin hành khách sẽ được áp dụng chung cho cả Lượt đi và Lượt về." =>
-    context.l10n.uiPassengerDetailsApplyToBothOutboundAndReturn,
+  "Thông tin hành khách được giữ theo đơn đã tạo. Bạn có thể đổi ghế và điểm đón/trả của chiều còn lại." => context.l10n.uiPassengerDetailsAreKeptFromTheExistingBooking,
+  "Thông tin hành khách sẽ được áp dụng chung cho cả Lượt đi và Lượt về." => context.l10n.uiPassengerDetailsApplyToBothOutboundAndReturn,
   "Thông tin liên hệ" => context.l10n.uiContactInformation,
   "Email nhận vé (tùy chọn)" => context.l10n.uiTicketEmailOptional,
   "Ghi chú cho nhà xe (tùy chọn)" => context.l10n.uiNotesForTheOperatorOptional,
-  "Đón tại ngã tư, có hành lý cồng kềnh..." =>
-    context.l10n.uiEGPickUpAtTheJunctionCarrying,
+  "Đón tại ngã tư, có hành lý cồng kềnh..." => context.l10n.uiEGPickUpAtTheJunctionCarrying,
   "Xác nhận thông tin" => context.l10n.uiConfirmDetails,
   "Mã đơn bị trùng lặp" => context.l10n.uiDuplicateBookingCodes,
-  "Mã đơn hàng hoặc mã chuyển khoản giữa 2 chiều bị trùng. Để bảo vệ giao dịch, mã QR đã bị khóa. Vui lòng liên hệ tổng đài hỗ trợ." =>
-    context.l10n.uiTheTwoLegsHaveDuplicateBookingOrTransfer,
-  "Cần xác minh trạng thái đơn" =>
-    context.l10n.uiBookingStatusNeedsVerification,
-  "Không nhận được phản hồi tạo đơn từ máy chủ. Vui lòng không tạo lại đơn mới để tránh trừ tiền 2 lần. Hãy kiểm tra mục Vé của tôi hoặc bấm \"Kiểm tra\" bên dưới." =>
-    context.l10n.uiNoBookingConfirmationWasReceivedDoNotCreate,
+  "Mã đơn hàng hoặc mã chuyển khoản giữa 2 chiều bị trùng. Để bảo vệ giao dịch, mã QR đã bị khóa. Vui lòng liên hệ tổng đài hỗ trợ." => context.l10n.uiTheTwoLegsHaveDuplicateBookingOrTransfer,
+  "Cần xác minh trạng thái đơn" => context.l10n.uiBookingStatusNeedsVerification,
+  "Không nhận được phản hồi tạo đơn từ máy chủ. Vui lòng không tạo lại đơn mới để tránh trừ tiền 2 lần. Hãy kiểm tra mục Vé của tôi hoặc bấm \"Kiểm tra\" bên dưới." => context.l10n.uiNoBookingConfirmationWasReceivedDoNotCreate,
   "Đã thanh toán 1 chiều" => context.l10n.uiOneLegPaid,
-  "Đã ghi nhận thanh toán một chặng. Hãy kiểm tra lại cả hai đơn; không chuyển khoản thêm trong lúc chờ đối soát." =>
-    context.l10n.uiPaymentForOneLegIsRecordedCheckBoth,
+  "Đã ghi nhận thanh toán một chặng. Hãy kiểm tra lại cả hai đơn; không chuyển khoản thêm trong lúc chờ đối soát." => context.l10n.uiPaymentForOneLegIsRecordedCheckBoth,
   "Thanh toán riêng từng chiều" => context.l10n.uiPayForEachLegSeparately,
   "Thanh toán chung hai chiều" => context.l10n.uiPayForBothLegsTogether,
-  "Chuyển khoản đúng số tiền và nội dung riêng cho từng chặng." =>
-    context.l10n.uiTransferTheExactAmountAndReferenceForEach,
-  "Chỉ chuyển khoản sau khi có đủ hai đơn và mã QR chung. Không chuyển thêm nếu giao dịch đang chờ xác minh." =>
-    context.l10n.uiTransferOnlyAfterBothBookingsAndTheCombined,
+  "Chuyển khoản đúng số tiền và nội dung riêng cho từng chặng." => context.l10n.uiTransferTheExactAmountAndReferenceForEach,
+  "Chỉ chuyển khoản sau khi có đủ hai đơn và mã QR chung. Không chuyển thêm nếu giao dịch đang chờ xác minh." => context.l10n.uiTransferOnlyAfterBothBookingsAndTheCombined,
   "Kiểm tra lại cả hai đơn" => context.l10n.uiCheckBothBookings,
   "Hỗ trợ khách hàng" => context.l10n.uiCustomerSupport,
   "Thanh toán vé khứ hồi" => context.l10n.uiRoundTripPayment,
-  "Không tải được ảnh QR. Dùng thông tin chuyển khoản bên dưới." =>
-    context.l10n.uiUnableToLoadTheQrImageUseThe,
+  "Không tải được ảnh QR. Dùng thông tin chuyển khoản bên dưới." => context.l10n.uiUnableToLoadTheQrImageUseThe,
   "Ngân hàng" => context.l10n.uiBank,
   "Số tài khoản" => context.l10n.uiAccountNumber,
   "Chủ tài khoản" => context.l10n.uiAccountHolder,
   "Nội dung" => context.l10n.uiReference,
-  "Chưa có cấu hình tài khoản nhận tiền. Vui lòng liên hệ hỗ trợ." =>
-    context.l10n.uiReceivingAccountDetailsAreNotConfiguredContactSupport,
+  "Chưa có cấu hình tài khoản nhận tiền. Vui lòng liên hệ hỗ trợ." => context.l10n.uiReceivingAccountDetailsAreNotConfiguredContactSupport,
   "Kiểm tra thanh toán hai chiều" => context.l10n.uiCheckPaymentForBothLegs,
   "ĐÃ THANH TOÁN" => context.l10n.uiPaida446a8,
   "HẾT HẠN" => context.l10n.uiExpired303872,
@@ -962,28 +753,22 @@ String localizedClientLabel(
   "Số tiền cần chuyển" => context.l10n.uiAmountToTransfer,
   "Số tiền dự kiến" => context.l10n.uiEstimatedAmount,
   "Đã xuất vé điện tử thành công." => context.l10n.uiETicketsIssuedSuccessfully,
-  "Hệ thống đã nhận thanh toán, đang cập nhật vé." =>
-    context.l10n.uiPaymentReceivedTicketsAreBeingUpdated,
-  "Đơn hàng đã quá thời hạn thanh toán. Nếu bạn đã chuyển khoản, hãy bấm nút \"Kiểm tra thanh toán\" dưới đây." =>
-    context.l10n.uiThePaymentDeadlineHasExpiredIfYouAlready,
+  "Hệ thống đã nhận thanh toán, đang cập nhật vé." => context.l10n.uiPaymentReceivedTicketsAreBeingUpdated,
+  "Đơn hàng đã quá thời hạn thanh toán. Nếu bạn đã chuyển khoản, hãy bấm nút \"Kiểm tra thanh toán\" dưới đây." => context.l10n.uiThePaymentDeadlineHasExpiredIfYouAlready,
   "Đồng bộ lại vé" => context.l10n.uiSyncTickets,
   "Kiểm tra thanh toán" => context.l10n.uiCheckPayment,
   "Thử lại / Tạo đơn chiều này" => context.l10n.uiRetryBookThisLeg,
-  "Chọn lại ghế / điểm đón trả chiều này" =>
-    context.l10n.uiReselectSeatsStopsForThisLeg,
+  "Chọn lại ghế / điểm đón trả chiều này" => context.l10n.uiReselectSeatsStopsForThisLeg,
   "Đã hết hạn thanh toán" => context.l10n.uiPaymentDeadlineExpiredbda98b,
   "Đã sao chép" => context.l10n.uiCopied,
   "Đặt vé khứ hồi thành công!" => context.l10n.uiRoundTripBookingSuccessful,
-  "Cả 2 chặng đã được xác nhận thanh toán và xuất vé điện tử." =>
-    context.l10n.uiPaymentIsConfirmedAndETicketsAreIssued,
+  "Cả 2 chặng đã được xác nhận thanh toán và xuất vé điện tử." => context.l10n.uiPaymentIsConfirmedAndETicketsAreIssued,
   "Đang xác minh giá..." => context.l10n.uiVerifyingFares,
   "Hành khách đại diện" => context.l10n.uiLeadPassenger,
   "Tổng kết chi phí" => context.l10n.uiCostSummary,
   "Tổng tiền thanh toán" => context.l10n.uiTotalPayment0a622e,
-  "Cước vật phẩm dự tính được thanh toán tại bến, không cộng vào tiền vé của hai chiều." =>
-    context.l10n.uiEstimatedItemFeesArePaidAtTheStation,
-  "Lưu ý: Hai đơn hàng sẽ được tạo tuần tự và thanh toán riêng từng chiều." =>
-    context.l10n.uiNoteTheTwoBookingsAreCreatedInSequence,
+  "Cước vật phẩm dự tính được thanh toán tại bến, không cộng vào tiền vé của hai chiều." => context.l10n.uiEstimatedItemFeesArePaidAtTheStation,
+  "Lưu ý: Hai đơn hàng sẽ được tạo tuần tự và thanh toán riêng từng chiều." => context.l10n.uiNoteTheTwoBookingsAreCreatedInSequence,
   "LƯỢT ĐI" => context.l10n.uiOutboundb6646f,
   "LƯỢT VỀ" => context.l10n.uiReturnc7af78,
   "Đổi ghế / điểm đón trả" => context.l10n.uiChangeSeatsStops,
@@ -997,17 +782,13 @@ String localizedClientLabel(
   "Vật phẩm đi kèm (toàn đơn)" => context.l10n.uiAccompanyingItemsWholeBooking,
   "Vật phẩm" => context.l10n.uiItems73b007,
   "Chứng từ thanh toán" => context.l10n.uiPaymentReceipt,
-  "Tra cứu chứng từ chỉ khả dụng khi kết nối hệ thống thật." =>
-    context.l10n.uiReceiptLookupIsAvailableOnlyWhenConnectedTo,
+  "Tra cứu chứng từ chỉ khả dụng khi kết nối hệ thống thật." => context.l10n.uiReceiptLookupIsAvailableOnlyWhenConnectedTo,
   "Tra cứu chứng từ đặt vé" => context.l10n.uiLookUpBookingReceipt,
-  "Nhập mã vé hoặc mã đặt vé và số điện thoại đặt vé. Đơn gắn tài khoản cần đăng nhập đúng tài khoản đã đặt." =>
-    context.l10n.uiEnterTheTicketOrBookingCodeAndBooking,
+  "Nhập mã vé hoặc mã đặt vé và số điện thoại đặt vé. Đơn gắn tài khoản cần đăng nhập đúng tài khoản đã đặt." => context.l10n.uiEnterTheTicketOrBookingCodeAndBooking,
   "Mã vé hoặc mã đặt vé" => context.l10n.uiTicketOrBookingCode,
-  "Vui lòng nhập mã vé hoặc mã đặt vé." =>
-    context.l10n.uiEnterATicketOrBookingCode,
+  "Vui lòng nhập mã vé hoặc mã đặt vé." => context.l10n.uiEnterATicketOrBookingCode,
   "Tra cứu chứng từ" => context.l10n.uiLookUpReceipt,
-  "Phiên đã thay đổi. Vui lòng đóng và mở lại tra cứu chứng từ." =>
-    context.l10n.uiYourSessionHasChangedCloseAndReopenReceipt,
+  "Phiên đã thay đổi. Vui lòng đóng và mở lại tra cứu chứng từ." => context.l10n.uiYourSessionHasChangedCloseAndReopenReceipt,
   "Cập nhật chứng từ" => context.l10n.uiRefreshReceipt,
   "Chưa cung cấp" => context.l10n.uiNotProvided05547c,
   "Mã đặt vé" => context.l10n.uiBookingCoded4f872,
@@ -1025,66 +806,48 @@ String localizedClientLabel(
   "Tiền vé sau giảm" => context.l10n.uiFareAfterDiscounts4a0d51,
   "Tổng thanh toán" => context.l10n.uiTotalPayment43f8d6,
   "Phương thức thanh toán" => context.l10n.uiPaymentMethodc216d3,
-  "Đây là chứng từ đặt vé/thanh toán, không phải hóa đơn GTGT. Nếu cần hóa đơn GTGT, vui lòng liên hệ nhà xe. Chứng từ này không thay thế mã QR lên xe." =>
-    context.l10n.uiThisIsABookingPaymentReceiptNotA,
+  "Đây là chứng từ đặt vé/thanh toán, không phải hóa đơn GTGT. Nếu cần hóa đơn GTGT, vui lòng liên hệ nhà xe. Chứng từ này không thay thế mã QR lên xe." => context.l10n.uiThisIsABookingPaymentReceiptNotA,
   "Xem chứng từ thanh toán" => context.l10n.uiViewPaymentReceipt,
-  "Đang xử lý tạo đơn, vui lòng đợi trong giây lát..." =>
-    context.l10n.uiCreatingYourShipmentPleaseWait,
+  "Đang xử lý tạo đơn, vui lòng đợi trong giây lát..." => context.l10n.uiCreatingYourShipmentPleaseWait,
   "Cảnh báo đơn hàng chưa xác minh" => context.l10n.uiUnverifiedShipmentWarning,
-  "Kết quả tạo đơn chưa được máy chủ xác nhận. Bạn có chắc muốn rời khỏi màn hình này?" =>
-    context.l10n.uiTheServerHasNotConfirmedThisShipmentLeave,
-  "Phiên làm việc đã thay đổi. Dữ liệu đã được làm mới." =>
-    context.l10n.uiYourSessionHasChangedDataHasBeenRefreshed,
+  "Kết quả tạo đơn chưa được máy chủ xác nhận. Bạn có chắc muốn rời khỏi màn hình này?" => context.l10n.uiTheServerHasNotConfirmedThisShipmentLeave,
+  "Phiên làm việc đã thay đổi. Dữ liệu đã được làm mới." => context.l10n.uiYourSessionHasChangedDataHasBeenRefreshed,
   "Tạo đơn" => context.l10n.uiCreateShipment,
   "Tra cứu" => context.l10n.uiTrackShipment,
   "Đơn của tôi" => context.l10n.uiMyShipments,
   "Chi tiết vận đơn" => context.l10n.uiShipmentDetails,
   "Kết quả tạo đơn" => context.l10n.uiShipmentCreationResult,
   "Tra cứu vận đơn" => context.l10n.uiLookUpShipment,
-  "Đã hủy đơn. Vui lòng liên hệ nhà xe để được hỗ trợ hoàn tiền cước đã thanh toán." =>
-    context.l10n.uiShipmentCancelledContactTheOperatorForHelpRefunding,
-  "Đơn đã được hủy. Nếu đã thanh toán, vui lòng liên hệ nhà xe để được hỗ trợ." =>
-    context.l10n.uiShipmentCancelledIfYouAlreadyPaidContactThe,
+  "Đã hủy đơn. Vui lòng liên hệ nhà xe để được hỗ trợ hoàn tiền cước đã thanh toán." => context.l10n.uiShipmentCancelledContactTheOperatorForHelpRefunding,
+  "Đơn đã được hủy. Nếu đã thanh toán, vui lòng liên hệ nhà xe để được hỗ trợ." => context.l10n.uiShipmentCancelledIfYouAlreadyPaidContactThe,
   "Kiểm tra trạng thái hủy" => context.l10n.uiCheckCancellationStatus,
   "Hủy đơn gửi hàng" => context.l10n.uiCancelShipment,
   "Không còn nhu cầu gửi hàng" => context.l10n.uiShippingNoLongerNeeded,
   "Thông tin đơn đã thay đổi" => context.l10n.uiShipmentDetailsChanged,
   "Hủy đơn gửi hàng?" => context.l10n.uiCancelThisShipment,
-  "Chỉ hủy khi hàng chưa được tiếp nhận. Nếu đã trả cước, bạn cần liên hệ nhà xe để được hỗ trợ hoàn tiền; không hoàn tiền trực tuyến." =>
-    context.l10n.uiCancellationIsAvailableOnlyBeforeItemsAreAccepted,
+  "Chỉ hủy khi hàng chưa được tiếp nhận. Nếu đã trả cước, bạn cần liên hệ nhà xe để được hỗ trợ hoàn tiền; không hoàn tiền trực tuyến." => context.l10n.uiCancellationIsAvailableOnlyBeforeItemsAreAccepted,
   "Nhập sai thông tin đơn" => context.l10n.uiIncorrectShipmentDetails,
   "Lý do khác (tùy chọn)" => context.l10n.uiOtherReasonOptional,
   "Giữ đơn" => context.l10n.uiKeepShipment,
   "Xác nhận hủy" => context.l10n.uiConfirmCancellation1939df,
-  "Không thể tải danh sách tỉnh/thành phố." =>
-    context.l10n.uiUnableToLoadProvincesAndCities,
-  "Vui lòng chọn điểm đi và điểm đến." =>
-    context.l10n.uiSelectAnOriginAndDestination,
-  "Điểm đi và điểm đến không được trùng nhau." =>
-    context.l10n.uiOriginAndDestinationMustBeDifferent,
-  "Vui lòng chọn tuyến và nhà xe trước khi tạo đơn." =>
-    context.l10n.uiSelectARouteAndOperatorBeforeCreatingA,
-  "Phiên làm việc đã thay đổi. Vui lòng đóng và mở lại tính năng." =>
-    context.l10n.uiYourSessionHasChangedCloseAndReopenThis,
-  "Đang tải danh sách tỉnh/thành phố..." =>
-    context.l10n.uiLoadingProvincesAndCities,
-  "Chưa có danh sách tỉnh/thành phố khả dụng." =>
-    context.l10n.uiNoProvincesOrCitiesAreAvailableYet,
+  "Không thể tải danh sách tỉnh/thành phố." => context.l10n.uiUnableToLoadProvincesAndCities,
+  "Vui lòng chọn điểm đi và điểm đến." => context.l10n.uiSelectAnOriginAndDestination,
+  "Điểm đi và điểm đến không được trùng nhau." => context.l10n.uiOriginAndDestinationMustBeDifferent,
+  "Vui lòng chọn tuyến và nhà xe trước khi tạo đơn." => context.l10n.uiSelectARouteAndOperatorBeforeCreatingA,
+  "Phiên làm việc đã thay đổi. Vui lòng đóng và mở lại tính năng." => context.l10n.uiYourSessionHasChangedCloseAndReopenThis,
+  "Đang tải danh sách tỉnh/thành phố..." => context.l10n.uiLoadingProvincesAndCities,
+  "Chưa có danh sách tỉnh/thành phố khả dụng." => context.l10n.uiNoProvincesOrCitiesAreAvailableYet,
   "Ngày gửi" => context.l10n.uiShippingDate,
   "Tìm tuyến gửi hàng" => context.l10n.uiFindShippingRoutes,
   "Chưa có cước tham khảo" => context.l10n.uiNoEstimatedFeeAvailable,
-  "Đang tải cấu hình nhận hàng của tuyến..." =>
-    context.l10n.uiLoadingThisRouteSShippingOptions,
+  "Đang tải cấu hình nhận hàng của tuyến..." => context.l10n.uiLoadingThisRouteSShippingOptions,
   "2. Điểm gửi và điểm nhận hàng" => context.l10n.ui2DropOffAndCollectionPoints,
-  "Lưu ý: Điểm giao nhận hàng độc lập có thể khác điểm đón trả khách." =>
-    context.l10n.uiNoteShippingDropOffCollectionPointsMayDiffer,
+  "Lưu ý: Điểm giao nhận hàng độc lập có thể khác điểm đón trả khách." => context.l10n.uiNoteShippingDropOffCollectionPointsMayDiffer,
   "Chọn điểm gửi hàng *" => context.l10n.uiSelectDropOffPoint,
   "Chọn văn phòng/bến gửi hàng" => context.l10n.uiSelectDropOffOfficeStation,
   "Chọn điểm nhận hàng *" => context.l10n.uiSelectCollectionPoint,
-  "Chọn văn phòng/bến nhận hàng" =>
-    context.l10n.uiSelectCollectionOfficeStation,
-  "3. Thông tin người gửi & người nhận" =>
-    context.l10n.ui3SenderRecipientDetails,
+  "Chọn văn phòng/bến nhận hàng" => context.l10n.uiSelectCollectionOfficeStation,
+  "3. Thông tin người gửi & người nhận" => context.l10n.ui3SenderRecipientDetails,
   "NGƯỜI GỬI" => context.l10n.uiSender,
   "Họ và tên người gửi *" => context.l10n.uiSenderSFullName,
   "Nhập đầy đủ họ tên" => context.l10n.uiEnterFullName,
@@ -1094,21 +857,17 @@ String localizedClientLabel(
   "Họ và tên người nhận *" => context.l10n.uiRecipientSFullName,
   "Nhập đầy đủ họ tên người nhận" => context.l10n.uiEnterRecipientSFullName,
   "Số điện thoại người nhận *" => context.l10n.uiRecipientSPhoneNumber,
-  "CCCD người nhận (tùy chọn - 12 số)" =>
-    context.l10n.uiRecipientSNationalIdOptional12Digits,
+  "CCCD người nhận (tùy chọn - 12 số)" => context.l10n.uiRecipientSNationalIdOptional12Digits,
   "Nhập 12 chữ số nếu có" => context.l10n.uiEnter12DigitsIfAvailable,
   "4. Danh sách kiện hàng" => context.l10n.ui4Items,
   "Thêm kiện" => context.l10n.uiAddItem2d1b7b,
   "5. Người thanh toán & Phương thức" => context.l10n.ui5PayerPaymentMethod,
   "Người gửi trả tại bến" => context.l10n.uiSenderPaysAtStation,
-  "Thanh toán tiền mặt khi gửi hàng" =>
-    context.l10n.uiPayCashWhenDroppingOffItems,
+  "Thanh toán tiền mặt khi gửi hàng" => context.l10n.uiPayCashWhenDroppingOffItems,
   "Người nhận trả tại bến" => context.l10n.uiRecipientPaysAtStation,
-  "Thanh toán tiền mặt khi nhận hàng" =>
-    context.l10n.uiPayCashWhenCollectingItems,
+  "Thanh toán tiền mặt khi nhận hàng" => context.l10n.uiPayCashWhenCollectingItems,
   "6. Ghi chú chung (tùy chọn)" => context.l10n.ui6GeneralNotesOptional,
-  "Nhập ghi chú hoặc yêu cầu bàn giao cho nhà xe..." =>
-    context.l10n.uiEnterNotesOrHandoverInstructionsForTheOperator,
+  "Nhập ghi chú hoặc yêu cầu bàn giao cho nhà xe..." => context.l10n.uiEnterNotesOrHandoverInstructionsForTheOperator,
   "Đang tính cước tạm tính..." => context.l10n.uiCalculatingEstimatedFee,
   "CƯỚC DỰ TÍNH" => context.l10n.uiEstimatedFeef58e86,
   "Báo cước" => context.l10n.uiGetEstimate,
@@ -1118,8 +877,7 @@ String localizedClientLabel(
   "Loại hàng hóa *" => context.l10n.uiItemType,
   "Chọn loại hàng" => context.l10n.uiSelectItemType,
   "Khối lượng (kg/kiện) *" => context.l10n.uiWeightKgItem,
-  "Kích thước (cm - tùy chọn: Dài x Rộng x Cao)" =>
-    context.l10n.uiDimensionsCmOptionalLengthXWidthXHeight,
+  "Kích thước (cm - tùy chọn: Dài x Rộng x Cao)" => context.l10n.uiDimensionsCmOptionalLengthXWidthXHeight,
   "Dài" => context.l10n.uiLength,
   "Rộng" => context.l10n.uiWidth,
   "Loại dịch vụ" => context.l10n.uiServiceType,
@@ -1145,32 +903,25 @@ String localizedClientLabel(
   "Người nhận:" => context.l10n.uiRecipient2a6b0f,
   "Cước dự tính" => context.l10n.uiEstimatedFee321adb,
   "Cước phí xác nhận" => context.l10n.uiConfirmedFee,
-  "Cước phí thực tế sẽ được cân đo và xác nhận tại bến." =>
-    context.l10n.uiTheFinalFeeWillBeConfirmedAfterWeighing,
+  "Cước phí thực tế sẽ được cân đo và xác nhận tại bến." => context.l10n.uiTheFinalFeeWillBeConfirmedAfterWeighing,
   "Cước cơ bản" => context.l10n.uiBaseFee,
   "Phụ phí dịch vụ" => context.l10n.uiServiceSurcharge,
   "Tổng cước" => context.l10n.uiTotalShippingFee,
   "Còn phải thanh toán" => context.l10n.uiAmountOutstanding,
-  "Đơn đã hủy; không cần mang hàng ra bến cho đơn này." =>
-    context.l10n.uiThisShipmentIsCancelledDoNotBringItems,
+  "Đơn đã hủy; không cần mang hàng ra bến cho đơn này." => context.l10n.uiThisShipmentIsCancelledDoNotBringItems,
   "Thanh toán tại bến xe" => context.l10n.uiPayAtTheStation,
   "Người gửi" => context.l10n.uiSender53bc00,
   "Người nhận" => context.l10n.uiRecipient449171,
-  "Đã xác nhận thanh toán thành công!" =>
-    context.l10n.uiPaymentConfirmedSuccessfully,
+  "Đã xác nhận thanh toán thành công!" => context.l10n.uiPaymentConfirmedSuccessfully,
   "Giao dịch đang đối soát" => context.l10n.uiPaymentReconciliationInProgress,
-  "Đơn thanh toán trực tuyến trước đây. Liên hệ nhà xe để kiểm tra trạng thái, không chuyển thêm tiền." =>
-    context.l10n.uiThisShipmentPreviouslyUsedOnlinePaymentContactThe,
+  "Đơn thanh toán trực tuyến trước đây. Liên hệ nhà xe để kiểm tra trạng thái, không chuyển thêm tiền." => context.l10n.uiThisShipmentPreviouslyUsedOnlinePaymentContactThe,
   "Tạo đơn gửi hàng khác" => context.l10n.uiCreateAnotherShipment,
   "Xem danh sách đơn gửi hàng" => context.l10n.uiViewShipments,
-  "Vui lòng nhập mã vận đơn và số điện thoại." =>
-    context.l10n.uiEnterTheShipmentCodeAndPhoneNumber,
+  "Vui lòng nhập mã vận đơn và số điện thoại." => context.l10n.uiEnterTheShipmentCodeAndPhoneNumber,
   "Tra cứu trạng thái vận đơn" => context.l10n.uiTrackShipmentStatus,
-  "Nhập mã vận đơn và số điện thoại người gửi/nhận để theo dõi hành trình kiện hàng." =>
-    context.l10n.uiEnterTheShipmentCodeAndSenderSRecipient,
+  "Nhập mã vận đơn và số điện thoại người gửi/nhận để theo dõi hành trình kiện hàng." => context.l10n.uiEnterTheShipmentCodeAndSenderSRecipient,
   "Mã vận đơn" => context.l10n.uiShipmentCode1eaa4b,
-  "Số điện thoại người gửi hoặc người nhận" =>
-    context.l10n.uiSenderSOrRecipientSPhoneNumber,
+  "Số điện thoại người gửi hoặc người nhận" => context.l10n.uiSenderSOrRecipientSPhoneNumber,
   "Sao chép mã" => context.l10n.uiCopyCode,
   "Trạng thái thanh toán: " => context.l10n.uiPaymentStatus,
   "Điểm gửi:" => context.l10n.uiDropOffa17ae9,
@@ -1182,83 +933,60 @@ String localizedClientLabel(
   "Đang vận chuyển" => context.l10n.uiInTransit,
   "Đã giao" => context.l10n.uiDelivered,
   "Chưa có đơn gửi hàng nào" => context.l10n.uiNoShipmentsYet,
-  "Bạn chưa tạo đơn gửi hàng nào hoặc không có đơn phù hợp bộ lọc." =>
-    context.l10n.uiYouHaveNoShipmentsYetOrNoneMatch,
+  "Bạn chưa tạo đơn gửi hàng nào hoặc không có đơn phù hợp bộ lọc." => context.l10n.uiYouHaveNoShipmentsYetOrNoneMatch,
   "Trang trước" => context.l10n.uiPreviousPage,
-  "Cước hiển thị chỉ để tham khảo. Cước phí chính xác do máy chủ xác nhận khi tạo đơn." =>
-    context.l10n.uiTheDisplayedFeeIsAnEstimateTheExact,
+  "Cước hiển thị chỉ để tham khảo. Cước phí chính xác do máy chủ xác nhận khi tạo đơn." => context.l10n.uiTheDisplayedFeeIsAnEstimateTheExact,
   "Chưa xác định" => context.l10n.uiUnknown,
   "Đang đối soát" => context.l10n.uiReconciling,
   "Chờ thanh toán" => context.l10n.uiAwaitingPaymentac4098,
   "Thanh toán tại bến" => context.l10n.uiPayAtStation,
-  "Chưa thể xác minh kết quả tạo đơn" =>
-    context.l10n.uiShipmentResultNotYetVerified,
-  "Hệ thống gặp sự cố mạng hoặc phản hồi chưa được xác nhận. Vui lòng không tạo lại đơn ngay lập tức để tránh phát sinh đơn trùng lặp." =>
-    context.l10n.uiANetworkIssueOccurredOrTheResponseIs,
-  "Thông tin vận đơn ghi nhận tạm thời:" =>
-    context.l10n.uiProvisionalShipmentDetails,
+  "Chưa thể xác minh kết quả tạo đơn" => context.l10n.uiShipmentResultNotYetVerified,
+  "Hệ thống gặp sự cố mạng hoặc phản hồi chưa được xác nhận. Vui lòng không tạo lại đơn ngay lập tức để tránh phát sinh đơn trùng lặp." => context.l10n.uiANetworkIssueOccurredOrTheResponseIs,
+  "Thông tin vận đơn ghi nhận tạm thời:" => context.l10n.uiProvisionalShipmentDetails,
   "Mã vận đơn: " => context.l10n.uiShipmentCode9f610f,
   "Đã sao chép mã vận đơn" => context.l10n.uiShipmentCodeCopied,
   "Kiểm tra đơn đã tạo" => context.l10n.uiCheckExistingShipment,
   "Tra cứu vận đơn này" => context.l10n.uiLookUpThisShipment,
   "Kiểm tra lại kết quả tạo đơn" => context.l10n.uiCheckShipmentCreationResult,
-  "Gửi lại cùng thông tin và mã giao dịch để kiểm tra đơn đã tạo trên máy chủ." =>
-    context.l10n.uiResubmitTheSameDetailsAndTransactionCodeTo,
-  "Nếu cần hỗ trợ khẩn cấp, vui lòng liên hệ tổng đài VexGo hoặc chụp lại màn hình này." =>
-    context.l10n.uiForUrgentHelpContactVexgoSupportOrTake,
-  "Chưa tải được thông tin chuyến xe từ máy chủ. Vui lòng thử lại sau." =>
-    context.l10n.uiUnableToLoadTripDetailsFromTheServer,
-  "Chuyến xe không còn khả dụng hoặc chưa tải được dữ liệu thực tế." =>
-    context.l10n.uiThisTripIsNoLongerAvailableOrLive,
-  "Chuyến xe không có thông tin ngày khởi hành hợp lệ từ máy chủ." =>
-    context.l10n.uiTheServerDidNotProvideAValidDeparture,
+  "Gửi lại cùng thông tin và mã giao dịch để kiểm tra đơn đã tạo trên máy chủ." => context.l10n.uiResubmitTheSameDetailsAndTransactionCodeTo,
+  "Nếu cần hỗ trợ khẩn cấp, vui lòng liên hệ tổng đài VexGo hoặc chụp lại màn hình này." => context.l10n.uiForUrgentHelpContactVexgoSupportOrTake,
+  "Chưa tải được thông tin chuyến xe từ máy chủ. Vui lòng thử lại sau." => context.l10n.uiUnableToLoadTripDetailsFromTheServer,
+  "Chuyến xe không còn khả dụng hoặc chưa tải được dữ liệu thực tế." => context.l10n.uiThisTripIsNoLongerAvailableOrLive,
+  "Chuyến xe không có thông tin ngày khởi hành hợp lệ từ máy chủ." => context.l10n.uiTheServerDidNotProvideAValidDeparture,
   "Xem phản hồi đã lưu" => context.l10n.uiViewSavedResponses,
   "Hội thoại mới" => context.l10n.uiNewConversation,
   "Chat với nhân viên" => context.l10n.uiChatWithSupport,
   "Bỏ lọc nhà xe" => context.l10n.uiClearOperatorFilter,
   "Bắt đầu hội thoại mới?" => context.l10n.uiStartANewConversation,
-  "Thao tác này mở một phiên trò chuyện mới trên ứng dụng và không xóa các yêu cầu đã gửi lên máy chủ trước đó." =>
-    context.l10n.uiThisStartsANewConversationInTheApp,
+  "Thao tác này mở một phiên trò chuyện mới trên ứng dụng và không xóa các yêu cầu đã gửi lên máy chủ trước đó." => context.l10n.uiThisStartsANewConversationInTheApp,
   "Tạo phiên mới" => context.l10n.uiStartNewSession,
   "Tạo mới & Giữ nháp" => context.l10n.uiStartNewKeepDraft,
   "Câu hỏi cho Trợ lý AI" => context.l10n.uiQuestionForTheAiAssistant,
-  "Nhập câu hỏi về chính sách, chuyến xe…" =>
-    context.l10n.uiAskAboutPoliciesBusTrips,
+  "Nhập câu hỏi về chính sách, chuyến xe…" => context.l10n.uiAskAboutPoliciesBusTrips,
   "Gửi câu hỏi" => context.l10n.uiSendQuestion,
-  "Hỏi đáp chính sách vé, hành lý và gợi ý chuyến xe" =>
-    context.l10n.uiTicketPoliciesLuggageAndTripSuggestions,
+  "Hỏi đáp chính sách vé, hành lý và gợi ý chuyến xe" => context.l10n.uiTicketPoliciesLuggageAndTripSuggestions,
   "Bạn" => context.l10n.uiYou,
-  "Tài liệu quy định nội bộ (không phải đường dẫn web):" =>
-    context.l10n.uiInternalPolicyDocumentNotAWebLink,
-  "Giá và số chỗ trống dưới đây là thông tin gợi ý; hệ thống sẽ tải lại chuyến xe từ máy chủ khi bạn chọn." =>
-    context.l10n.uiFaresAndAvailableSeatsBelowAreSuggestionsLive,
+  "Tài liệu quy định nội bộ (không phải đường dẫn web):" => context.l10n.uiInternalPolicyDocumentNotAWebLink,
+  "Giá và số chỗ trống dưới đây là thông tin gợi ý; hệ thống sẽ tải lại chuyến xe từ máy chủ khi bạn chọn." => context.l10n.uiFaresAndAvailableSeatsBelowAreSuggestionsLive,
   "Chưa có giá" => context.l10n.uiPriceUnavailable,
   "Đang kiểm tra chuyến…" => context.l10n.uiCheckingTrip,
   "Xem & chọn chuyến" => context.l10n.uiViewSelectTrip,
-  "Gợi ý trao đổi trực tiếp với nhân viên hỗ trợ" =>
-    context.l10n.uiConsiderSpeakingToSupport,
-  "Hệ thống chỉ gợi ý chuyển tiếp và chưa tự động kết nối hay gửi nội dung cho nhân viên khi bạn chưa bấm nút bên dưới." =>
-    context.l10n.uiThisIsASuggestionOnlyYouHaveNot,
+  "Gợi ý trao đổi trực tiếp với nhân viên hỗ trợ" => context.l10n.uiConsiderSpeakingToSupport,
+  "Hệ thống chỉ gợi ý chuyển tiếp và chưa tự động kết nối hay gửi nội dung cho nhân viên khi bạn chưa bấm nút bên dưới." => context.l10n.uiThisIsASuggestionOnlyYouHaveNot,
   "Gợi ý hỏi tiếp:" => context.l10n.uiSuggestedFollowUpQuestions,
   "Bạn • Đang gửi…" => context.l10n.uiYouSending,
   "Trợ lý AI đang trả lời…" => context.l10n.uiTheAiAssistantIsReplying,
-  "Chưa xác định được câu hỏi đã xử lý hay chưa. Giữ lại bản nháp; không gửi lại tự động." =>
-    context.l10n.uiItIsUnclearWhetherYourQuestionWasProcessed,
-  "Bạn có thể kiểm tra các phản hồi đã lưu của phiên hiện tại trước, hoặc chủ động bắt đầu hội thoại mới. Lưu ý: câu hỏi vừa gửi có thể đã được máy chủ tiếp nhận." =>
-    context.l10n.uiYouCanCheckSavedResponsesForThisSession,
-  "Do phản hồi đầu tiên bị gián đoạn trước khi nhận mã phiên nên chưa thể đối chiếu lịch sử trên máy chủ. Bạn có thể bắt đầu hội thoại mới và giữ lại câu hỏi nháp." =>
-    context.l10n.uiTheFirstResponseWasInterruptedBeforeASession,
+  "Chưa xác định được câu hỏi đã xử lý hay chưa. Giữ lại bản nháp; không gửi lại tự động." => context.l10n.uiItIsUnclearWhetherYourQuestionWasProcessed,
+  "Bạn có thể kiểm tra các phản hồi đã lưu của phiên hiện tại trước, hoặc chủ động bắt đầu hội thoại mới. Lưu ý: câu hỏi vừa gửi có thể đã được máy chủ tiếp nhận." => context.l10n.uiYouCanCheckSavedResponsesForThisSession,
+  "Do phản hồi đầu tiên bị gián đoạn trước khi nhận mã phiên nên chưa thể đối chiếu lịch sử trên máy chủ. Bạn có thể bắt đầu hội thoại mới và giữ lại câu hỏi nháp." => context.l10n.uiTheFirstResponseWasInterruptedBeforeASession,
   "Kiểm tra phản hồi đã lưu" => context.l10n.uiCheckSavedResponses,
   "Hội thoại mới (Giữ nháp)" => context.l10n.uiNewConversationKeepDraft,
   "Hội thoại mới (Xóa nháp)" => context.l10n.uiNewConversationClearDraft,
-  "Bản ghi phản hồi từ máy chủ (Chỉ đọc)" =>
-    context.l10n.uiServerResponseRecordReadOnly,
+  "Bản ghi phản hồi từ máy chủ (Chỉ đọc)" => context.l10n.uiServerResponseRecordReadOnly,
   "Tải lại phản hồi đã lưu" => context.l10n.uiRefreshSavedResponses,
-  "Bản ghi chỉ đọc từ máy chủ (hiển thị các tin nhắn đã lưu của phiên này); không tự thay thế hội thoại trên máy hoặc tự mở khóa câu hỏi đang gián đoạn." =>
-    context.l10n.uiReadOnlyServerRecordOfThisSessionS,
+  "Bản ghi chỉ đọc từ máy chủ (hiển thị các tin nhắn đã lưu của phiên này); không tự thay thế hội thoại trên máy hoặc tự mở khóa câu hỏi đang gián đoạn." => context.l10n.uiReadOnlyServerRecordOfThisSessionS,
   "Đang tải lịch sử phản hồi…" => context.l10n.uiLoadingResponseHistory,
-  "Chưa có phản hồi nào được lưu trong phiên này." =>
-    context.l10n.uiNoResponsesAreSavedInThisSessionYet,
+  "Chưa có phản hồi nào được lưu trong phiên này." => context.l10n.uiNoResponsesAreSavedInThisSessionYet,
   "Người dùng" => context.l10n.uiUser,
   "Chính sách" => context.l10n.uiPolicies,
   "Hành lý" => context.l10n.uiLuggage,
@@ -1267,42 +995,29 @@ String localizedClientLabel(
   "Gợi ý" => context.l10n.uiSuggestions,
   "Câu hỏi thường gặp" => context.l10n.uiFrequentlyAskedQuestions,
   "Đang tải câu hỏi gợi ý…" => context.l10n.uiLoadingSuggestedQuestions,
-  "Chưa có câu hỏi gợi ý sẵn. Bạn có thể nhập trực tiếp câu hỏi bên dưới." =>
-    context.l10n.uiNoSuggestedQuestionsAreAvailableYetEnterYour,
+  "Chưa có câu hỏi gợi ý sẵn. Bạn có thể nhập trực tiếp câu hỏi bên dưới." => context.l10n.uiNoSuggestedQuestionsAreAvailableYetEnterYour,
   "Tải lại câu hỏi gợi ý" => context.l10n.uiRefreshSuggestedQuestions,
-  "Xin chào! Tôi là Trợ lý AI VexGo" =>
-    context.l10n.uiHelloIMTheVexgoAiAssistant,
-  "Hỗ trợ giải đáp chính sách vé, hành lý đi kèm, gợi ý chuyến xe và hướng dẫn quy trình đặt vé." =>
-    context.l10n.uiICanHelpWithTicketPoliciesAccompaniedLuggage,
-  "Trợ lý AI chỉ cung cấp thông tin tham khảo và không tự động đặt vé, thanh toán, hủy vé hay thay đổi vận đơn." =>
-    context.l10n.uiTheAiAssistantProvidesInformationOnlyItDoes,
+  "Xin chào! Tôi là Trợ lý AI VexGo" => context.l10n.uiHelloIMTheVexgoAiAssistant,
+  "Hỗ trợ giải đáp chính sách vé, hành lý đi kèm, gợi ý chuyến xe và hướng dẫn quy trình đặt vé." => context.l10n.uiICanHelpWithTicketPoliciesAccompaniedLuggage,
+  "Trợ lý AI chỉ cung cấp thông tin tham khảo và không tự động đặt vé, thanh toán, hủy vé hay thay đổi vận đơn." => context.l10n.uiTheAiAssistantProvidesInformationOnlyItDoes,
   "Chèn câu hỏi vào ô nhập" => context.l10n.uiInsertQuestionIntoTheMessageField,
-  "Chat cần kết nối máy chủ ở chế độ trực tuyến." =>
-    context.l10n.uiChatRequiresAnOnlineServerConnection,
-  "Đăng nhập để trò chuyện với nhà xe." =>
-    context.l10n.uiSignInToChatWithTheOperator,
+  "Chat cần kết nối máy chủ ở chế độ trực tuyến." => context.l10n.uiChatRequiresAnOnlineServerConnection,
+  "Đăng nhập để trò chuyện với nhà xe." => context.l10n.uiSignInToChatWithTheOperator,
   "Chọn nhà xe" => context.l10n.uiSelectOperator,
   "Kết thúc hội thoại" => context.l10n.uiEndConversation,
-  "Realtime đang kết nối lại. Bạn vẫn có thể gửi và tải lại tin nhắn." =>
-    context.l10n.uiReconnectingLiveChatYouCanStillSendAnd,
+  "Realtime đang kết nối lại. Bạn vẫn có thể gửi và tải lại tin nhắn." => context.l10n.uiReconnectingLiveChatYouCanStillSendAnd,
   "Nhân viên đang nhập…" => context.l10n.uiSupportIsTyping,
-  "Hội thoại đã kết thúc hoặc chưa thể gửi tin. Mở hội thoại mới để được hỗ trợ." =>
-    context.l10n.uiThisConversationHasEndedOrMessagesCannotBe,
-  "Kết thúc hội thoại này? Bạn có thể mở hội thoại mới sau đó." =>
-    context.l10n.uiEndThisConversationYouCanStartANew,
+  "Hội thoại đã kết thúc hoặc chưa thể gửi tin. Mở hội thoại mới để được hỗ trợ." => context.l10n.uiThisConversationHasEndedOrMessagesCannotBe,
+  "Kết thúc hội thoại này? Bạn có thể mở hội thoại mới sau đó." => context.l10n.uiEndThisConversationYouCanStartANew,
   "Giữ hội thoại" => context.l10n.uiKeepConversation,
   "Kết thúc" => context.l10n.uiEnd,
-  "Không tải được nhà xe. Thử lại" =>
-    context.l10n.uiUnableToLoadOperatorsTryAgain,
-  "Chưa có nhà xe để liên hệ." =>
-    context.l10n.uiNoOperatorsAreAvailableToContactYet,
+  "Không tải được nhà xe. Thử lại" => context.l10n.uiUnableToLoadOperatorsTryAgain,
+  "Chưa có nhà xe để liên hệ." => context.l10n.uiNoOperatorsAreAvailableToContactYet,
   "Mở hoặc tiếp tục hội thoại" => context.l10n.uiOpenOrContinueConversation,
-  "Bạn chưa có hội thoại nào. Chọn “Hội thoại mới” để liên hệ nhà xe." =>
-    context.l10n.uiYouHaveNoConversationsYetSelectNewConversation,
+  "Bạn chưa có hội thoại nào. Chọn “Hội thoại mới” để liên hệ nhà xe." => context.l10n.uiYouHaveNoConversationsYetSelectNewConversation,
   "Tải thêm hội thoại" => context.l10n.uiLoadMoreConversations,
   "Tải tin nhắn trước" => context.l10n.uiLoadEarlierMessages,
-  "Chưa có tin nhắn. Gửi lời chào để bắt đầu." =>
-    context.l10n.uiNoMessagesYetSayHelloToStart,
+  "Chưa có tin nhắn. Gửi lời chào để bắt đầu." => context.l10n.uiNoMessagesYetSayHelloToStart,
   "Bắt đầu hội thoại" => context.l10n.uiStartConversation,
   "Nhắn tin cho nhà xe…" => context.l10n.uiMessageTheOperator,
   "Gửi tin nhắn" => context.l10n.uiSendMessage,
@@ -1315,50 +1030,33 @@ String localizedClientLabel(
   "Giới thiệu VexGo" => context.l10n.uiAboutVexgo532a39,
   "Hướng dẫn sử dụng" => context.l10n.uiUserGuide,
   "Đồng hành cùng hành trình của bạn" => context.l10n.uiWithYouOnEveryJourney,
-  "VexGo là ứng dụng đặt vé xe khách trực tuyến, giúp bạn tìm chuyến, chọn chỗ và theo dõi vé trên điện thoại." =>
-    context.l10n.uiVexgoIsAnOnlineBusBookingAppThat,
+  "VexGo là ứng dụng đặt vé xe khách trực tuyến, giúp bạn tìm chuyến, chọn chỗ và theo dõi vé trên điện thoại." => context.l10n.uiVexgoIsAnOnlineBusBookingAppThat,
   "Bạn có thể làm gì với VexGo?" => context.l10n.uiWhatCanYouDoWithVexgo,
-  "Giá vé, lịch chạy và điều kiện phục vụ được hiển thị theo từng chuyến. Bạn nên kiểm tra thông tin trước khi xác nhận đặt vé." =>
-    context.l10n.uiFaresSchedulesAndServiceConditionsAreShownFor,
+  "Giá vé, lịch chạy và điều kiện phục vụ được hiển thị theo từng chuyến. Bạn nên kiểm tra thông tin trước khi xác nhận đặt vé." => context.l10n.uiFaresSchedulesAndServiceConditionsAreShownFor,
   "1. Tìm chuyến" => context.l10n.ui1FindATrip,
-  "Chọn nơi đi, nơi đến và ngày khởi hành trên Trang chủ. Nếu đi khứ hồi, bật Khứ hồi và chọn ngày về. Mở kết quả để xem giờ chạy, giá và thông tin xe." =>
-    context.l10n.uiSelectYourOriginDestinationAndDepartureDateOn,
+  "Chọn nơi đi, nơi đến và ngày khởi hành trên Trang chủ. Nếu đi khứ hồi, bật Khứ hồi và chọn ngày về. Mở kết quả để xem giờ chạy, giá và thông tin xe." => context.l10n.uiSelectYourOriginDestinationAndDepartureDateOn,
   "2. Chọn ghế và điểm đón/trả" => context.l10n.ui2SelectSeatsAndStops,
-  "Chọn chỗ còn trống trên sơ đồ của chuyến. Với xe hai tầng, kiểm tra cả tầng dưới và tầng trên. Sau đó chọn điểm đón và điểm trả phù hợp. Hoàn tất đặt vé trong thời gian giữ chỗ hiển thị trên màn hình." =>
-    context.l10n.uiSelectAvailableSeatsOnTheTripSSeat,
-  "3. Kiểm tra hành khách và ưu đãi" =>
-    context.l10n.ui3CheckPassengerDetailsAndOffers,
-  "Điền thông tin liên hệ để nhận vé. Kiểm tra lại chuyến, ghế và các điểm đón/trả. Nếu có mã ưu đãi, nhập mã và chờ hệ thống kiểm tra điều kiện, sau đó xem tổng tiền đã cập nhật." =>
-    context.l10n.uiEnterContactDetailsToReceiveYourTicketCheck,
+  "Chọn chỗ còn trống trên sơ đồ của chuyến. Với xe hai tầng, kiểm tra cả tầng dưới và tầng trên. Sau đó chọn điểm đón và điểm trả phù hợp. Hoàn tất đặt vé trong thời gian giữ chỗ hiển thị trên màn hình." => context.l10n.uiSelectAvailableSeatsOnTheTripSSeat,
+  "3. Kiểm tra hành khách và ưu đãi" => context.l10n.ui3CheckPassengerDetailsAndOffers,
+  "Điền thông tin liên hệ để nhận vé. Kiểm tra lại chuyến, ghế và các điểm đón/trả. Nếu có mã ưu đãi, nhập mã và chờ hệ thống kiểm tra điều kiện, sau đó xem tổng tiền đã cập nhật." => context.l10n.uiEnterContactDetailsToReceiveYourTicketCheck,
   "4. Thanh toán và nhận vé" => context.l10n.ui4PayAndReceiveTickets,
-  "Làm theo thông tin ngân hàng, số tiền và nội dung chuyển khoản trên màn hình thanh toán. Chờ hệ thống xác nhận, sau đó kiểm tra vé đã phát hành. Nếu hết thời gian giữ chỗ, kiểm tra trạng thái đơn trước khi đặt lại hoặc liên hệ hỗ trợ khi cần." =>
-    context.l10n.uiUseTheBankDetailsAmountAndTransferReference,
+  "Làm theo thông tin ngân hàng, số tiền và nội dung chuyển khoản trên màn hình thanh toán. Chờ hệ thống xác nhận, sau đó kiểm tra vé đã phát hành. Nếu hết thời gian giữ chỗ, kiểm tra trạng thái đơn trước khi đặt lại hoặc liên hệ hỗ trợ khi cần." => context.l10n.uiUseTheBankDetailsAmountAndTransferReference,
   "5. Tra cứu vé và chứng từ" => context.l10n.ui5LookUpTicketsAndReceipts,
-  "Mở Vé của tôi để xem các vé gắn với tài khoản. Khi đặt vé không đăng nhập, dùng thông tin tra cứu được cung cấp sau đặt vé. Từ Chi tiết vé, mở chứng từ đặt vé/thanh toán để xem thông tin đơn. Với khứ hồi, kiểm tra trạng thái vé của cả lượt đi và lượt về." =>
-    context.l10n.uiOpenMyTicketsForTicketsLinkedToYour,
+  "Mở Vé của tôi để xem các vé gắn với tài khoản. Khi đặt vé không đăng nhập, dùng thông tin tra cứu được cung cấp sau đặt vé. Từ Chi tiết vé, mở chứng từ đặt vé/thanh toán để xem thông tin đơn. Với khứ hồi, kiểm tra trạng thái vé của cả lượt đi và lượt về." => context.l10n.uiOpenMyTicketsForTicketsLinkedToYour,
   "6. Hủy vé và hỗ trợ" => context.l10n.ui6CancellationAndSupport,
-  "Mở Chi tiết vé và chọn hủy nếu vé còn cho phép. Xem điều kiện, phí và số tiền hoàn được hệ thống hiển thị trước khi xác nhận. Hệ thống không hoàn tiền online. Sau khi hủy vé, liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền theo chính sách nhà xe. Bạn có thể mở Chat với nhà xe trong Tài khoản để trao đổi." =>
-    context.l10n.uiOpenTicketDetailsAndCancelIfEligibleReview,
-  "Từ tìm chuyến đến nhận vé và quản lý hành trình. Chọn mục bạn cần xem." =>
-    context.l10n.uiFromFindingTripsToReceivingTicketsAndManaging,
+  "Mở Chi tiết vé và chọn hủy nếu vé còn cho phép. Xem điều kiện, phí và số tiền hoàn được hệ thống hiển thị trước khi xác nhận. Hệ thống không hoàn tiền online. Sau khi hủy vé, liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền theo chính sách nhà xe. Bạn có thể mở Chat với nhà xe trong Tài khoản để trao đổi." => context.l10n.uiOpenTicketDetailsAndCancelIfEligibleReview,
+  "Từ tìm chuyến đến nhận vé và quản lý hành trình. Chọn mục bạn cần xem." => context.l10n.uiFromFindingTripsToReceivingTicketsAndManaging,
   "Đặt vé cùng VexGo" => context.l10n.uiBookWithVexgo,
   "1. Tìm chuyến phù hợp" => context.l10n.ui1FindTheRightTrip,
-  "2. Chọn ghế và thông tin hành trình" =>
-    context.l10n.ui2SelectSeatsAndJourneyDetails,
+  "2. Chọn ghế và thông tin hành trình" => context.l10n.ui2SelectSeatsAndJourneyDetails,
   "3. Thanh toán và nhận vé" => context.l10n.ui3PayAndReceiveTickets,
   "Xem hướng dẫn đặt vé" => context.l10n.uiViewBookingGuide,
-  "• Tìm chuyến một chiều hoặc khứ hồi.\n\n• Chọn ghế và điểm đón/trả theo chuyến.\n\n• Xem giá, nhập mã ưu đãi và thanh toán theo hướng dẫn.\n\n• Tra cứu vé và chứng từ đặt vé/thanh toán.\n\n• Theo dõi thông báo và trao đổi qua chat hỗ trợ." =>
-    context.l10n.uiFindOneWayOrRoundTripsSelectSeats,
-  "Mã QR nhận diện vận đơn tại bến\n(Quét để đối chiếu tại quầy, không phải mã thanh toán chuyển khoản)" =>
-    context.l10n.uiShipmentIdentificationQrCodeForVerificationAtThe,
-  "1. Đơn hàng đã được xác nhận thanh toán thành công.\n\n2. Nếu danh sách vé chưa hiển thị hoặc đang đồng bộ, vui lòng nhấn nút \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới.\n\n3. Bạn cũng có thể tra cứu lại vé bất kỳ lúc nào trong mục \"Vé của tôi\" bằng số điện thoại đặt vé." =>
-    context.l10n.ui1PaymentForThisBookingIsConfirmed2,
-  "1. Vui lòng không thực hiện chuyển khoản cho đơn hàng này.\n\n2. Nếu bạn đã chuyển khoản trước khi đơn hết hạn, nhấn \"Kiểm tra kết quả thanh toán\" để hệ thống đối soát.\n\n3. Trường hợp cần trợ giúp hoặc đã trừ tiền nhưng chưa có vé, vui lòng liên hệ tổng đài VexGo để được hỗ trợ." =>
-    context.l10n.ui1DoNotTransferMoneyForThisBooking,
-  "1. Mở ứng dụng ngân hàng và chuyển khoản đúng số tiền cùng nội dung chuyển khoản.\n\n2. Nhấn nút \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới.\n\n3. Vé được hiển thị sau khi hệ thống xác nhận thanh toán và đồng bộ đầy đủ." =>
-    context.l10n.ui1OpenYourBankingAppAndTransferThe,
-  "1. Tìm chuyến phù hợp\n2. Chọn ghế và thông tin hành trình\n3. Thanh toán và nhận vé" =>
-    context.l10n.ui1FindTheRightTrip2SelectSeats,
+  "• Tìm chuyến một chiều hoặc khứ hồi.\n\n• Chọn ghế và điểm đón/trả theo chuyến.\n\n• Xem giá, nhập mã ưu đãi và thanh toán theo hướng dẫn.\n\n• Tra cứu vé và chứng từ đặt vé/thanh toán.\n\n• Theo dõi thông báo và trao đổi qua chat hỗ trợ." => context.l10n.uiFindOneWayOrRoundTripsSelectSeats,
+  "Mã QR nhận diện vận đơn tại bến\n(Quét để đối chiếu tại quầy, không phải mã thanh toán chuyển khoản)" => context.l10n.uiShipmentIdentificationQrCodeForVerificationAtThe,
+  "1. Đơn hàng đã được xác nhận thanh toán thành công.\n\n2. Nếu danh sách vé chưa hiển thị hoặc đang đồng bộ, vui lòng nhấn nút \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới.\n\n3. Bạn cũng có thể tra cứu lại vé bất kỳ lúc nào trong mục \"Vé của tôi\" bằng số điện thoại đặt vé." => context.l10n.ui1PaymentForThisBookingIsConfirmed2,
+  "1. Vui lòng không thực hiện chuyển khoản cho đơn hàng này.\n\n2. Nếu bạn đã chuyển khoản trước khi đơn hết hạn, nhấn \"Kiểm tra kết quả thanh toán\" để hệ thống đối soát.\n\n3. Trường hợp cần trợ giúp hoặc đã trừ tiền nhưng chưa có vé, vui lòng liên hệ tổng đài VexGo để được hỗ trợ." => context.l10n.ui1DoNotTransferMoneyForThisBooking,
+  "1. Mở ứng dụng ngân hàng và chuyển khoản đúng số tiền cùng nội dung chuyển khoản.\n\n2. Nhấn nút \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới.\n\n3. Vé được hiển thị sau khi hệ thống xác nhận thanh toán và đồng bộ đầy đủ." => context.l10n.ui1OpenYourBankingAppAndTransferThe,
+  "1. Tìm chuyến phù hợp\n2. Chọn ghế và thông tin hành trình\n3. Thanh toán và nhận vé" => context.l10n.ui1FindTheRightTrip2SelectSeats,
   "Đã hủy theo yêu cầu" => context.l10n.uiCancelledOnRequest1422c3,
   "nhà xe" => context.l10n.uiOperatore2807c,
   "Giờ đi sớm nhất" => context.l10n.uiEarliestDeparture,
@@ -1379,242 +1077,206 @@ String localizedClientLabel(
   "Trung chuyển" => context.l10n.uiShuttleTransfer,
   "Điểm đón/trả" => context.l10n.uiPickUpDropOffPoint,
   "Vé đã được hủy trước đó." => context.l10n.uiThisTicketWasAlreadyCancelled,
-  "Chưa xác định được giờ khởi hành để xét điều kiện hủy." =>
-    context.l10n.uiDepartureTimeIsUnavailableSoCancellationEligibilityCannot,
-  "Chuyến xe đã khởi hành, không thể hủy trực tuyến." =>
-    context.l10n.uiThisTripHasDepartedOnlineCancellationIsUnavailable,
-  "Đã qua thời hạn hủy trực tuyến của chuyến xe." =>
-    context.l10n.uiTheOnlineCancellationDeadlineHasPassed,
-  "Đơn có hàng gửi kèm còn hiệu lực. Vui lòng liên hệ nhà xe." =>
-    context.l10n.uiThisBookingHasAnActiveAccompanyingShipmentContact,
-  "Vé hiện không đủ điều kiện hủy trực tuyến. Vui lòng liên hệ nhà xe." =>
-    context.l10n.uiThisTicketIsNotEligibleForOnlineCancellation370dc5,
+  "Chưa xác định được giờ khởi hành để xét điều kiện hủy." => context.l10n.uiDepartureTimeIsUnavailableSoCancellationEligibilityCannot,
+  "Chuyến xe đã khởi hành, không thể hủy trực tuyến." => context.l10n.uiThisTripHasDepartedOnlineCancellationIsUnavailable,
+  "Đã qua thời hạn hủy trực tuyến của chuyến xe." => context.l10n.uiTheOnlineCancellationDeadlineHasPassed,
+  "Đơn có hàng gửi kèm còn hiệu lực. Vui lòng liên hệ nhà xe." => context.l10n.uiThisBookingHasAnActiveAccompanyingShipmentContact,
+  "Vé hiện không đủ điều kiện hủy trực tuyến. Vui lòng liên hệ nhà xe." => context.l10n.uiThisTicketIsNotEligibleForOnlineCancellation370dc5,
   "VexGo - Đặt vé xe khách trực tuyến" => context.l10n.uiVexgoOnlineBusBooking,
   "Bạn có cập nhật mới về vé." => context.l10n.uiYouHaveANewTicketUpdate,
-  "Đã đổi ngôn ngữ cho phiên này. Chưa lưu được lựa chọn." =>
-    context.l10n.uiLanguageChangedForThisSessionUnableToSave,
-  "1. Đơn hàng đã được xác nhận thanh toán thành công.\n2. Nếu danh sách vé chưa hiển thị hoặc đang đồng bộ, vui lòng nhấn nút \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới.\n3. Bạn cũng có thể tra cứu lại vé bất kỳ lúc nào trong mục \"Vé của tôi\" bằng số điện thoại đặt vé." =>
-    context.l10n.ui1PaymentForThisBookingIsConfirmed2ff0c49,
-  "1. Vui lòng không thực hiện chuyển khoản cho đơn hàng này.\n2. Nếu bạn đã chuyển khoản trước khi đơn hết hạn, nhấn \"Kiểm tra kết quả thanh toán\" để hệ thống đối soát.\n3. Trường hợp cần trợ giúp hoặc đã trừ tiền nhưng chưa có vé, vui lòng liên hệ tổng đài VexGo để được hỗ trợ." =>
-    context.l10n.ui1DoNotTransferMoneyForThisBooking4ec818,
-  "1. Mở ứng dụng ngân hàng và chuyển khoản đúng số tiền cùng nội dung chuyển khoản.\n2. Nhấn nút \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới.\n3. Vé được hiển thị sau khi hệ thống xác nhận thanh toán và đồng bộ đầy đủ." =>
-    context.l10n.ui1OpenYourBankingAppAndTransferThea659be,
-  "Chưa tải được câu hỏi gợi ý. Bạn vẫn có thể nhập câu hỏi." =>
-    context.l10n.uiUnableToLoadSuggestionsYouCanStillEnter,
-  "Nhập câu hỏi từ 1 đến 2.000 ký tự." =>
-    context.l10n.uiEnterAQuestionBetween1And2000,
-  "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." =>
-    context.l10n.uiYourSessionHasExpiredSignInAgain,
-  "Bạn đang gửi quá nhanh. Vui lòng chờ rồi thử lại." =>
-    context.l10n.uiYouAreSendingTooQuicklyWaitAndTry,
-  "Chưa gửi được câu hỏi. Vui lòng kiểm tra và thử lại." =>
-    context.l10n.uiUnableToSendYourQuestionCheckAndTry,
-  "Chưa tìm thấy lịch sử phiên này." =>
-    context.l10n.uiNoHistoryWasFoundForThisSession,
-  "Chưa tải được lịch sử. Hội thoại trên máy vẫn được giữ." =>
-    context.l10n.uiUnableToLoadHistoryYourLocalConversationIs,
-  "Mã thanh toán khứ hồi không hợp lệ." =>
-    context.l10n.uiInvalidRoundTripPaymentCode,
-  "Hai chuyến không đúng tuyến/ngày hoặc thời gian bị chồng lấn." =>
-    context.l10n.uiTheTripsHaveIncorrectRoutesDatesOrOverlapping,
-  "Khứ hồi yêu cầu repository API, không tạo vé demo." =>
-    context.l10n.uiRoundTripsRequireAnApiConnectionDemoTickets,
-  "Kiểm tra lại chặng đã tạo trước khi tiếp tục chặng còn lại." =>
-    context.l10n.uiCheckTheExistingLegBeforeContinuingWithThe,
-  "Hoàn tất ghế, đón/trả, hành khách và báo giá của cả hai chiều." =>
-    context.l10n.uiCompleteSeatsStopsPassengerDetailsAndQuotesFor,
-  "Thông tin hai chặng không khớp. Không gửi yêu cầu tạo đơn." =>
-    context.l10n.uiTheLegDetailsDoNotMatchNoBooking,
+  "Đã đổi ngôn ngữ cho phiên này. Chưa lưu được lựa chọn." => context.l10n.uiLanguageChangedForThisSessionUnableToSave,
+  "1. Đơn hàng đã được xác nhận thanh toán thành công.\n2. Nếu danh sách vé chưa hiển thị hoặc đang đồng bộ, vui lòng nhấn nút \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới.\n3. Bạn cũng có thể tra cứu lại vé bất kỳ lúc nào trong mục \"Vé của tôi\" bằng số điện thoại đặt vé." => context.l10n.ui1PaymentForThisBookingIsConfirmed2ff0c49,
+  "1. Vui lòng không thực hiện chuyển khoản cho đơn hàng này.\n2. Nếu bạn đã chuyển khoản trước khi đơn hết hạn, nhấn \"Kiểm tra kết quả thanh toán\" để hệ thống đối soát.\n3. Trường hợp cần trợ giúp hoặc đã trừ tiền nhưng chưa có vé, vui lòng liên hệ tổng đài VexGo để được hỗ trợ." => context.l10n.ui1DoNotTransferMoneyForThisBooking4ec818,
+  "1. Mở ứng dụng ngân hàng và chuyển khoản đúng số tiền cùng nội dung chuyển khoản.\n2. Nhấn nút \"Kiểm tra kết quả thanh toán\" ở thanh bên dưới.\n3. Vé được hiển thị sau khi hệ thống xác nhận thanh toán và đồng bộ đầy đủ." => context.l10n.ui1OpenYourBankingAppAndTransferThea659be,
+  "Chưa tải được câu hỏi gợi ý. Bạn vẫn có thể nhập câu hỏi." => context.l10n.uiUnableToLoadSuggestionsYouCanStillEnter,
+  "Nhập câu hỏi từ 1 đến 2.000 ký tự." => context.l10n.uiEnterAQuestionBetween1And2000,
+  "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại." => context.l10n.uiYourSessionHasExpiredSignInAgain,
+  "Bạn đang gửi quá nhanh. Vui lòng chờ rồi thử lại." => context.l10n.uiYouAreSendingTooQuicklyWaitAndTry,
+  "Chưa gửi được câu hỏi. Vui lòng kiểm tra và thử lại." => context.l10n.uiUnableToSendYourQuestionCheckAndTry,
+  "Chưa tìm thấy lịch sử phiên này." => context.l10n.uiNoHistoryWasFoundForThisSession,
+  "Chưa tải được lịch sử. Hội thoại trên máy vẫn được giữ." => context.l10n.uiUnableToLoadHistoryYourLocalConversationIs,
+  "Mã thanh toán khứ hồi không hợp lệ." => context.l10n.uiInvalidRoundTripPaymentCode,
+  "Hai chuyến không đúng tuyến/ngày hoặc thời gian bị chồng lấn." => context.l10n.uiTheTripsHaveIncorrectRoutesDatesOrOverlapping,
+  "Khứ hồi yêu cầu repository API, không tạo vé demo." => context.l10n.uiRoundTripsRequireAnApiConnectionDemoTickets,
+  "Kiểm tra lại chặng đã tạo trước khi tiếp tục chặng còn lại." => context.l10n.uiCheckTheExistingLegBeforeContinuingWithThe,
+  "Hoàn tất ghế, đón/trả, hành khách và báo giá của cả hai chiều." => context.l10n.uiCompleteSeatsStopsPassengerDetailsAndQuotesFor,
+  "Thông tin hai chặng không khớp. Không gửi yêu cầu tạo đơn." => context.l10n.uiTheLegDetailsDoNotMatchNoBooking,
   "Cặp chuyến khứ hồi không hợp lệ." => context.l10n.uiInvalidRoundTripPair,
-  "Tuyến, ngày đi/về hoặc số vé không hợp lệ." =>
-    context.l10n.uiInvalidRouteTravelDatesOrTicketCount,
-  "Không thể xác minh dữ liệu từ máy chủ. Vui lòng kiểm tra kết nối và thử tải lại." =>
-    context.l10n.uiUnableToVerifyServerDataCheckYourConnection,
-  "Tuyến chưa có đủ điểm gửi và nhận." =>
-    context.l10n.uiThisRouteDoesNotHaveEnoughDropOff,
-  "Kiểm tra tuyến, ngày gửi và thông tin kiện hàng." =>
-    context.l10n.uiCheckTheRouteShippingDateAndItemDetails,
+  "Tuyến, ngày đi/về hoặc số vé không hợp lệ." => context.l10n.uiInvalidRouteTravelDatesOrTicketCount,
+  "Không thể xác minh dữ liệu từ máy chủ. Vui lòng kiểm tra kết nối và thử tải lại." => context.l10n.uiUnableToVerifyServerDataCheckYourConnection,
+  "Tuyến chưa có đủ điểm gửi và nhận." => context.l10n.uiThisRouteDoesNotHaveEnoughDropOff,
+  "Kiểm tra tuyến, ngày gửi và thông tin kiện hàng." => context.l10n.uiCheckTheRouteShippingDateAndItemDetails,
   "Nhập thông tin gửi hàng." => context.l10n.uiEnterShippingDetails,
-  "Cần tải cấu hình nhận hàng của đúng tuyến." =>
-    context.l10n.uiLoadShippingOptionsForTheCorrectRoute,
-  "Điểm gửi không thuộc tuyến đã chọn." =>
-    context.l10n.uiTheDropOffPointIsNotOnThe,
-  "Điểm nhận không thuộc tuyến đã chọn." =>
-    context.l10n.uiTheCollectionPointIsNotOnTheSelected,
+  "Cần tải cấu hình nhận hàng của đúng tuyến." => context.l10n.uiLoadShippingOptionsForTheCorrectRoute,
+  "Điểm gửi không thuộc tuyến đã chọn." => context.l10n.uiTheDropOffPointIsNotOnThe,
+  "Điểm nhận không thuộc tuyến đã chọn." => context.l10n.uiTheCollectionPointIsNotOnTheSelected,
   "Loại hàng không còn hợp lệ." => context.l10n.uiThisItemTypeIsNoLongerValid,
-  "Ngày gửi đã thay đổi; tìm lại tuyến." =>
-    context.l10n.uiTheShippingDateHasChangedSearchRoutesAgain,
-  "Cần báo giá lại cho thông tin hiện tại." =>
-    context.l10n.uiRequestANewQuoteForTheCurrentDetails,
-  "Chưa xác minh kết quả tạo đơn. Không tạo lại; hãy tra cứu vận đơn hoặc liên hệ hỗ trợ." =>
-    context.l10n.uiShipmentCreationIsUnconfirmedDoNotCreateIt,
-  "Trạng thái trả về thuộc đơn khác." =>
-    context.l10n.uiTheReturnedStatusBelongsToAnotherShipment,
-  "Lý do hủy tối đa 255 ký tự." =>
-    context.l10n.uiCancellationReasonMustBeAtMost255Characters,
-  "Chưa xác minh kết quả hủy. Hãy kiểm tra trạng thái; không gửi lại yêu cầu." =>
-    context.l10n.uiCancellationIsUnconfirmedCheckStatusDoNotResubmit,
-  "Không tải được hội thoại. Vui lòng thử lại." =>
-    context.l10n.uiUnableToLoadConversationsTryAgain,
-  "Không mở được hội thoại với nhà xe." =>
-    context.l10n.uiUnableToOpenAConversationWithTheOperator,
-  "Không tải được tin nhắn. Kéo để thử lại." =>
-    context.l10n.uiUnableToLoadMessagesPullToRetry,
-  "Tin nhắn xác nhận không khớp." =>
-    context.l10n.uiTheConfirmedMessageDoesNotMatch,
-  "Chưa thể kết thúc hội thoại. Vui lòng tải lại." =>
-    context.l10n.uiUnableToEndTheConversationRefreshAndTry,
-  "Kết nối chat bị gián đoạn. Đang dùng API để đồng bộ." =>
-    context.l10n.uiLiveChatWasInterruptedUsingTheApiTo,
-  "Dữ liệu chat chưa hợp lệ. Vui lòng tải lại." =>
-    context.l10n.uiChatDataIsInvalidRefreshAndTryAgain,
+  "Ngày gửi đã thay đổi; tìm lại tuyến." => context.l10n.uiTheShippingDateHasChangedSearchRoutesAgain,
+  "Cần báo giá lại cho thông tin hiện tại." => context.l10n.uiRequestANewQuoteForTheCurrentDetails,
+  "Chưa xác minh kết quả tạo đơn. Không tạo lại; hãy tra cứu vận đơn hoặc liên hệ hỗ trợ." => context.l10n.uiShipmentCreationIsUnconfirmedDoNotCreateIt,
+  "Trạng thái trả về thuộc đơn khác." => context.l10n.uiTheReturnedStatusBelongsToAnotherShipment,
+  "Lý do hủy tối đa 255 ký tự." => context.l10n.uiCancellationReasonMustBeAtMost255Characters,
+  "Chưa xác minh kết quả hủy. Hãy kiểm tra trạng thái; không gửi lại yêu cầu." => context.l10n.uiCancellationIsUnconfirmedCheckStatusDoNotResubmit,
+  "Không tải được hội thoại. Vui lòng thử lại." => context.l10n.uiUnableToLoadConversationsTryAgain,
+  "Không mở được hội thoại với nhà xe." => context.l10n.uiUnableToOpenAConversationWithTheOperator,
+  "Không tải được tin nhắn. Kéo để thử lại." => context.l10n.uiUnableToLoadMessagesPullToRetry,
+  "Tin nhắn xác nhận không khớp." => context.l10n.uiTheConfirmedMessageDoesNotMatch,
+  "Chưa thể kết thúc hội thoại. Vui lòng tải lại." => context.l10n.uiUnableToEndTheConversationRefreshAndTry,
+  "Kết nối chat bị gián đoạn. Đang dùng API để đồng bộ." => context.l10n.uiLiveChatWasInterruptedUsingTheApiTo,
+  "Dữ liệu chat chưa hợp lệ. Vui lòng tải lại." => context.l10n.uiChatDataIsInvalidRefreshAndTryAgain,
   "Không tìm thấy chuyến xe." => context.l10n.uiTripNotFound,
-  "Không thể tải chi tiết chuyến xe. Vui lòng thử lại." =>
-    context.l10n.uiUnableToLoadTripDetailsTryAgain,
-  "Đơn này thuộc tài khoản khác. Vui lòng đăng nhập đúng tài khoản đặt vé." =>
-    context.l10n.uiThisBookingBelongsToAnotherAccountSignIn,
-  "Không tìm thấy chứng từ hoặc mã/số điện thoại không khớp." =>
-    context.l10n.uiReceiptNotFoundOrTheCodePhoneNumber,
-  "Không thể kết nối máy chủ. Vui lòng thử lại." =>
-    context.l10n.uiUnableToConnectToTheServerTryAgain,
-  "Chưa thể tải chứng từ hợp lệ. Vui lòng kiểm tra thông tin và thử lại." =>
-    context.l10n.uiUnableToLoadAValidReceiptCheckYour,
+  "Không thể tải chi tiết chuyến xe. Vui lòng thử lại." => context.l10n.uiUnableToLoadTripDetailsTryAgain,
+  "Đơn này thuộc tài khoản khác. Vui lòng đăng nhập đúng tài khoản đặt vé." => context.l10n.uiThisBookingBelongsToAnotherAccountSignIn,
+  "Không tìm thấy chứng từ hoặc mã/số điện thoại không khớp." => context.l10n.uiReceiptNotFoundOrTheCodePhoneNumber,
+  "Không thể kết nối máy chủ. Vui lòng thử lại." => context.l10n.uiUnableToConnectToTheServerTryAgain,
+  "Chưa thể tải chứng từ hợp lệ. Vui lòng kiểm tra thông tin và thử lại." => context.l10n.uiUnableToLoadAValidReceiptCheckYour,
   "Đăng ký tài khoản thành công!" => context.l10n.uiAccountCreatedSuccessfully,
-  "Cập nhật thông tin cá nhân thành công!" =>
-    context.l10n.uiProfileUpdatedSuccessfully,
-  "Nhập mật khẩu cũ và mật khẩu mới khác, dài 8–72 byte UTF-8." =>
-    context.l10n.uiEnterYourCurrentPasswordAndADifferentNew,
+  "Cập nhật thông tin cá nhân thành công!" => context.l10n.uiProfileUpdatedSuccessfully,
+  "Nhập mật khẩu cũ và mật khẩu mới khác, dài 8–72 byte UTF-8." => context.l10n.uiEnterYourCurrentPasswordAndADifferentNew,
   "Đã đổi sang Tiếng Việt" => context.l10n.uiSwitchedToVietnamese,
-  "Vui lòng đăng nhập để bật thông báo đẩy." =>
-    context.l10n.uiSignInToEnablePushNotifications,
+  "Vui lòng đăng nhập để bật thông báo đẩy." => context.l10n.uiSignInToEnablePushNotifications,
   "Đã tắt thông báo đẩy" => context.l10n.uiPushNotificationsDisabled,
   "Đã bật thông báo đẩy" => context.l10n.uiPushNotificationsEnabled,
-  "Chưa thể bật thông báo. Kiểm tra quyền thông báo và cấu hình bản cài." =>
-    context.l10n.uiUnableToEnableNotificationsCheckNotificationPermissionAnd,
-  "Chưa xác minh kết quả hủy trước đó. Chỉ kiểm tra trạng thái, không gửi lại yêu cầu." =>
-    context.l10n.uiThePreviousCancellationIsUnconfirmedCheckStatusOnly,
-  "Thông tin phí hoặc lý do hủy chưa hợp lệ. Vui lòng tải lại và xác nhận." =>
-    context.l10n.uiTheFeeOrCancellationReasonIsInvalidRefresh,
-  "Đang xác nhận yêu cầu hủy vé..." =>
-    context.l10n.uiConfirmingTicketCancellation,
-  "Không xác minh được vé cần hủy." =>
-    context.l10n.uiUnableToVerifyTheTicketToCancel,
-  "Phí hủy hoặc thông tin vé đã thay đổi. Vui lòng xem và đồng ý lại." =>
-    context.l10n.uiCancellationFeesOrTicketDetailsHaveChangedReview,
-  "Phản hồi hủy không khớp vé." =>
-    context.l10n.uiTheCancellationResponseDoesNotMatchThisTicket,
-  "Đã xác nhận vé bị hủy. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online." =>
-    context.l10n.uiTicketCancellationConfirmedContactSupportWithYourTicket,
-  "Chưa xác minh kết quả hủy vé. Vui lòng kiểm tra trạng thái; không gửi lại yêu cầu." =>
-    context.l10n.uiTicketCancellationIsUnconfirmedCheckStatusDoNot,
-  "Phí hủy đã thay đổi. Vui lòng xem và đồng ý lại mức phí mới." =>
-    context.l10n.uiTheCancellationFeeHasChangedReviewAndAgree,
-  "Không thể hủy vé. Vui lòng tải lại thông tin và xác nhận mức phí." =>
-    context.l10n.uiUnableToCancelTheTicketRefreshItsDetails,
+  "Chưa thể bật thông báo. Kiểm tra quyền thông báo và cấu hình bản cài." => context.l10n.uiUnableToEnableNotificationsCheckNotificationPermissionAnd,
+  "Chưa xác minh kết quả hủy trước đó. Chỉ kiểm tra trạng thái, không gửi lại yêu cầu." => context.l10n.uiThePreviousCancellationIsUnconfirmedCheckStatusOnly,
+  "Thông tin phí hoặc lý do hủy chưa hợp lệ. Vui lòng tải lại và xác nhận." => context.l10n.uiTheFeeOrCancellationReasonIsInvalidRefresh,
+  "Đang xác nhận yêu cầu hủy vé..." => context.l10n.uiConfirmingTicketCancellation,
+  "Không xác minh được vé cần hủy." => context.l10n.uiUnableToVerifyTheTicketToCancel,
+  "Phí hủy hoặc thông tin vé đã thay đổi. Vui lòng xem và đồng ý lại." => context.l10n.uiCancellationFeesOrTicketDetailsHaveChangedReview,
+  "Phản hồi hủy không khớp vé." => context.l10n.uiTheCancellationResponseDoesNotMatchThisTicket,
+  "Đã xác nhận vé bị hủy. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online." => context.l10n.uiTicketCancellationConfirmedContactSupportWithYourTicket,
+  "Chưa xác minh kết quả hủy vé. Vui lòng kiểm tra trạng thái; không gửi lại yêu cầu." => context.l10n.uiTicketCancellationIsUnconfirmedCheckStatusDoNot,
+  "Phí hủy đã thay đổi. Vui lòng xem và đồng ý lại mức phí mới." => context.l10n.uiTheCancellationFeeHasChangedReviewAndAgree,
+  "Không thể hủy vé. Vui lòng tải lại thông tin và xác nhận mức phí." => context.l10n.uiUnableToCancelTheTicketRefreshItsDetails,
   "Đang kiểm tra trạng thái vé..." => context.l10n.uiCheckingTicketStatus,
-  "Chưa xác minh kết quả hủy vé. Vui lòng kiểm tra lại sau; không gửi lại yêu cầu." =>
-    context.l10n.uiTicketCancellationIsUnconfirmedCheckAgainLaterDo,
-  "Không tìm thấy thông tin vé cần hủy." =>
-    context.l10n.uiTheTicketToCancelWasNotFound,
-  "Không thể hủy vé vì chuyến xe khởi hành trong vòng dưới 12 giờ (dưới 3 giờ theo quy định tối thiểu nhà xe)! Vui lòng liên hệ tổng đài để được trợ giúp." =>
-    context.l10n.uiCancellationIsUnavailableBecauseDepartureIsWithin12,
-  "Không xác định được chuyến xe để quản lý đánh giá." =>
-    context.l10n.uiUnableToIdentifyTheTripForReviewManagement,
-  "Có nhiều đánh giá cho chuyến này; chưa xác định được đánh giá cần thay đổi." =>
-    context.l10n.uiThereAreMultipleReviewsForThisTripThe,
+  "Chưa xác minh kết quả hủy vé. Vui lòng kiểm tra lại sau; không gửi lại yêu cầu." => context.l10n.uiTicketCancellationIsUnconfirmedCheckAgainLaterDo,
+  "Không tìm thấy thông tin vé cần hủy." => context.l10n.uiTheTicketToCancelWasNotFound,
+  "Không thể hủy vé vì chuyến xe khởi hành trong vòng dưới 12 giờ (dưới 3 giờ theo quy định tối thiểu nhà xe)! Vui lòng liên hệ tổng đài để được trợ giúp." => context.l10n.uiCancellationIsUnavailableBecauseDepartureIsWithin12,
+  "Không xác định được chuyến xe để quản lý đánh giá." => context.l10n.uiUnableToIdentifyTheTripForReviewManagement,
+  "Có nhiều đánh giá cho chuyến này; chưa xác định được đánh giá cần thay đổi." => context.l10n.uiThereAreMultipleReviewsForThisTripThe,
   "Đã tải lại đánh giá." => context.l10n.uiReviewRefreshed,
-  "Đánh giá không còn tồn tại. Hãy tải lại thông tin." =>
-    context.l10n.uiThisReviewNoLongerExistsRefreshTheDetails,
-  "Chưa có tỉnh/thành phố khả dụng." =>
-    context.l10n.uiNoProvincesOrCitiesAreAvailableYetd92974,
-  "Gửi hàng kèm vé yêu cầu API thật và mã chuyến hợp lệ." =>
-    context.l10n.uiItemsWithTicketsRequireALiveApiAnd,
-  "Điểm gửi/nhận không thuộc chuyến hiện tại." =>
-    context.l10n.uiTheDropOffCollectionPointDoesNotBelong,
-  "Không xác minh được dịch vụ gửi hàng. Thử tải lại hoặc tắt gửi hàng để chỉ đặt vé." =>
-    context.l10n.uiUnableToVerifyShippingServiceRefreshOrTurn,
-  "Thông tin đặt vé đã thay đổi. Vui lòng cập nhật giá." =>
-    context.l10n.uiBookingDetailsHaveChangedUpdateTheFare,
-  "Máy chủ chưa xác thực mã khuyến mãi cho thông tin liên hệ hiện tại." =>
-    context.l10n.uiTheServerHasNotVerifiedThisPromoCode,
-  "Chưa xác minh được giá vé hoặc mã khuyến mãi. Vui lòng cập nhật giá." =>
-    context.l10n.uiTheFareOrPromoCodeIsUnverifiedUpdate,
-  "Hết thời gian giữ ghế. Vui lòng chọn lại chỗ ngồi." =>
-    context.l10n.uiYourSeatHoldHasExpiredSelectSeatsAgain,
+  "Đánh giá không còn tồn tại. Hãy tải lại thông tin." => context.l10n.uiThisReviewNoLongerExistsRefreshTheDetails,
+  "Chưa có tỉnh/thành phố khả dụng." => context.l10n.uiNoProvincesOrCitiesAreAvailableYetd92974,
+  "Gửi hàng kèm vé yêu cầu API thật và mã chuyến hợp lệ." => context.l10n.uiItemsWithTicketsRequireALiveApiAnd,
+  "Điểm gửi/nhận không thuộc chuyến hiện tại." => context.l10n.uiTheDropOffCollectionPointDoesNotBelong,
+  "Không xác minh được dịch vụ gửi hàng. Thử tải lại hoặc tắt gửi hàng để chỉ đặt vé." => context.l10n.uiUnableToVerifyShippingServiceRefreshOrTurn,
+  "Thông tin đặt vé đã thay đổi. Vui lòng cập nhật giá." => context.l10n.uiBookingDetailsHaveChangedUpdateTheFare,
+  "Máy chủ chưa xác thực mã khuyến mãi cho thông tin liên hệ hiện tại." => context.l10n.uiTheServerHasNotVerifiedThisPromoCode,
+  "Chưa xác minh được giá vé hoặc mã khuyến mãi. Vui lòng cập nhật giá." => context.l10n.uiTheFareOrPromoCodeIsUnverifiedUpdate,
+  "Hết thời gian giữ ghế. Vui lòng chọn lại chỗ ngồi." => context.l10n.uiYourSeatHoldHasExpiredSelectSeatsAgain,
   "Thông tin chuyến đi không hợp lệ." => context.l10n.uiInvalidTripDetails,
   "Danh sách ghế không hợp lệ." => context.l10n.uiInvalidSeatList,
-  "Thời gian giữ chỗ đã hết hạn. Vui lòng chọn lại ghế." =>
-    context.l10n.uiYourSeatHoldHasExpiredSelectSeatsAgain95d9a4,
-  "Không thể giữ chỗ ngồi này. Vui lòng thử lại." =>
-    context.l10n.uiUnableToHoldThisSeatTryAgain,
-  "Chưa xác nhận được việc giải phóng ghế. Vui lòng thử lại." =>
-    context.l10n.uiSeatReleaseCouldNotBeConfirmedTryAgain,
-  "Không thể giải phóng ghế do lỗi kết nối. Vui lòng thử lại." =>
-    context.l10n.uiUnableToReleaseSeatsDueToAConnection,
-  "Kết quả tạo đơn chưa xác định. Không gửi lại yêu cầu; vui lòng kiểm tra Vé của tôi hoặc liên hệ hỗ trợ." =>
-    context.l10n.uiBookingResultIsUnconfirmedDoNotResubmitCheck,
-  "Vui lòng hoàn tất thông tin hành khách và giữ chỗ trước khi thanh toán." =>
-    context.l10n.uiCompletePassengerDetailsAndHoldSeatsBeforePaying,
-  "Gửi hàng chưa hỗ trợ Demo Mode." =>
-    context.l10n.uiShippingIsUnavailableInDemoMode,
-  "Chưa có cấu hình tài khoản nhận VietQR. Vui lòng liên hệ hỗ trợ." =>
-    context.l10n.uiTheVietqrReceivingAccountIsNotConfiguredContact,
-  "Máy chủ không trả mã đơn hợp lệ." =>
-    context.l10n.uiTheServerDidNotReturnAValidBooking,
-  "Máy chủ chưa xác nhận mã thanh toán khứ hồi. Giữ đơn hiện tại để kiểm tra." =>
-    context.l10n.uiTheServerHasNotConfirmedTheRoundTrip,
-  "Máy chủ chưa xác nhận cước riêng tại bến và thông tin vật phẩm. Giữ đơn hiện tại để kiểm tra." =>
-    context.l10n.uiSeparateStationFeesAndItemDetailsAreUnconfirmed,
-  "Thông tin đơn thanh toán không khớp." =>
-    context.l10n.uiPaymentBookingDetailsDoNotMatch,
-  "Chuyển khoản đúng số tiền và nội dung mã đơn. Hệ thống sẽ xác minh thanh toán; nhấn kiểm tra lại sau khi chuyển khoản." =>
-    context.l10n.uiTransferTheExactAmountWithTheBookingReference,
-  "Đơn chưa đủ điều kiện xuất vé, đã hết hạn hoặc bị hủy. Vui lòng liên hệ hỗ trợ nếu đã chuyển tiền." =>
-    context.l10n.uiTicketsCannotBeIssuedYetOrThisBooking,
-  "Máy chủ trả thông tin thanh toán không hợp lệ." =>
-    context.l10n.uiTheServerReturnedInvalidPaymentDetails,
-  "BLOCKED_BY_BACKEND: Máy chủ chỉ hỗ trợ cổng thanh toán thử nghiệm, chưa hỗ trợ thanh toán thực tế." =>
-    context.l10n.uiTheServerSupportsTestPaymentsOnlyLivePayment,
-  "Kết quả thanh toán không khớp với đơn hiện tại." =>
-    context.l10n.uiThePaymentResultDoesNotMatchThisBooking,
-  "Thanh toán đang chờ xử lý. Hoàn tất tại cổng thanh toán rồi kiểm tra lại." =>
-    context.l10n.uiPaymentIsPendingCompleteItWithThePayment,
-  "Thanh toán không thành công. Đơn và giao dịch hiện tại được giữ để kiểm tra, không tạo lại đơn." =>
-    context.l10n.uiPaymentFailedTheCurrentBookingAndTransactionAre,
-  "BLOCKED_BY_BACKEND: Cổng thanh toán chưa khả dụng trên máy chủ. Đơn hiện tại được giữ để kiểm tra." =>
-    context.l10n.uiThePaymentProviderIsUnavailableOnTheServer,
-  "Kết quả tạo đơn chưa xác định do lỗi kết nối. Không gửi lại yêu cầu; kiểm tra Vé của tôi hoặc liên hệ hỗ trợ." =>
-    context.l10n.uiAConnectionErrorLeftTheBookingResultUnconfirmed,
-  "Chưa xác minh được thanh toán hoặc vé. Vui lòng kiểm tra lại đơn hiện tại." =>
-    context.l10n.uiPaymentOrTicketsAreUnverifiedCheckTheCurrent,
+  "Thời gian giữ chỗ đã hết hạn. Vui lòng chọn lại ghế." => context.l10n.uiYourSeatHoldHasExpiredSelectSeatsAgain95d9a4,
+  "Không thể giữ chỗ ngồi này. Vui lòng thử lại." => context.l10n.uiUnableToHoldThisSeatTryAgain,
+  "Chưa xác nhận được việc giải phóng ghế. Vui lòng thử lại." => context.l10n.uiSeatReleaseCouldNotBeConfirmedTryAgain,
+  "Không thể giải phóng ghế do lỗi kết nối. Vui lòng thử lại." => context.l10n.uiUnableToReleaseSeatsDueToAConnection,
+  "Kết quả tạo đơn chưa xác định. Không gửi lại yêu cầu; vui lòng kiểm tra Vé của tôi hoặc liên hệ hỗ trợ." => context.l10n.uiBookingResultIsUnconfirmedDoNotResubmitCheck,
+  "Vui lòng hoàn tất thông tin hành khách và giữ chỗ trước khi thanh toán." => context.l10n.uiCompletePassengerDetailsAndHoldSeatsBeforePaying,
+  "Gửi hàng chưa hỗ trợ Demo Mode." => context.l10n.uiShippingIsUnavailableInDemoMode,
+  "Chưa có cấu hình tài khoản nhận VietQR. Vui lòng liên hệ hỗ trợ." => context.l10n.uiTheVietqrReceivingAccountIsNotConfiguredContact,
+  "Máy chủ không trả mã đơn hợp lệ." => context.l10n.uiTheServerDidNotReturnAValidBooking,
+  "Máy chủ chưa xác nhận mã thanh toán khứ hồi. Giữ đơn hiện tại để kiểm tra." => context.l10n.uiTheServerHasNotConfirmedTheRoundTrip,
+  "Máy chủ chưa xác nhận cước riêng tại bến và thông tin vật phẩm. Giữ đơn hiện tại để kiểm tra." => context.l10n.uiSeparateStationFeesAndItemDetailsAreUnconfirmed,
+  "Thông tin đơn thanh toán không khớp." => context.l10n.uiPaymentBookingDetailsDoNotMatch,
+  "Chuyển khoản đúng số tiền và nội dung mã đơn. Hệ thống sẽ xác minh thanh toán; nhấn kiểm tra lại sau khi chuyển khoản." => context.l10n.uiTransferTheExactAmountWithTheBookingReference,
+  "Đơn chưa đủ điều kiện xuất vé, đã hết hạn hoặc bị hủy. Vui lòng liên hệ hỗ trợ nếu đã chuyển tiền." => context.l10n.uiTicketsCannotBeIssuedYetOrThisBooking,
+  "Máy chủ trả thông tin thanh toán không hợp lệ." => context.l10n.uiTheServerReturnedInvalidPaymentDetails,
+  "BLOCKED_BY_BACKEND: Máy chủ chỉ hỗ trợ cổng thanh toán thử nghiệm, chưa hỗ trợ thanh toán thực tế." => context.l10n.uiTheServerSupportsTestPaymentsOnlyLivePayment,
+  "Kết quả thanh toán không khớp với đơn hiện tại." => context.l10n.uiThePaymentResultDoesNotMatchThisBooking,
+  "Thanh toán đang chờ xử lý. Hoàn tất tại cổng thanh toán rồi kiểm tra lại." => context.l10n.uiPaymentIsPendingCompleteItWithThePayment,
+  "Thanh toán không thành công. Đơn và giao dịch hiện tại được giữ để kiểm tra, không tạo lại đơn." => context.l10n.uiPaymentFailedTheCurrentBookingAndTransactionAre,
+  "BLOCKED_BY_BACKEND: Cổng thanh toán chưa khả dụng trên máy chủ. Đơn hiện tại được giữ để kiểm tra." => context.l10n.uiThePaymentProviderIsUnavailableOnTheServer,
+  "Kết quả tạo đơn chưa xác định do lỗi kết nối. Không gửi lại yêu cầu; kiểm tra Vé của tôi hoặc liên hệ hỗ trợ." => context.l10n.uiAConnectionErrorLeftTheBookingResultUnconfirmed,
+  "Chưa xác minh được thanh toán hoặc vé. Vui lòng kiểm tra lại đơn hiện tại." => context.l10n.uiPaymentOrTicketsAreUnverifiedCheckTheCurrent,
   "Chọn chỗ ngồi" => context.l10n.uiSelectSeats2828b0,
   "Cần kiểm tra các đơn trước" => context.l10n.uiCheckExistingBookings,
   "Bạn đang thao tác quá nhanh" => context.l10n.uiTooManyRequests,
-  "Số điện thoại hoặc tài khoản đang có nhiều đơn chưa thanh toán hoặc lượt giữ chỗ hết hạn. Vui lòng kiểm tra các đơn trước hoặc quay lại sau 30 phút theo hướng dẫn của hệ thống." =>
-    context.l10n.uiThisPhoneNumberOrAccountHasMultipleUnpaid,
-  "Hệ thống đang tạm giới hạn số lần thao tác. Vui lòng chờ một lúc rồi thử lại." =>
-    context.l10n.uiRequestsAreTemporarilyLimitedWaitAWhileAnd,
-  "Chuyến/số hành khách/thời hạn chính sách không hợp lệ." =>
-    context.l10n.uiInvalidTripPassengerCountOrPolicyValidityPeriod,
-  "Phiên đã thay đổi. Vui lòng mở lại hành lý." =>
-    context.l10n.uiYourSessionHasChangedOpenLuggageAgain,
+  "Số điện thoại hoặc tài khoản đang có nhiều đơn chưa thanh toán hoặc lượt giữ chỗ hết hạn. Vui lòng kiểm tra các đơn trước hoặc quay lại sau 30 phút theo hướng dẫn của hệ thống." => context.l10n.uiThisPhoneNumberOrAccountHasMultipleUnpaid,
+  "Hệ thống đang tạm giới hạn số lần thao tác. Vui lòng chờ một lúc rồi thử lại." => context.l10n.uiRequestsAreTemporarilyLimitedWaitAWhileAnd,
+  "Chuyến/số hành khách/thời hạn chính sách không hợp lệ." => context.l10n.uiInvalidTripPassengerCountOrPolicyValidityPeriod,
+  "Phiên đã thay đổi. Vui lòng mở lại hành lý." => context.l10n.uiYourSessionHasChangedOpenLuggageAgain,
   "Sai chuyến hành lý." => context.l10n.uiLuggageBelongsToADifferentTrip,
-  "Không tải được chính sách hành lý. Thử lại hoặc bỏ qua để chỉ đặt vé." =>
-    context.l10n.uiUnableToLoadTheLuggagePolicyRetryOr,
+  "Không tải được chính sách hành lý. Thử lại hoặc bỏ qua để chỉ đặt vé." => context.l10n.uiUnableToLoadTheLuggagePolicyRetryOr,
   "Phiên hành lý đã thay đổi." => context.l10n.uiYourLuggageSessionHasChanged,
   "Đang tải chính sách hành lý." => context.l10n.uiLoadingLuggagePolicy,
-  "Chính sách hành lý đã cũ. Vui lòng tải lại." =>
-    context.l10n.uiTheLuggagePolicyIsOutdatedRefreshIt,
-  "Hành lý không thuộc chuyến/số khách hiện tại." =>
-    context.l10n.uiLuggageDoesNotMatchTheCurrentTripPassenger,
-  "Nhập số điện thoại Việt Nam hợp lệ." =>
-    context.l10n.uiEnterAValidVietnamesePhoneNumber,
-  "Mật khẩu phải dài từ 8 đến 72 byte UTF-8." =>
-    context.l10n.uiPasswordMustBe8To72Utf8,
-  "Mã OTP phải gồm 6 chữ số." =>
-    context.l10n.uiTheVerificationCodeMustHave6Digits,
-  "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng." =>
-    context.l10n.uiUnableToConnectToTheServerCheckYour,
+  "Chính sách hành lý đã cũ. Vui lòng tải lại." => context.l10n.uiTheLuggagePolicyIsOutdatedRefreshIt,
+  "Hành lý không thuộc chuyến/số khách hiện tại." => context.l10n.uiLuggageDoesNotMatchTheCurrentTripPassenger,
+  "Nhập số điện thoại Việt Nam hợp lệ." => context.l10n.uiEnterAValidVietnamesePhoneNumber,
+  "Mật khẩu phải dài từ 8 đến 72 byte UTF-8." => context.l10n.uiPasswordMustBe8To72Utf8,
+  "Mã OTP phải gồm 6 chữ số." => context.l10n.uiTheVerificationCodeMustHave6Digits,
+  "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng." => context.l10n.uiUnableToConnectToTheServerCheckYour,
+  "Xong" => context.l10n.uiDone,
+  "Kiểm tra kết quả" => context.l10n.uiCheckPendingRequestResult,
+  "Yêu cầu vẫn đang được xử lý. Bạn có thể kiểm tra lại sau giây lát." => context.l10n.uiRequestStillProcessingTryAgainLater,
+  "Yêu cầu trước chưa hoàn tất. Bạn có thể gửi lại câu hỏi." => context.l10n.uiPreviousRequestDidNotCompleteRetry,
+  "Gợi ý chuyến xe khứ hồi" => context.l10n.uiRoundTripSuggestions,
+  "Chọn hoặc mở hội thoại với nhà xe để chuyển tiếp nội dung từ Trợ lý AI." => context.l10n.uiSelectConversationToTransferAiSummary,
+  "Đã mở chat với nhà xe nhưng chưa chuyển được tóm tắt từ Trợ lý AI." => context.l10n.uiOpenedSupportChatWithoutAiSummary,
+  "Không tải được chuyến đi. Vui lòng thử lại." => context.l10n.uiUnableToLoadOutboundTripsTryAgain,
+  "Không tải được chuyến về. Vui lòng thử lại." => context.l10n.uiUnableToLoadReturnTripsTryAgain,
+  "Chặng đi chưa sẵn sàng hoặc giữ chỗ đã hết hạn. Đơn đã tạo được giữ nguyên." => context.l10n.uiOutboundLegNotReadyOrHoldExpired,
+  "Chặng về chưa sẵn sàng hoặc giữ chỗ đã hết hạn. Đơn đã tạo được giữ nguyên." => context.l10n.uiReturnLegNotReadyOrHoldExpired,
+  "Chưa xác minh được chặng đi. Đơn đã có được giữ nguyên." => context.l10n.uiOutboundLegUnverifiedExistingBookingKept,
+  "Chưa xác minh được chặng về. Đơn đã có được giữ nguyên." => context.l10n.uiReturnLegUnverifiedExistingBookingKept,
+  "Trạng thái hành lý đã thay đổi. Vui lòng tải lại thông tin và xác nhận." => context.l10n.uiLuggageStatusChangedRefreshAndConfirm,
+  "Đã xóa đánh giá." => context.l10n.uiReviewDeleted,
+  "Đã hết thời hạn chỉnh sửa đánh giá." => context.l10n.uiReviewEditingPeriodExpired,
+  "Đã cập nhật đánh giá." => context.l10n.uiReviewUpdated,
+  "Chưa xác nhận được thay đổi. Hãy tải lại đánh giá trước khi thử lại." => context.l10n.uiReviewChangesUnconfirmedRefreshBeforeRetrying,
+  "Không tìm thấy vé để đánh giá." => context.l10n.uiTicketToReviewNotFound,
+  "Bạn đã đánh giá chuyến đi này rồi." => context.l10n.uiYouHaveAlreadyReviewedThisTrip,
+  "[Demo] Đánh giá đã được ghi nhận cục bộ (chế độ thử nghiệm)." => context.l10n.uiDemoReviewRecordedLocally,
+  "Không thể xác định mã chuyến đi hợp lệ để gửi đánh giá." => context.l10n.uiUnableToIdentifyValidTripToSubmitReview,
+  "Đã gửi đánh giá." => context.l10n.uiReviewSubmitted,
+  "Chưa xác nhận được đánh giá. Hãy tải lại trước khi gửi lại." => context.l10n.uiReviewSubmissionUnconfirmedRefreshBeforeResubmitting,
+  "Trạng thái vé đã thay đổi. Vui lòng cập nhật thông tin vé." => context.l10n.uiTicketStatusChangedRefreshDetails,
+  "Thông tin vé trả về không đầy đủ." => context.l10n.uiReturnedTicketDetailsIncomplete,
+  "Trạng thái vé chưa được hỗ trợ. Vui lòng liên hệ nhà xe." => context.l10n.uiTicketStatusUnsupportedContactOperator,
+  "Trạng thái hủy vé chưa được đồng bộ." => context.l10n.uiTicketCancellationStatusNotSynced,
+  "Phản hồi hủy vé không khớp." => context.l10n.uiTicketCancellationResponseMismatch,
+  "Chưa xác nhận được yêu cầu hủy. Hãy kiểm tra trạng thái vé và mức phí mới trước khi thử lại." => context.l10n.uiCancellationRequestUnconfirmedCheckStatusAndFee,
+  "Gói hành lý gửi kèm đã được hủy." => context.l10n.uiAttachedLuggagePackageCancelledSuffix,
+  "Gói hành lý đi kèm của đơn này đã được hủy." => context.l10n.uiAccompanyingLuggageCancelled,
+  "Đây là vé còn hiệu lực cuối cùng của đơn. Khi xác nhận hủy vé, toàn bộ gói hành lý đi kèm (Mới tạo) sẽ tự động bị hủy (Đã hủy) cùng với vé." => context.l10n.uiLastActiveTicketCargoAutoCancelWarning,
+  "Đơn vẫn còn vé hiệu lực khác. Bạn có thể chọn các kiện hành lý muốn hủy kèm lượt này (hoặc bỏ trống để giữ nguyên hành lý):" => context.l10n.uiOtherActiveTicketsSelectCargoItemsHint,
+  "Chưa thể chọn hủy lẻ từng kiện hành lý cho đơn này. Vui lòng liên hệ hỗ trợ nếu cần điều chỉnh." => context.l10n.uiCargoItemSelectionUnavailable,
+  "Gói hành lý đi kèm đã qua trạng thái Mới tạo nên không thể hủy trực tuyến." => context.l10n.uiCargoBeyondNewCannotCancelOnline,
+  "Cước hành lý đi kèm:" => context.l10n.uiAttachedLuggageFeeLabel,
+  "Sẽ hủy kèm vé" => context.l10n.uiWillCancelWithTicket,
+  "Thông tin gửi hàng chưa hợp lệ." => context.l10n.uiShipmentInvalidDetails,
+  "Nhập tên hàng hóa." => context.l10n.uiEnterShipmentItemName,
+  "Chọn loại hàng hóa." => context.l10n.uiSelectShipmentItemCategory,
+  "Số lượng phải là số nguyên dương." => context.l10n.uiShipmentQuantityMustBePositive,
+  "Khối lượng mỗi kiện phải từ 0,1 kg." => context.l10n.uiShipmentItemWeightMin,
+  "Nhập đủ ba kích thước dương hoặc để trống cả ba." => context.l10n.uiShipmentItemDimensionsRule,
+  "Chọn tuyến và nhà xe." => context.l10n.uiSelectShipmentRouteAndOperator,
+  "Ngày gửi phải theo DD-MM-YYYY." => context.l10n.uiShipmentSendDateFormat,
+  "Chọn điểm gửi." => context.l10n.uiSelectShipmentSenderPoint,
+  "Chọn điểm nhận." => context.l10n.uiSelectShipmentReceiverPoint,
+  "Nhập họ tên người gửi." => context.l10n.uiEnterShipmentSenderName,
+  "Nhập họ tên người nhận." => context.l10n.uiEnterShipmentReceiverName,
+  "Email không hợp lệ." => context.l10n.uiInvalidEmailAddress,
+  "CCCD/CMND gồm 9 hoặc 12 chữ số." => context.l10n.uiReceiverCccdDigitsRule,
+  "Thêm ít nhất một kiện hàng." => context.l10n.uiAddAtLeastOneShipmentItem,
+  "Gửi hàng độc lập chỉ thanh toán tại bến." => context.l10n.uiStandaloneShipmentCounterOnly,
+  "Chưa xác minh kết quả tạo đơn; không gửi lại yêu cầu." => context.l10n.uiShipmentCreationUnconfirmedShort,
+  "Chưa xác nhận kết quả hủy đơn gửi hàng." => context.l10n.uiShipmentCancellationUnconfirmedShort,
+  "Chọn kiện hàng cần hủy" => context.l10n.uiSelectShipmentItemsToCancel,
+  "Chọn một số kiện để hủy lẻ, hoặc chọn tất cả để hủy toàn bộ đơn." => context.l10n.uiPartialOrFullShipmentCancelHint,
+  "Chọn ít nhất một kiện hàng để hủy." => context.l10n.uiSelectAtLeastOneItemToCancel,
+  "Sẽ hủy toàn bộ vận đơn." => context.l10n.uiWillCancelEntireShipment,
+  "Danh sách kiện hàng cần hủy không hợp lệ." => context.l10n.uiInvalidShipmentCancelSelection,
+  "Cao" => context.l10n.uiHeight,
+  "Trang sau" => context.l10n.uiNextPage,
+  "VD: 0901234567" => context.l10n.uiExampleSenderPhone,
+  "VD: 0907654321" => context.l10n.uiExampleReceiverPhone,
+  "VD: email@example.com" => context.l10n.uiExampleEmail,
+  "VD: 5" => context.l10n.uiExampleWeight5,
+  "VD: WAY-123456" => context.l10n.uiExampleWaybillCode,
+  "Không thể hủy vé vì chuyến xe khởi hành trong vòng dưới 2 giờ 30 phút (theo quy định tối thiểu nhà xe)! Vui lòng liên hệ tổng đài để được trợ giúp." => context.l10n.uiCancellationUnavailableWithin2Hours30Minutes,
+  "1 sao" => context.l10n.uiSingleStar,
+  "Cao (cm)" => context.l10n.uiHeightCm,
+  "Chọn điểm đón" => context.l10n.uiSelectPickUpPoint,
   _ => value,
 };
 

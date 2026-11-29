@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:vexgo_app/core/constants/app_colors.dart';
@@ -436,38 +437,45 @@ class BookingStepper extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryLight,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      context.l10n.uiStepd0a756(
-                        currentStep.stepNumber,
-                        totalSteps,
+              Expanded(
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
                       ),
-                      style: AppTextStyles.caption.copyWith(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w700,
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryLight,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        context.l10n.uiStepd0a756(
+                          currentStep.stepNumber,
+                          totalSteps,
+                        ),
+                        style: AppTextStyles.caption.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: AppDimensions.sm),
-                  Text(
-                    currentStep.title,
-                    style: AppTextStyles.h4.copyWith(
-                      color: AppColors.neutral900,
-                      fontSize: 15,
+                    const SizedBox(width: AppDimensions.sm),
+                    Flexible(
+                      child: Text(
+                        localizedClientLabel(context, currentStep.title),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.h4.copyWith(
+                          color: AppColors.neutral900,
+                          fontSize: 15,
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              const SizedBox(width: AppDimensions.sm),
               Text(
                 '${(progress * 100).toInt()}%',
                 style: AppTextStyles.caption.copyWith(
@@ -528,7 +536,7 @@ class BookingStepper extends StatelessWidget {
                         border: Border.all(color: borderColor),
                       ),
                       child: Text(
-                        step.title,
+                        localizedClientLabel(context, step.title),
                         style: AppTextStyles.caption.copyWith(
                           color: textColor,
                           fontWeight: isCurrent

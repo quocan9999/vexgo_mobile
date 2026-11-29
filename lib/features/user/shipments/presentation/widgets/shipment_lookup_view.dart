@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'shipment_cancellation_section.dart';
 import 'package:flutter/material.dart';
@@ -123,7 +124,7 @@ class _ShipmentLookupViewState extends State<ShipmentLookupView> {
                 const SizedBox(height: 16),
                 CustomTextField(
                   label: context.l10n.uiShipmentCode1eaa4b,
-                  hintText: 'VD: WAY-123456',
+                  hintText: context.l10n.uiExampleWaybillCode,
                   controller: _waybillController,
                   prefixIcon: const Icon(
                     Icons.inventory_2_outlined,
@@ -171,7 +172,7 @@ class _ShipmentLookupViewState extends State<ShipmentLookupView> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      widget.state.lookupError!,
+                      localizedClientLabel(context, widget.state.lookupError!),
                       style: const TextStyle(
                         fontFamily: AppTypography.fontFamily,
                         fontSize: 13,
@@ -415,7 +416,7 @@ class _ShipmentLookupViewState extends State<ShipmentLookupView> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                entry.rawStatus,
+                                localizedShipmentStatus(context, entry.status),
                                 style: const TextStyle(
                                   fontFamily: AppTypography.fontFamily,
                                   fontSize: 13,

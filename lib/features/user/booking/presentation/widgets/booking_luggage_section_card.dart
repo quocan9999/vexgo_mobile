@@ -200,7 +200,12 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
                               state.phase != LuggagePhase.idle) {
                             ScaffoldMessenger.of(routeContext).showSnackBar(
                               SnackBar(
-                                content: Text(current.cubit.validationError!),
+                                content: Text(
+                                  localizedClientLabel(
+                                    routeContext,
+                                    current.cubit.validationError!,
+                                  ),
+                                ),
                               ),
                             );
                             return;
@@ -371,7 +376,7 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
                 child: Text(
                   '${item.cargo.name} × ${item.cargo.quantity} · '
                   '${item.packageCode == null ? context.l10n.uiVehicles : context.l10n.uiPackage(item.packageCode ?? '—')} · '
-                  '${_formatNumber(item.cargo.payloadWeight)} kg/kiện',
+                  '${context.l10n.uiKgItem(_formatNumber(item.cargo.payloadWeight))}',
                 ),
               ),
             if (selection.checked.isNotEmpty) ...[
@@ -413,7 +418,10 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  widget.cubit.validationError!,
+                  localizedClientLabel(
+                    context,
+                    widget.cubit.validationError!,
+                  ),
                   style: const TextStyle(color: DiscoveryColors.error),
                 ),
               ),
@@ -521,9 +529,7 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
       unawaited(callback(null));
       return;
     }
-    if (cubit.state.phase == LuggagePhase.ready &&
-        cubit.policyIsFresh &&
-        cubit.validationError == null) {
+    if (cubit.state.phase == LuggagePhase.ready && cubit.canContinueBooking) {
       try {
         final draft = cubit.exportForBooking(
           expectedTripId: cubit.tripId,
@@ -1551,7 +1557,7 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
             key: Key('luggage-validation-error-$scope'),
             icon: Icons.warning_amber_rounded,
             color: DiscoveryColors.error,
-            text: validationError,
+            text: localizedClientLabel(context, validationError),
           ),
         ],
 
@@ -1821,7 +1827,8 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
           const SizedBox(height: 10),
           LayoutBuilder(
             builder: (context, constraints) {
-              final stack = constraints.maxWidth < 260;
+              final textScale = MediaQuery.textScalerOf(context).scale(1);
+              final stack = constraints.maxWidth < 300 || textScale > 1.3;
               final weightField = TextField(
                 key: Key('luggage-carryon-weight-input-$scope'),
                 controller: _carryOnWeightCtrl,
@@ -2387,7 +2394,7 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
                     ),
                     subtitle: Text(
                       '${_formatNumber(pack.lengthCm)} × ${_formatNumber(pack.widthCm)} × ${_formatNumber(pack.heightCm)} cm\n'
-                      'Dự tính ${CurrencyFormatter.format(pack.referenceFee)}',
+                      '${context.l10n.uiEstimated(CurrencyFormatter.format(pack.referenceFee))}',
                     ),
                     selected: selected,
                     selectedTileColor: DiscoveryColors.primaryLight,
@@ -2502,7 +2509,8 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
           const SizedBox(height: 10),
           LayoutBuilder(
             builder: (context, constraints) {
-              final stack = constraints.maxWidth < 260;
+              final textScale = MediaQuery.textScalerOf(context).scale(1);
+              final stack = constraints.maxWidth < 300 || textScale > 1.3;
               final qtyField = TextField(
                 key: Key('luggage-checked-qty-$scope'),
                 controller: _qtyCtrl,
@@ -2579,7 +2587,8 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
               children: [
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    final stack = constraints.maxWidth < 280;
+                    final textScale = MediaQuery.textScalerOf(context).scale(1);
+                    final stack = constraints.maxWidth < 340 || textScale > 1.3;
                     final lField = TextField(
                       key: Key('luggage-checked-length-$scope'),
                       controller: _lengthCtrl,
@@ -2621,7 +2630,7 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
                         decimal: true,
                       ),
                       decoration: InputDecoration(
-                        labelText: 'Cao (cm)',
+                        labelText: context.l10n.uiHeightCm,
                         filled: true,
                         fillColor: DiscoveryColors.neutral50,
                         border: OutlineInputBorder(
@@ -2659,7 +2668,8 @@ class _BookingLuggageSectionCardState extends State<BookingLuggageSectionCard> {
             const SizedBox(height: 10),
             LayoutBuilder(
               builder: (context, constraints) {
-                final stack = constraints.maxWidth < 260;
+                final textScale = MediaQuery.textScalerOf(context).scale(1);
+                final stack = constraints.maxWidth < 300 || textScale > 1.3;
                 final modelField = TextField(
                   key: Key('luggage-vehicle-model-$scope'),
                   controller: _vehicleModelCtrl,

@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:vexgo_app/core/constants/app_typography.dart';
@@ -52,7 +53,7 @@ class AiChatbotSuggestionsView extends StatelessWidget {
       key: const Key('ai-chatbot-welcome-section'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _buildIntroCard(),
+        _buildIntroCard(context),
         const SizedBox(height: 16),
         Row(
           children: [
@@ -134,7 +135,7 @@ class AiChatbotSuggestionsView extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        error!,
+                        localizedClientLabel(context, error!),
                         style: DiscoveryTextStyles.bodySmall.copyWith(
                           color: DiscoveryColors.neutral900,
                           fontWeight: FontWeight.w600,
@@ -221,7 +222,7 @@ class AiChatbotSuggestionsView extends StatelessWidget {
     );
   }
 
-  Widget _buildIntroCard() {
+  Widget _buildIntroCard(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(compact ? 12 : 16),
       decoration: BoxDecoration(
@@ -265,7 +266,7 @@ class AiChatbotSuggestionsView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      LocaleController.strings.uiHelloIMTheVexgoAiAssistant,
+                      context.l10n.uiHelloIMTheVexgoAiAssistant,
                       style: DiscoveryTextStyles.titleMedium.copyWith(
                         fontWeight: FontWeight.w800,
                         color: DiscoveryColors.neutral900,
@@ -273,9 +274,7 @@ class AiChatbotSuggestionsView extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      LocaleController
-                          .strings
-                          .uiICanHelpWithTicketPoliciesAccompaniedLuggage,
+                      context.l10n.uiICanHelpWithTicketPoliciesAccompaniedLuggage,
                       style: DiscoveryTextStyles.bodySmall.copyWith(
                         color: DiscoveryColors.neutral700,
                         height: 1.4,
@@ -307,9 +306,7 @@ class AiChatbotSuggestionsView extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    LocaleController
-                        .strings
-                        .uiTheAiAssistantProvidesInformationOnlyItDoes,
+                    context.l10n.uiTheAiAssistantProvidesInformationOnlyItDoes,
                     style: TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 11.5,

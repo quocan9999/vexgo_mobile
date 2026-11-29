@@ -17,6 +17,7 @@ import 'package:vexgo_app/features/user/my_bookings/bloc/my_tickets_state.dart';
 import 'package:vexgo_app/features/user/my_bookings/presentation/widgets/boarding_pass_card.dart';
 import 'package:vexgo_app/features/user/my_bookings/presentation/widgets/cancel_ticket_sheet.dart';
 import 'package:vexgo_app/features/user/my_bookings/presentation/widgets/review_bottom_sheet.dart';
+import 'package:vexgo_app/features/user/my_bookings/presentation/widgets/ticket_cargo_section.dart';
 import '../../bloc/ticket_read_cubit.dart';
 
 class TicketDetailScreen extends StatefulWidget {
@@ -208,6 +209,34 @@ class _TicketDetailContent extends StatelessWidget {
 
             const SizedBox(height: AppDimensions.sm),
             ReceiptEntryButton(ticket: ticket),
+            if (ticket.hasAttachedCargo) ...[
+              const SizedBox(height: AppDimensions.base),
+              TicketCargoSection(
+                ticket: ticket,
+                interactive: false,
+                onOpenShipmentLookup: () async {
+                  final router = GoRouter.maybeOf(context);
+                  final messenger = ScaffoldMessenger.maybeOf(context);
+                  final copiedText = context.l10n.uiShipmentCodeCopied;
+                  final waybill = ticket.cargoWaybillCode?.trim();
+                  if (waybill != null && waybill.isNotEmpty) {
+                    await Clipboard.setData(ClipboardData(text: waybill));
+                    messenger?.showSnackBar(
+                      SnackBar(
+                        content: Text(copiedText),
+                        duration: const Duration(seconds: 2),
+                      ),
+                    );
+                  }
+                  router?.go(AppRoutes.shipments);
+                },
+                onOpenSupport: ticket.isBlockedByActiveShipment
+                    ? () => GoRouter.maybeOf(context)?.push(
+                        AppRoutes.supportChat,
+                      )
+                    : null,
+              ),
+            ],
             const SizedBox(height: AppDimensions.base),
 
             // Driver & Hotline Card

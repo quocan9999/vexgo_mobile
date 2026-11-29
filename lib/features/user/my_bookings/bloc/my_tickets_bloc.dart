@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/data/models/review_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vexgo_app/core/network/token_storage.dart';
@@ -130,7 +131,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
       emit(
         state.copyWith(
           status: MyTicketsStatus.error,
-          errorMessage: 'Không thể tải danh sách vé: $e',
+          errorMessage: LocaleController.strings.uiUnableToLoadTicketsWithReason(
+            '$e',
+          ),
         ),
       );
     }
@@ -163,8 +166,8 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
         status: MyTicketsStatus.loaded,
         tickets: updatedList,
         selectedTab: TicketStatus.upcoming,
-        successMessage:
-            'Đặt vé thành công! Mã vé ${event.ticket.ticketCode} đã được lưu.',
+        successMessage: LocaleController.strings
+            .uiBookingSuccessfulTicketCodeSaved(event.ticket.ticketCode),
       ),
     );
   }
@@ -241,7 +244,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
         emit,
         consented,
         TicketCancellationStatus.uncertain,
-        'Chưa xác minh kết quả hủy trước đó. Chỉ kiểm tra trạng thái, không gửi lại yêu cầu.',
+        LocaleController
+            .strings
+            .uiThePreviousCancellationIsUnconfirmedCheckStatusOnly,
       );
       return;
     }
@@ -253,7 +258,7 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
         emit,
         consented,
         TicketCancellationStatus.failed,
-        'Thông tin phí hoặc lý do hủy chưa hợp lệ. Vui lòng tải lại và xác nhận.',
+        LocaleController.strings.uiTheFeeOrCancellationReasonIsInvalidRefresh,
       );
       return;
     }
@@ -262,7 +267,7 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
       emit,
       consented,
       TicketCancellationStatus.submitting,
-      'Đang xác nhận yêu cầu hủy vé...',
+      LocaleController.strings.uiConfirmingTicketCancellation,
     );
     TicketModel latest = consented;
     var submitted = false;
@@ -273,7 +278,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
           !fresh.hasFullDetails ||
           fresh.id != consented.id ||
           fresh.ticketCode != consented.ticketCode) {
-        throw StateError('Không xác minh được vé cần hủy.');
+        throw StateError(
+          LocaleController.strings.uiUnableToVerifyTheTicketToCancel,
+        );
       }
       latest = fresh;
       if (!state.tickets.any((t) => t.id == fresh.id)) {
@@ -286,7 +293,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
           fresh,
           TicketCancellationStatus.failed,
           fresh.cancellation?.reason ??
-              'Phí hủy hoặc thông tin vé đã thay đổi. Vui lòng xem và đồng ý lại.',
+              LocaleController
+                  .strings
+                  .uiCancellationFeesOrTicketDetailsHaveChangedReview,
         );
         return;
       }
@@ -296,27 +305,86 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
         phoneNumber: fresh.passenger.phone,
         reason: reason,
         expectedCancelFeeRate: consented.cancellation!.cancelFeeRate,
+        ticketCodes: event.ticketCodes,
+        cargoItemIds: event.cargoItemIds,
       );
       if (!current()) return;
       final payload = response['data'] is Map<String, dynamic>
           ? response['data'] as Map<String, dynamic>
           : response;
-      if (!confirmsCancellation(payload, fresh)) {
-        throw StateError('Phản hồi hủy không khớp vé.');
+      if (!confirmsCancellation(
+        payload,
+        fresh,
+        expectedTicketCodes: event.ticketCodes,
+      )) {
+        throw StateError(
+          LocaleController
+              .strings
+              .uiTheCancellationResponseDoesNotMatchThisTicket,
+        );
       }
-      final cancelled = fresh.copyWith(
-        status: TicketStatus.cancelled,
-        rawStatus: 'HUY',
-        cancelReason: reason,
-        refundAmount: (payload['refundAmount'] as num?)?.toInt(),
+      final cargoCancellation = CargoCancellationResult.tryParse(
+        payload['cargoCancellation'],
       );
+      TicketModel applyCargoCancellation(TicketModel target) {
+        if (cargoCancellation == null) return target;
+        if (cargoCancellation.isFullyCancelled) {
+          return target.copyWith(
+            cargoStatus: 'DA_HUY',
+            cargoItems: const [],
+            cargoFee: 0,
+          );
+        }
+        if (cargoCancellation.cancelledItemIds.isNotEmpty) {
+          final cancelledSet = cargoCancellation.cancelledItemIds.toSet();
+          return target.copyWith(
+            cargoStatus: cargoCancellation.status,
+            cargoItems: target.cargoItems
+                .where((item) => item.id == null || !cancelledSet.contains(item.id))
+                .toList(),
+          );
+        }
+        return target.copyWith(cargoStatus: cargoCancellation.status);
+      }
+
+      final cancelled = applyCargoCancellation(
+        fresh.copyWith(
+          status: TicketStatus.cancelled,
+          rawStatus: 'HUY',
+          cancelReason: reason,
+          refundAmount: (payload['refundAmount'] as num?)?.toInt(),
+        ),
+      );
+      if (cargoCancellation != null && fresh.bookingId != null) {
+        final bookingKey = fresh.bookingId.toString();
+        final updatedSiblings = state.tickets.map((t) {
+          if (t.id == cancelled.id) return cancelled;
+          if (t.bookingId?.toString() == bookingKey) {
+            return applyCargoCancellation(t);
+          }
+          return t;
+        }).toList();
+        emit(state.copyWith(tickets: updatedSiblings));
+      }
+      final strings = LocaleController.strings;
+      final cargoSuffix = cargoCancellation == null
+          ? ''
+          : cargoCancellation.isFullyCancelled
+          ? ' ${strings.uiAttachedLuggagePackageCancelledSuffix}'
+          : cargoCancellation.cancelledItemIds.isNotEmpty
+          ? ' ${strings.uiSelectedLuggageItemsCancelledSuffix(cargoCancellation.cancelledItemIds.length)}'
+          : '';
       _cancellationResult(
         emit,
         cancelled,
         TicketCancellationStatus.succeeded,
         payload['refundAmount'] != null
-            ? 'Hủy vé ${fresh.ticketCode} thành công. Số tiền dự kiến hoàn: ${payload['refundAmount']} đ. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.'
-            : 'Hủy vé ${fresh.ticketCode} thành công. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.',
+            ? strings.uiTicketCancelledSuccessWithRefund(
+                fresh.ticketCode,
+                '${payload['refundAmount']}',
+                cargoSuffix,
+              )
+            : strings.uiTicketCancelledSuccess(fresh.ticketCode, cargoSuffix),
       );
     } catch (error) {
       if (!current()) return;
@@ -342,7 +410,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
               emit,
               checked,
               TicketCancellationStatus.succeeded,
-              'Đã xác nhận vé bị hủy. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.',
+              LocaleController
+                  .strings
+                  .uiTicketCancellationConfirmedContactSupportWithYourTicket,
             );
             return;
           }
@@ -353,17 +423,38 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
           emit,
           latest,
           TicketCancellationStatus.uncertain,
-          'Chưa xác minh kết quả hủy vé. Vui lòng kiểm tra trạng thái; không gửi lại yêu cầu.',
+          LocaleController
+              .strings
+              .uiTicketCancellationIsUnconfirmedCheckStatusDoNot,
         );
       } else {
+        final String failureMessage;
+        if (error is ApiException &&
+            error.errorCode == 'CANCELLATION_QUOTE_EXPIRED') {
+          failureMessage = LocaleController
+              .strings
+              .uiTheCancellationFeeHasChangedReviewAndAgree;
+        } else if (error is ApiException &&
+            error.errorCode == 'TICKET_CANCELLATION_ACTIVE_SHIPMENT') {
+          failureMessage = LocaleController
+              .strings
+              .uiThisBookingHasAnActiveAccompanyingShipmentContact;
+        } else if (error is ApiException &&
+            (error.errorCode == 'CARGO_SELECTION_NOT_APPLICABLE' ||
+                error.errorCode == 'CONCURRENT_STATUS_UPDATE')) {
+          failureMessage = error.message.trim().isNotEmpty
+              ? error.message.trim()
+              : LocaleController.strings.uiLuggageStatusChangedRefreshAndConfirm;
+        } else {
+          failureMessage = LocaleController
+              .strings
+              .uiUnableToCancelTheTicketRefreshItsDetails;
+        }
         _cancellationResult(
           emit,
           latest,
           TicketCancellationStatus.failed,
-          error is ApiException &&
-                  error.errorCode == 'CANCELLATION_QUOTE_EXPIRED'
-              ? 'Phí hủy đã thay đổi. Vui lòng xem và đồng ý lại mức phí mới.'
-              : 'Không thể hủy vé. Vui lòng tải lại thông tin và xác nhận mức phí.',
+          failureMessage,
         );
       }
     } finally {
@@ -390,7 +481,7 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
       emit,
       ticket,
       TicketCancellationStatus.submitting,
-      'Đang kiểm tra trạng thái vé...',
+      LocaleController.strings.uiCheckingTicketStatus,
     );
     try {
       final checked = await bookingRepository.getTicketById(event.ticketId);
@@ -411,7 +502,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
           emit,
           checked,
           TicketCancellationStatus.succeeded,
-          'Đã xác nhận vé bị hủy. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.',
+          LocaleController
+              .strings
+              .uiTicketCancellationConfirmedContactSupportWithYourTicket,
         );
         return;
       }
@@ -428,7 +521,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
       emit,
       ticket,
       TicketCancellationStatus.uncertain,
-      'Chưa xác minh kết quả hủy vé. Vui lòng kiểm tra lại sau; không gửi lại yêu cầu.',
+      LocaleController
+          .strings
+          .uiTicketCancellationIsUnconfirmedCheckAgainLaterDo,
     );
   }
 
@@ -444,7 +539,7 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
     if (ticketIndex == -1) {
       emit(
         state.copyWith(
-          errorMessage: 'Không tìm thấy thông tin vé cần hủy.',
+          errorMessage: LocaleController.strings.uiTheTicketToCancelWasNotFound,
           clearMessages: false,
         ),
       );
@@ -457,8 +552,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
     if (!ticket.canCancel) {
       emit(
         state.copyWith(
-          errorMessage:
-              'Không thể hủy vé vì chuyến xe khởi hành trong vòng dưới 12 giờ (dưới 3 giờ theo quy định tối thiểu nhà xe)! Vui lòng liên hệ tổng đài để được trợ giúp.',
+          errorMessage: LocaleController
+              .strings
+              .uiCancellationUnavailableWithin2Hours30Minutes,
           clearMessages: false,
         ),
       );
@@ -471,6 +567,8 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
         phoneNumber: ticket.passenger.phone,
         reason: event.reason,
         expectedCancelFeeRate: ticket.cancelFeeRate,
+        ticketCodes: event.ticketCodes,
+        cargoItemIds: event.cargoItemIds,
       );
 
       if (generation != _generation) return;
@@ -492,8 +590,13 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
       updatedList[currentIndex] = updatedTicket;
 
       final successMessage = serverRefund != null
-          ? 'Hủy vé ${ticket.ticketCode} thành công. Số tiền dự kiến hoàn: $serverRefund đ. Vui lòng liên hệ hỗ trợ để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.'
-          : 'Yêu cầu hủy vé ${ticket.ticketCode} đã được tiếp nhận. Vui lòng liên hệ hỗ trợ để yêu cầu hoàn tiền sau khi vé được xác nhận hủy; hệ thống không hoàn tiền online.';
+          ? LocaleController.strings.uiDemoTicketCancelledSuccessWithRefund(
+              ticket.ticketCode,
+              '$serverRefund',
+            )
+          : LocaleController.strings.uiDemoTicketCancellationSubmitted(
+              ticket.ticketCode,
+            );
 
       emit(
         state.copyWith(
@@ -506,7 +609,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
       if (generation != _generation) return;
       emit(
         state.copyWith(
-          errorMessage: 'Không thể hủy vé: $e',
+          errorMessage: LocaleController.strings.uiUnableToCancelTicketWithReason(
+            '$e',
+          ),
           clearMessages: false,
         ),
       );
@@ -524,7 +629,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
         return booking.tripId;
       }
     }
-    throw StateError('Không xác định được chuyến xe để quản lý đánh giá.');
+    throw StateError(
+      LocaleController.strings.uiUnableToIdentifyTheTripForReviewManagement,
+    );
   }
 
   void _saveReviewSnapshot(
@@ -597,7 +704,7 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
           (candidates.length == 1 ? candidates.single : null);
       if (candidates.length > 1 && current == null) {
         throw StateError(
-          'Có nhiều đánh giá cho chuyến này; chưa xác định được đánh giá cần thay đổi.',
+          LocaleController.strings.uiThereAreMultipleReviewsForThisTripThe,
         );
       }
       if (update == null && !delete) {
@@ -608,12 +715,14 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
           tripId,
           current,
           TicketReviewStatus.idle,
-          'Đã tải lại đánh giá.',
+          LocaleController.strings.uiReviewRefreshed,
         );
         return;
       }
       if (current?.reviewId == null) {
-        throw StateError('Đánh giá không còn tồn tại. Hãy tải lại thông tin.');
+        throw StateError(
+          LocaleController.strings.uiThisReviewNoLongerExistsRefreshTheDetails,
+        );
       }
       if (delete) {
         await reviewRemoteDataSource.deleteReview(
@@ -627,12 +736,14 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
             tripId,
             null,
             TicketReviewStatus.succeeded,
-            'Đã xóa đánh giá.',
+            LocaleController.strings.uiReviewDeleted,
           );
         }
       } else {
         if (current!.isEditable != true) {
-          throw StateError('Đã hết thời hạn chỉnh sửa đánh giá.');
+          throw StateError(
+            LocaleController.strings.uiReviewEditingPeriodExpired,
+          );
         }
         final saved = await reviewRemoteDataSource.updateReview(
           reviewId: current.reviewId!,
@@ -647,7 +758,7 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
             tripId,
             saved,
             TicketReviewStatus.succeeded,
-            'Đã cập nhật đánh giá.',
+            LocaleController.strings.uiReviewUpdated,
           );
         }
       }
@@ -673,7 +784,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
                 ? e.message
                 : e is StateError
                 ? e.message.toString()
-                : 'Chưa xác nhận được thay đổi. Hãy tải lại đánh giá trước khi thử lại.',
+                : LocaleController
+                      .strings
+                      .uiReviewChangesUnconfirmedRefreshBeforeRetrying,
           ),
         );
       }
@@ -703,7 +816,11 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
       (t) => t.id == event.ticketId || t.ticketCode == event.ticketId,
     );
     if (ticketIndex == -1) {
-      emit(state.copyWith(errorMessage: 'Không tìm thấy vé để đánh giá.'));
+      emit(
+        state.copyWith(
+          errorMessage: LocaleController.strings.uiTicketToReviewNotFound,
+        ),
+      );
       return;
     }
 
@@ -711,7 +828,12 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
 
     if (ticket.review != null) {
       emit(state.copyWith(clearMessages: true));
-      emit(state.copyWith(errorMessage: 'Bạn đã đánh giá chuyến đi này rồi.'));
+      emit(
+        state.copyWith(
+          errorMessage:
+              LocaleController.strings.uiYouHaveAlreadyReviewedThisTrip,
+        ),
+      );
       return;
     }
 
@@ -727,7 +849,7 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
         state.copyWith(
           tickets: updatedList,
           successMessage:
-              '[Demo] Đánh giá đã được ghi nhận cục bộ (chế độ thử nghiệm).',
+              LocaleController.strings.uiDemoReviewRecordedLocally,
         ),
       );
       return;
@@ -760,14 +882,14 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
       }
 
       if (tripId == null || tripId <= 0) {
+        final message =
+            LocaleController.strings.uiUnableToIdentifyValidTripToSubmitReview;
         emit(
           state.copyWith(
             reviewStatus: TicketReviewStatus.failed,
             reviewTicketId: event.ticketId,
-            reviewMessage:
-                'Không thể xác định mã chuyến đi hợp lệ để gửi đánh giá.',
-            errorMessage:
-                'Không thể xác định mã chuyến đi hợp lệ để gửi đánh giá.',
+            reviewMessage: message,
+            errorMessage: message,
           ),
         );
         return;
@@ -797,9 +919,9 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
           tickets: updatedList,
           reviewStatus: TicketReviewStatus.succeeded,
           reviewTicketId: event.ticketId,
-          reviewMessage: 'Đã gửi đánh giá.',
-          successMessage:
-              'Cảm ơn bạn đã gửi đánh giá cho chuyến đi của nhà xe ${ticket.trip.operatorName}!',
+          reviewMessage: LocaleController.strings.uiReviewSubmitted,
+          successMessage: LocaleController.strings
+              .uiThankYouForReviewingOperatorTrip(ticket.trip.operatorName),
         ),
       );
     } catch (e) {
@@ -807,18 +929,19 @@ class MyTicketsBloc extends Bloc<MyTicketsEvent, MyTicketsState> {
       if (e is! ApiException || e.statusCode >= 500) {
         _uncertainReviews.add(_reviewKey(event.ticketId));
       }
+      final failureMessage = e is ApiException
+          ? e.message
+          : LocaleController
+                .strings
+                .uiReviewSubmissionUnconfirmedRefreshBeforeResubmitting;
       emit(
         state.copyWith(
           reviewStatus: e is ApiException && e.statusCode < 500
               ? TicketReviewStatus.failed
               : TicketReviewStatus.uncertain,
           reviewTicketId: event.ticketId,
-          reviewMessage: e is ApiException
-              ? e.message
-              : 'Chưa xác nhận được đánh giá. Hãy tải lại trước khi gửi lại.',
-          errorMessage: e is ApiException
-              ? e.message
-              : 'Chưa xác nhận được đánh giá. Hãy tải lại trước khi gửi lại.',
+          reviewMessage: failureMessage,
+          errorMessage: failureMessage,
         ),
       );
     } finally {

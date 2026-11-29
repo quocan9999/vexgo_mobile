@@ -1,16 +1,20 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/core/network/api_client.dart';
 import 'package:vexgo_app/core/network/api_exceptions.dart';
 import 'package:vexgo_app/core/network/token_storage.dart';
 import 'package:vexgo_app/data/repositories/ai_chatbot_repository.dart';
 import 'package:vexgo_app/features/user/ai_chatbot/ai_chatbot_cubit.dart';
+import 'package:vexgo_app/features/user/round_trip/round_trip_request.dart';
 
 const token = 'ab12cd34-1234-4567-8901-123456789012';
 const otherToken = 'ab12cd34-1234-4567-8901-123456789013';
+const reqUuid = 'b7c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e';
 Map<String, Object?> answer({String session = token, bool handoff = false}) => {
   'sessionToken': session,
   'reply': 'Thông tin từ hệ thống',
@@ -72,8 +76,16 @@ RealAiChatbotRepository repo(
   Future<http.Response> Function(http.Request) handler,
 ) =>
     RealAiChatbotRepository(client: ApiClient(httpClient: MockClient(handler)));
-AiChatbotCubit cubit(Future<http.Response> Function(http.Request) handler) {
-  final c = AiChatbotCubit(repository: repo(handler));
+AiChatbotCubit cubit(
+  Future<http.Response> Function(http.Request) handler, {
+  Duration recoveryPollDelay = Duration.zero,
+  int maxRecoveryPolls = 2,
+}) {
+  final c = AiChatbotCubit(
+    repository: repo(handler),
+    recoveryPollDelay: recoveryPollDelay,
+    maxRecoveryPolls: maxRecoveryPolls,
+  );
   addTearDown(c.close);
   return c;
 }
@@ -283,11 +295,16 @@ void main() {
   );
 
   test(
-    'repository rejects response token mismatch and late prior-identity reply',
+    'repository accepts rotated send session token, rejects invalid/history mismatch and late prior-identity reply',
     () async {
       final r = repo((_) async => ok(answer(session: otherToken)));
+      final rotated = await r.send(message: 'x', sessionToken: token);
+      expect(rotated.sessionToken, otherToken);
+      final invalidTokenRepo = repo(
+        (_) async => ok(answer(session: 'not-a-valid-uuid')),
+      );
       await expectLater(
-        r.send(message: 'x', sessionToken: token),
+        invalidTokenRepo.send(message: 'x', sessionToken: token),
         throwsFormatException,
       );
       await expectLater(r.history(token), throwsFormatException);
@@ -297,6 +314,60 @@ void main() {
       await TokenStorage.clearTokens();
       gate.complete(ok(answer()));
       await expectLater(old, throwsA(isA<UnauthorizedException>()));
+    },
+  );
+
+  test(
+    'cubit adopts rotated sessionToken when backend expires old session TTL without losing exchanges or locking uncertain',
+    () async {
+      final sentTokens = <Object?>[];
+      final historyPaths = <String>[];
+      var postCalls = 0;
+      final c = cubit((request) async {
+        if (request.method == 'GET') {
+          historyPaths.add(request.url.path);
+          return ok(history(session: otherToken));
+        }
+        final body = jsonDecode(request.body) as Map<String, dynamic>;
+        sentTokens.add(body['sessionToken']);
+        postCalls++;
+        if (postCalls == 1) {
+          return ok(answer(session: token)..['reply'] = 'Trả lời phiên cũ');
+        }
+        return ok(
+          answer(session: otherToken)..['reply'] = 'Trả lời phiên mới #$postCalls',
+        );
+      });
+
+      c.setDraft('Câu hỏi 1');
+      await c.send();
+      expect(c.state.sessionToken, token);
+      expect(c.state.exchanges.length, 1);
+      expect(c.state.uncertain, false);
+
+      // Simulate backend TTL expiry: client sends old token, backend rotates to otherToken
+      c.setDraft('Câu hỏi 2 sau khi hết TTL');
+      await c.send();
+      expect(c.state.sessionToken, otherToken);
+      expect(c.state.uncertain, false);
+      expect(c.state.error, isNull);
+      expect(c.state.draft, isEmpty);
+      expect(c.state.exchanges.length, 2);
+      expect(c.state.exchanges[0].question, 'Câu hỏi 1');
+      expect(c.state.exchanges[0].answer.reply, 'Trả lời phiên cũ');
+      expect(c.state.exchanges[1].question, 'Câu hỏi 2 sau khi hết TTL');
+      expect(c.state.exchanges[1].answer.reply, 'Trả lời phiên mới #2');
+
+      // Next send and history readback use the rotated sessionToken
+      c.setDraft('Câu hỏi 3');
+      await c.send();
+      expect(c.state.exchanges.length, 3);
+      expect(sentTokens, [null, token, otherToken]);
+
+      await c.readHistory();
+      expect(historyPaths, ['/api/v1/ai-chatbot/sessions/$otherToken/messages']);
+      expect(c.state.historyError, isNull);
+      expect(c.state.historySnapshot?.sessionToken, otherToken);
     },
   );
 
@@ -344,11 +415,16 @@ void main() {
   );
 
   test(
-    'timeout first POST keeps draft and blocks retry until explicit new conversation',
+    'timeout first POST checks request status, keeps draft and blocks retry until explicit new conversation',
     () async {
-      var calls = 0;
-      final c = cubit((_) async {
-        calls++;
+      var postCalls = 0;
+      var recoveryCalls = 0;
+      final c = cubit((r) async {
+        if (r.method == 'POST') {
+          postCalls++;
+        } else if (r.url.path.contains('/requests/')) {
+          recoveryCalls++;
+        }
         throw http.ClientException('offline');
       });
       c.setDraft('Câu chưa rõ');
@@ -356,29 +432,38 @@ void main() {
       expect(c.state.uncertain, true);
       expect(c.state.draft, 'Câu chưa rõ');
       expect(c.state.sessionToken, isNull);
+      expect(c.state.canRecoverPendingRequest, true);
       c.setDraft('Câu chưa rõ');
       expect(c.state.error, isNotNull);
       await c.send();
       await c.readHistory();
-      expect(calls, 1);
+      expect(postCalls, 1);
+      expect(recoveryCalls, 1);
       c.newConversation(keepDraft: true);
       expect(c.state.uncertain, false);
+      expect(c.state.canRecoverPendingRequest, false);
       expect(c.state.draft, 'Câu chưa rõ');
     },
   );
 
   test(
-    '500 and malformed200 mark uncertain; 429 stays retryable and never auto retries',
+    '500 checks recovery once and marks uncertain if still 500; malformed200 marks uncertain; 429 stays retryable and never auto retries',
     () async {
       for (final status in [500, 200, 429]) {
-        var calls = 0;
-        final c = cubit((_) async {
-          calls++;
+        var postCalls = 0;
+        var recoveryCalls = 0;
+        final c = cubit((r) async {
+          if (r.method == 'POST') {
+            postCalls++;
+          } else if (r.url.path.contains('/requests/')) {
+            recoveryCalls++;
+          }
           return status == 200 ? ok({'reply': 'incomplete'}) : failure(status);
         });
         c.setDraft('Câu hỏi');
         await c.send();
-        expect(calls, 1);
+        expect(postCalls, 1);
+        expect(recoveryCalls, status == 500 ? 1 : 0);
         expect(c.state.uncertain, status != 429);
         expect(c.state.draft, 'Câu hỏi');
       }
@@ -505,5 +590,411 @@ void main() {
       'https://api.example/api/v1/ai-chatbot/sessions/$token/messages',
     );
     expect(ApiClient.sanitizeUriForLog(url), isNot(contains(token)));
+  });
+
+  group('Stage 2 P1-12, P1-13, P1-14, P1-25', () {
+    test(
+      'P1-12: handoff validates input, attaches bearer (with refresh), and parses result',
+      () async {
+        var calls = 0;
+        final unvalidated = repo((_) async {
+          calls++;
+          return ok({});
+        });
+        await expectLater(
+          unvalidated.handoff(
+            sessionToken: 'bad-token',
+            nhaXeId: 1,
+            requestId: reqUuid,
+          ),
+          throwsFormatException,
+        );
+        await expectLater(
+          unvalidated.handoff(
+            sessionToken: token,
+            nhaXeId: 1,
+            requestId: 'not-uuid-v4',
+          ),
+          throwsFormatException,
+        );
+        await expectLater(
+          unvalidated.handoff(
+            sessionToken: token,
+            nhaXeId: 0,
+            requestId: reqUuid,
+          ),
+          throwsArgumentError,
+        );
+        await expectLater(
+          unvalidated.handoff(
+            sessionToken: token,
+            nhaXeId: 1,
+            requestId: reqUuid,
+            clientNote: 'x' * 501,
+          ),
+          throwsArgumentError,
+        );
+        expect(calls, 0);
+
+        await TokenStorage.saveTokens(
+          accessToken: 'expired-jwt',
+          refreshToken: 'refresh-jwt',
+        );
+        var refreshes = 0;
+        final r = repo((request) async {
+          if (request.url.path.endsWith('/auth/refresh')) {
+            refreshes++;
+            return ok({
+              'accessToken': 'fresh-jwt',
+              'refreshToken': 'fresh-refresh',
+            });
+          }
+          expect(request.method, 'POST');
+          expect(
+            request.url.path,
+            '/api/v1/ai-chatbot/sessions/$token/handoff',
+          );
+          if (request.headers['Authorization'] == 'Bearer expired-jwt') {
+            return failure(401);
+          }
+          expect(request.headers['Authorization'], 'Bearer fresh-jwt');
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          expect(body, {
+            'nhaXeId': 5,
+            'requestId': reqUuid,
+            'clientNote': 'Cần hỗ trợ',
+          });
+          return ok({
+            'conversationId': 101,
+            'status': 'CHO_TIEP_NHAN',
+            'created': true,
+          });
+        });
+
+        final res = await r.handoff(
+          sessionToken: token,
+          nhaXeId: 5,
+          requestId: reqUuid,
+          clientNote: ' Cần hỗ trợ ',
+        );
+        expect(refreshes, 1);
+        expect(res.conversationId, 101);
+        expect(res.status, 'CHO_TIEP_NHAN');
+        expect(res.created, true);
+
+        final gate = Completer<http.Response>();
+        final inFlight = repo((_) => gate.future).handoff(
+          sessionToken: token,
+          nhaXeId: 5,
+          requestId: reqUuid,
+        );
+        await Future<void>.delayed(Duration.zero);
+        await TokenStorage.clearTokens();
+        gate.complete(
+          ok({'conversationId': 101, 'status': 'CHO_TIEP_NHAN', 'created': true}),
+        );
+        await expectLater(inFlight, throwsA(isA<UnauthorizedException>()));
+      },
+    );
+
+    test(
+      'P1-13: AiChatReply parses round-trip fields, validates untrusted/invalid URLs, and builds RoundTripRequest route',
+      () {
+        final returnTrip = {
+          ...trip(),
+          'tripId': 901,
+          'code': 'VG-901',
+          'origin': 'Đà Lạt',
+          'destination': 'TP.HCM',
+          'departureDate': '2026-11-12',
+          'departureTime': '14:00',
+          'price': 310000,
+        };
+        final reply = AiChatReply.fromJson({
+          ...answer(),
+          'isRoundTrip': true,
+          'suggestedTrips': [trip()],
+          'suggestedReturnTrips': [returnTrip],
+          'roundTripBookingUrl':
+              '/trips?tripType=round-trip&from=TP.HCM&to=%C4%90%C3%A0%20L%E1%BA%A1t&date=2026-11-08&returnDate=2026-11-12',
+        });
+
+        expect(reply.isRoundTrip, true);
+        expect(reply.hasRoundTripSection, true);
+        expect(reply.suggestedReturnTrips.single.tripId, 901);
+        expect(reply.roundTripBookingUrl, startsWith('/trips?'));
+
+        final target = reply.roundTripSearchTarget;
+        expect(target, isNotNull);
+        expect(target!.originQueryValue, 'TP.HCM');
+        expect(target.destinationQueryValue, 'Đà Lạt');
+        expect(target.departureDate, '2026-11-08');
+        expect(target.returnDate, '2026-11-12');
+
+        final routeUri = target.toRouteUri('/round-trip/search');
+        final parsedRouteReq = RoundTripRequest.fromRoute(
+          query: routeUri.queryParameters,
+        );
+        expect(parsedRouteReq.origin.id, 'TP.HCM');
+        expect(parsedRouteReq.destination.id, 'Đà Lạt');
+        expect(parsedRouteReq.departureDate, DateTime(2026, 11, 8));
+        expect(parsedRouteReq.returnDate, DateTime(2026, 11, 12));
+
+        // Rejects malformed round-trip fields
+        expect(
+          () => AiChatReply.fromJson({...answer(), 'isRoundTrip': 'yes'}),
+          throwsFormatException,
+        );
+        expect(
+          () => AiChatReply.fromJson({...answer(), 'roundTripBookingUrl': 123}),
+          throwsFormatException,
+        );
+
+        // External/untrusted URL is ignored; invalid return date produces null target
+        final invalidDates = AiChatReply.fromJson({
+          ...answer(),
+          'isRoundTrip': true,
+          'roundTripBookingUrl':
+              'https://evil.example/trips?from=HCM&to=DL&date=2026-11-12&returnDate=2026-11-08',
+          'suggestedTrips': [trip()],
+          'suggestedReturnTrips': [
+            {...returnTrip, 'departureDate': '2026-11-05'},
+          ],
+        });
+        expect(invalidDates.roundTripSearchTarget, isNull);
+      },
+    );
+
+    test(
+      'P1-14: repository sends requestId + recoveryKey and requestStatus passes x-recovery-key header',
+      () async {
+        final r = repo((request) async {
+          if (request.method == 'POST') {
+            final body = jsonDecode(request.body) as Map<String, dynamic>;
+            expect(body['requestId'], reqUuid);
+            expect(body['recoveryKey'], 'rcv_secret_key_123');
+            return ok(answer()..['requestId'] = reqUuid);
+          }
+          expect(request.method, 'GET');
+          expect(request.url.path, '/api/v1/ai-chatbot/requests/$reqUuid');
+          expect(request.url.queryParameters, isEmpty);
+          expect(request.headers['x-recovery-key'], 'rcv_secret_key_123');
+          return ok({
+            'requestId': reqUuid,
+            'status': 'COMPLETED',
+            'sessionToken': token,
+            'result': answer(),
+          });
+        });
+
+        final sendRes = await r.send(
+          message: 'Hỏi chính sách',
+          requestId: reqUuid,
+          recoveryKey: 'rcv_secret_key_123',
+        );
+        expect(sendRes.requestId, reqUuid);
+
+        final statusRes = await r.requestStatus(
+          reqUuid,
+          recoveryKey: 'rcv_secret_key_123',
+        );
+        expect(statusRes.status, AiRequestRecoveryStatus.completed);
+        expect(statusRes.result?.reply, 'Thông tin từ hệ thống');
+      },
+    );
+
+    test(
+      'P1-14: cubit recovers COMPLETED reply after POST timeout (including PROCESSING -> COMPLETED poll) without locking uncertain',
+      () async {
+        String? capturedReqId;
+        String? capturedRecoveryKey;
+        var getCalls = 0;
+
+        final c = cubit((request) async {
+          if (request.method == 'POST') {
+            final body = jsonDecode(request.body) as Map<String, dynamic>;
+            capturedReqId = body['requestId'] as String?;
+            capturedRecoveryKey = body['recoveryKey'] as String?;
+            expect(capturedReqId, isNotNull);
+            expect(capturedRecoveryKey, isNotNull);
+            throw http.ClientException('timeout');
+          }
+          expect(request.method, 'GET');
+          expect(
+            request.url.path,
+            '/api/v1/ai-chatbot/requests/$capturedReqId',
+          );
+          expect(request.headers['x-recovery-key'], capturedRecoveryKey);
+          getCalls++;
+          if (getCalls == 1) {
+            return ok({
+              'requestId': capturedReqId,
+              'status': 'PROCESSING',
+              'sessionToken': null,
+            });
+          }
+          return ok({
+            'requestId': capturedReqId,
+            'status': 'COMPLETED',
+            'sessionToken': token,
+            'result': answer()..['reply'] = 'Phản hồi đã phục hồi',
+          });
+        });
+
+        c.setDraft('Câu hỏi bị timeout');
+        await c.send();
+
+        expect(getCalls, 2);
+        expect(c.state.uncertain, false);
+        expect(c.state.sending, false);
+        expect(c.state.recoveringRequest, false);
+        expect(c.state.error, isNull);
+        expect(c.state.draft, isEmpty);
+        expect(c.state.sessionToken, token);
+        expect(c.state.exchanges.single.answer.reply, 'Phản hồi đã phục hồi');
+        expect(c.state.pendingRequestId, isNull);
+      },
+    );
+
+    test(
+      'P1-14: cubit keeps pendingRequestId when PROCESSING exceeds polls, then manual recoverPendingRequest unlocks and completes',
+      () async {
+        String? capturedReqId;
+        var allowComplete = false;
+
+        final c = cubit((request) async {
+          if (request.method == 'POST') {
+            final body = jsonDecode(request.body) as Map<String, dynamic>;
+            capturedReqId = body['requestId'] as String?;
+            throw http.ClientException('timeout');
+          }
+          if (!allowComplete) {
+            return ok({
+              'requestId': capturedReqId,
+              'status': 'PROCESSING',
+              'sessionToken': token,
+            });
+          }
+          return ok({
+            'requestId': capturedReqId,
+            'status': 'COMPLETED',
+            'sessionToken': token,
+            'result': answer()..['reply'] = 'Phục hồi thủ công thành công',
+          });
+        }, maxRecoveryPolls: 1);
+
+        c.setDraft('Câu hỏi lâu');
+        await c.send();
+
+        expect(c.state.uncertain, true);
+        expect(c.state.canRecoverPendingRequest, true);
+        expect(c.state.sessionToken, token);
+        expect(c.state.draft, 'Câu hỏi lâu');
+
+        allowComplete = true;
+        await c.recoverPendingRequest();
+
+        expect(c.state.uncertain, false);
+        expect(c.state.draft, isEmpty);
+        expect(
+          c.state.exchanges.single.answer.reply,
+          'Phục hồi thủ công thành công',
+        );
+        expect(c.state.canRecoverPendingRequest, false);
+      },
+    );
+
+    test(
+      'P1-14: FAILED/404 recovery unlocks retry with identical requestId; editing draft generates a new requestId',
+      () async {
+        final postedRequestIds = <String>[];
+        var postCalls = 0;
+
+        final c = cubit((request) async {
+          if (request.method == 'POST') {
+            final body = jsonDecode(request.body) as Map<String, dynamic>;
+            postedRequestIds.add(body['requestId'] as String);
+            postCalls++;
+            if (postCalls == 1) {
+              throw http.ClientException('offline');
+            }
+            if (postCalls == 2) {
+              return ok(answer()..['reply'] = 'Thành công khi retry');
+            }
+            return ok(answer()..['reply'] = 'Câu hỏi mới');
+          }
+          return failure(404);
+        });
+
+        c.setDraft('Câu hỏi A');
+        await c.send();
+        expect(c.state.uncertain, false);
+        expect(c.state.canSend, true);
+        expect(c.state.draft, 'Câu hỏi A');
+
+        // Retrying exact same draft reuses the same requestId (idempotent)
+        await c.send();
+        expect(postedRequestIds.length, 2);
+        expect(postedRequestIds[1], postedRequestIds[0]);
+        expect(c.state.exchanges.length, 1);
+
+        // Editing to a new draft generates a new requestId
+        c.setDraft('Câu hỏi B');
+        await c.send();
+        expect(postedRequestIds.length, 3);
+        expect(postedRequestIds[2], isNot(postedRequestIds[0]));
+      },
+    );
+
+    test('P1-25: cubit error messages localize to English when LocaleController is en', () async {
+      LocaleController.instance.value = const Locale('en');
+      addTearDown(LocaleController.instance.resetForTesting);
+
+      var mode = 'suggestions_fail';
+      final c = cubit((r) async {
+        if (mode == 'suggestions_fail' && r.url.path.endsWith('/suggestions')) {
+          return failure(500);
+        }
+        if (mode == '429') return failure(429);
+        if (mode == '400') return failure(400);
+        if (mode == '401') return failure(401);
+        if (mode == 'history404' && r.method == 'GET') return failure(404);
+        if (mode == 'history500' && r.method == 'GET') return failure(500);
+        return ok(answer());
+      });
+
+      await c.loadSuggestions();
+      expect(
+        c.state.suggestionsError,
+        LocaleController.strings.uiUnableToLoadSuggestionsYouCanStillEnter,
+      );
+      expect(c.state.suggestionsError, contains('Unable to load suggestions'));
+
+      await c.send();
+      expect(c.state.error, contains('between 1 and 2,000 characters'));
+
+      c.setDraft('Hello');
+      mode = '429';
+      await c.send();
+      expect(c.state.error, contains('too quickly'));
+
+      mode = '400';
+      await c.send();
+      expect(c.state.error, contains('Unable to send'));
+
+      mode = '401';
+      await c.send();
+      expect(c.state.error, contains('session has expired'));
+
+      mode = 'ok';
+      await c.send();
+      mode = 'history404';
+      await c.readHistory();
+      expect(c.state.historyError, contains('No history was found'));
+
+      mode = 'history500';
+      await c.readHistory();
+      expect(c.state.historyError, contains('Unable to load history'));
+    });
   });
 }

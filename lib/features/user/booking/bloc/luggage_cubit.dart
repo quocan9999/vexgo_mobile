@@ -122,6 +122,19 @@ class LuggageCubit extends Cubit<LuggageState> {
     emit(LuggageState());
   }
 
+  bool get hasSelectedLuggage =>
+      state.selection.checked.isNotEmpty || state.selection.carryOn.isNotEmpty;
+
+  /// Ready without selected luggage does not require reloading a stale 5-minute policy.
+  bool get canContinueBooking =>
+      _active &&
+      state.phase != LuggagePhase.revoked &&
+      (state.phase == LuggagePhase.idle ||
+          (state.phase == LuggagePhase.ready &&
+              state.options != null &&
+              (!hasSelectedLuggage || policyIsFresh) &&
+              validationError == null));
+
   String? get validationError {
     if (!_active || state.phase == LuggagePhase.revoked) {
       return 'Phiên hành lý đã thay đổi.';
@@ -130,6 +143,7 @@ class LuggageCubit extends Cubit<LuggageState> {
     if (state.phase != LuggagePhase.ready || state.options == null) {
       return state.error ?? 'Đang tải chính sách hành lý.';
     }
+    if (!hasSelectedLuggage) return null;
     if (!policyIsFresh) return 'Chính sách hành lý đã cũ. Vui lòng tải lại.';
     return state.selection.validate(
       state.options!.policy,

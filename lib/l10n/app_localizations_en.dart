@@ -5139,4 +5139,346 @@ class AppLocalizationsEn extends AppLocalizations {
   String uiDurationMinutes(int minutes) {
     return '$minutes min';
   }
+
+  @override
+  String get uiCheckPendingRequestResult => 'Check result';
+
+  @override
+  String get uiRequestStillProcessingTryAgainLater =>
+      'The request is still processing. You can check again in a moment.';
+
+  @override
+  String get uiPreviousRequestDidNotCompleteRetry =>
+      'The previous request did not complete. You can send your question again.';
+
+  @override
+  String get uiRoundTripSuggestions => 'Round-trip suggestions';
+
+  @override
+  String get uiSelectConversationToTransferAiSummary =>
+      'Select or open an operator conversation to transfer your AI Assistant summary.';
+
+  @override
+  String get uiOpenedSupportChatWithoutAiSummary =>
+      'Opened operator chat, but could not transfer the AI Assistant summary.';
+
+  @override
+  String get uiUnableToLoadOutboundTripsTryAgain =>
+      'Unable to load outbound trips. Please try again.';
+
+  @override
+  String get uiUnableToLoadReturnTripsTryAgain =>
+      'Unable to load return trips. Please try again.';
+
+  @override
+  String get uiOutboundLegNotReadyOrHoldExpired =>
+      'Outbound leg is not ready or the seat hold expired. Any created booking is kept.';
+
+  @override
+  String get uiReturnLegNotReadyOrHoldExpired =>
+      'Return leg is not ready or the seat hold expired. Any created booking is kept.';
+
+  @override
+  String get uiOutboundLegUnverifiedExistingBookingKept =>
+      'Unable to verify outbound leg. Any existing booking is kept.';
+
+  @override
+  String get uiReturnLegUnverifiedExistingBookingKept =>
+      'Unable to verify return leg. Any existing booking is kept.';
+
+  @override
+  String get uiLuggageStatusChangedRefreshAndConfirm =>
+      'Luggage status has changed. Refresh the details and confirm again.';
+
+  @override
+  String get uiReviewDeleted => 'Review deleted.';
+
+  @override
+  String get uiReviewEditingPeriodExpired =>
+      'The editing period for this review has expired.';
+
+  @override
+  String get uiReviewUpdated => 'Review updated.';
+
+  @override
+  String get uiReviewChangesUnconfirmedRefreshBeforeRetrying =>
+      'Changes could not be confirmed. Refresh the review before trying again.';
+
+  @override
+  String get uiTicketToReviewNotFound => 'Ticket to review was not found.';
+
+  @override
+  String get uiYouHaveAlreadyReviewedThisTrip =>
+      'You have already reviewed this trip.';
+
+  @override
+  String get uiDemoReviewRecordedLocally =>
+      '[Demo] Review recorded locally (demo mode).';
+
+  @override
+  String get uiUnableToIdentifyValidTripToSubmitReview =>
+      'Unable to identify a valid trip to submit the review.';
+
+  @override
+  String get uiReviewSubmitted => 'Review submitted.';
+
+  @override
+  String get uiReviewSubmissionUnconfirmedRefreshBeforeResubmitting =>
+      'Review could not be confirmed. Refresh before submitting again.';
+
+  @override
+  String get uiTicketStatusChangedRefreshDetails =>
+      'Ticket status has changed. Refresh ticket details.';
+
+  @override
+  String get uiReturnedTicketDetailsIncomplete =>
+      'Returned ticket details are incomplete.';
+
+  @override
+  String get uiTicketStatusUnsupportedContactOperator =>
+      'This ticket status is unsupported. Contact the operator.';
+
+  @override
+  String get uiTicketCancellationStatusNotSynced =>
+      'Ticket cancellation status is not synced yet.';
+
+  @override
+  String get uiTicketCancellationResponseMismatch =>
+      'Ticket cancellation response does not match.';
+
+  @override
+  String get uiCancellationRequestUnconfirmedCheckStatusAndFee =>
+      'Cancellation request is unconfirmed. Check the ticket status and updated fee before trying again.';
+
+  @override
+  String get uiAttachedLuggagePackageCancelledSuffix =>
+      'The accompanying luggage package has been cancelled.';
+
+  @override
+  String get uiAccompanyingLuggageCancelled =>
+      'The accompanying luggage package for this booking has already been cancelled.';
+
+  @override
+  String get uiLastActiveTicketCargoAutoCancelWarning =>
+      'This is the last active ticket in the booking. Confirming cancellation will automatically cancel the entire accompanying luggage package (Cancelled) together with the ticket.';
+
+  @override
+  String get uiOtherActiveTicketsSelectCargoItemsHint =>
+      'Other active tickets remain in this booking. Select any luggage items you want to cancel with this ticket (or leave unselected to keep them):';
+
+  @override
+  String get uiCargoItemSelectionUnavailable =>
+      'Individual luggage item selection is currently unavailable for this ticket. Contact support if adjustments are needed.';
+
+  @override
+  String get uiCargoBeyondNewCannotCancelOnline =>
+      'This luggage shipment has already passed the New stage and cannot be cancelled online.';
+
+  @override
+  String get uiAttachedLuggageFeeLabel => 'Attached luggage fee:';
+
+  @override
+  String get uiWillCancelWithTicket => 'Will cancel with ticket';
+
+  @override
+  String uiUnableToLoadTicketsWithReason(Object p0) {
+    return 'Unable to load tickets: $p0';
+  }
+
+  @override
+  String uiBookingSuccessfulTicketCodeSaved(Object p0) {
+    return 'Booking successful! Ticket code $p0 has been saved.';
+  }
+
+  @override
+  String uiSelectedLuggageItemsCancelledSuffix(Object p0) {
+    return 'Cancelled $p0 selected luggage item(s).';
+  }
+
+  @override
+  String uiTicketCancelledSuccessWithRefund(Object p0, Object p1, Object p2) {
+    return 'Ticket $p0 cancelled successfully. Estimated refund: $p1 VND. Contact support with your ticket code to request a refund; online refunds are not available.$p2';
+  }
+
+  @override
+  String uiTicketCancelledSuccess(Object p0, Object p1) {
+    return 'Ticket $p0 cancelled successfully. Contact support with your ticket code to request a refund; online refunds are not available.$p1';
+  }
+
+  @override
+  String uiDemoTicketCancelledSuccessWithRefund(Object p0, Object p1) {
+    return 'Ticket $p0 cancelled successfully. Estimated refund: $p1 VND. Contact support to request a refund; online refunds are not available.';
+  }
+
+  @override
+  String uiDemoTicketCancellationSubmitted(Object p0) {
+    return 'Cancellation request for ticket $p0 has been received. Contact support to request a refund once cancellation is confirmed; online refunds are not available.';
+  }
+
+  @override
+  String uiUnableToCancelTicketWithReason(Object p0) {
+    return 'Unable to cancel ticket: $p0';
+  }
+
+  @override
+  String uiThankYouForReviewingOperatorTrip(Object p0) {
+    return 'Thank you for reviewing your trip with $p0!';
+  }
+
+  @override
+  String uiUnableToLoadTicketDetailsCheckCodePhone(Object p0) {
+    return 'Unable to load ticket details. Check the ticket code and phone number and try again. ($p0)';
+  }
+
+  @override
+  String uiGuestTicketCancellationConfirmed(Object p0) {
+    return 'Ticket cancellation request confirmed. Contact support with your ticket code to request a refund; online refunds are not available.$p0';
+  }
+
+  @override
+  String uiSelectedCargoItemsCountToCancel(Object p0) {
+    return 'Selected $p0 luggage item(s) to cancel with this ticket.';
+  }
+
+  @override
+  String get uiShipmentInvalidDetails => 'Invalid shipment details.';
+
+  @override
+  String get uiEnterShipmentItemName => 'Enter the item name.';
+
+  @override
+  String get uiSelectShipmentItemCategory => 'Select an item category.';
+
+  @override
+  String get uiShipmentQuantityMustBePositive =>
+      'Quantity must be a positive integer.';
+
+  @override
+  String get uiShipmentItemWeightMin => 'Each item must weigh at least 0.1 kg.';
+
+  @override
+  String get uiShipmentItemDimensionsRule =>
+      'Enter all three positive dimensions or leave all three blank.';
+
+  @override
+  String get uiSelectShipmentRouteAndOperator => 'Select a route and operator.';
+
+  @override
+  String get uiShipmentSendDateFormat => 'Send date must follow DD-MM-YYYY.';
+
+  @override
+  String get uiSelectShipmentSenderPoint => 'Select a drop-off point.';
+
+  @override
+  String get uiSelectShipmentReceiverPoint => 'Select a collection point.';
+
+  @override
+  String get uiEnterShipmentSenderName => 'Enter the sender\'s full name.';
+
+  @override
+  String get uiEnterShipmentReceiverName => 'Enter the recipient\'s full name.';
+
+  @override
+  String get uiInvalidEmailAddress => 'Invalid email address.';
+
+  @override
+  String get uiReceiverCccdDigitsRule => 'National ID must be 9 or 12 digits.';
+
+  @override
+  String get uiAddAtLeastOneShipmentItem => 'Add at least one item.';
+
+  @override
+  String get uiStandaloneShipmentCounterOnly =>
+      'Standalone shipments support pay-at-station only.';
+
+  @override
+  String get uiShipmentCreationUnconfirmedShort =>
+      'Shipment creation result is unconfirmed; do not resubmit.';
+
+  @override
+  String get uiShipmentCancellationUnconfirmedShort =>
+      'Shipment cancellation result could not be confirmed.';
+
+  @override
+  String get uiSelectShipmentItemsToCancel => 'Select items to cancel';
+
+  @override
+  String get uiPartialOrFullShipmentCancelHint =>
+      'Select specific items for partial cancellation, or select all to cancel the whole shipment.';
+
+  @override
+  String get uiSelectAtLeastOneItemToCancel =>
+      'Select at least one item to cancel.';
+
+  @override
+  String get uiWillCancelEntireShipment =>
+      'The entire shipment will be cancelled.';
+
+  @override
+  String uiPartialCancelSelectedSummary(Object p0, Object p1) {
+    return 'Cancelling $p0 selected item(s); keeping $p1 item(s) with recalculated fee.';
+  }
+
+  @override
+  String uiPartialShipmentCancelledSummary(Object p0, Object p1, Object p2) {
+    return 'Cancelled $p0 item(s). $p1 item(s) remaining — New total fee: $p2.';
+  }
+
+  @override
+  String get uiInvalidShipmentCancelSelection =>
+      'Invalid item selection for cancellation.';
+
+  @override
+  String get uiHeight => 'Height';
+
+  @override
+  String get uiNextPage => 'Next page';
+
+  @override
+  String uiPageOfTotal(Object p0, Object p1) {
+    return 'Page $p0 / $p1';
+  }
+
+  @override
+  String get uiExampleSenderPhone => 'E.g. 0901234567';
+
+  @override
+  String get uiExampleReceiverPhone => 'E.g. 0907654321';
+
+  @override
+  String get uiExampleEmail => 'E.g. email@example.com';
+
+  @override
+  String get uiExampleWeight5 => 'E.g. 5';
+
+  @override
+  String get uiExampleWaybillCode => 'E.g. WAY-123456';
+
+  @override
+  String uiNationalIdWithValue(Object p0) {
+    return 'ID: $p0';
+  }
+
+  @override
+  String get uiCancellationUnavailableWithin2Hours30Minutes =>
+      'Cancellation is unavailable because departure is within 2 hours 30 minutes (the operator\'s minimum limit). Contact support for help.';
+
+  @override
+  String uiRatingOutOf5Stars(Object p0) {
+    return '$p0/5 stars';
+  }
+
+  @override
+  String get uiSingleStar => '1 star';
+
+  @override
+  String uiMultipleStars(Object p0) {
+    return '$p0 stars';
+  }
+
+  @override
+  String get uiHeightCm => 'Height (cm)';
+
+  @override
+  String get uiSelectPickUpPoint => 'Select pick-up point';
 }

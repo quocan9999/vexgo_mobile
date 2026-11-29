@@ -129,7 +129,7 @@ class _GuestTicketLookupPanelState extends State<GuestTicketLookupPanel> {
         if (state.message != null)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Text(state.message!),
+            child: Text(localizedClientLabel(context, state.message!)),
           ),
         if (state.status == TicketReadStatus.failure)
           TextButton(onPressed: _lookup, child: Text(context.l10n.uiTryAgain)),

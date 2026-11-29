@@ -334,9 +334,14 @@ class SearchFormCard extends StatelessWidget {
                                     isPopular: false,
                                   );
 
-                              final returnDateStr =
-                                  state.isRoundTrip && state.returnDate != null
-                                  ? '${state.returnDate!.year}-${state.returnDate!.month.toString().padLeft(2, '0')}-${state.returnDate!.day.toString().padLeft(2, '0')}'
+                              final effectiveReturnDate = state.isRoundTrip
+                                  ? (state.returnDate ??
+                                        state.departureDate.add(
+                                          const Duration(days: 2),
+                                        ))
+                                  : null;
+                              final returnDateStr = effectiveReturnDate != null
+                                  ? '${effectiveReturnDate.year}-${effectiveReturnDate.month.toString().padLeft(2, '0')}-${effectiveReturnDate.day.toString().padLeft(2, '0')}'
                                   : null;
 
                               final extraMap = <String, dynamic>{
@@ -346,22 +351,26 @@ class SearchFormCard extends StatelessWidget {
                                 'ticketCount': state.ticketCount,
                                 'isRoundTrip': state.isRoundTrip,
                               };
-                              if (state.isRoundTrip) {
-                                extraMap['returnDate'] =
-                                    state.returnDate ??
-                                    state.departureDate.add(
-                                      const Duration(days: 2),
-                                    );
+                              if (effectiveReturnDate != null) {
+                                extraMap['returnDate'] = effectiveReturnDate;
                               }
 
-                              // unused returnQuery
+                              final targetRoute = Uri(
+                                path: state.isRoundTrip
+                                    ? AppRoutes.roundTripSearch
+                                    : '/search-trips',
+                                queryParameters: {
+                                  'fromCityId': fromId,
+                                  'fromCityName': fromName,
+                                  'toCityId': toId,
+                                  'toCityName': toName,
+                                  'date': dateStr,
+                                  'returnDate': ?returnDateStr,
+                                  'ticketCount': '${state.ticketCount}',
+                                },
+                              ).toString();
 
-                              context.push(
-                                state.isRoundTrip
-                                    ? '${AppRoutes.roundTripSearch}?fromCityId=$fromId&fromCityName=$fromName&toCityId=$toId&toCityName=$toName&date=$dateStr&returnDate=$returnDateStr&ticketCount=${state.ticketCount}'
-                                    : '/search-trips?fromCityId=$fromId&fromCityName=$fromName&toCityId=$toId&toCityName=$toName&date=$dateStr&ticketCount=${state.ticketCount}',
-                                extra: extraMap,
-                              );
+                              context.push(targetRoute, extra: extraMap);
                             },
                     ),
                   ],

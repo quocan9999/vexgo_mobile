@@ -1,6 +1,8 @@
-import 'dart:convert';
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math' as math;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import '../../../core/network/api_exceptions.dart';
 import '../../../core/network/token_storage.dart';
 import '../../../core/network/vietqr_config.dart';
@@ -218,7 +220,7 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
       ? error.message
       : error is ShipmentValidationException
       ? error.toString()
-      : 'Không thể xác minh dữ liệu từ máy chủ. Vui lòng kiểm tra kết nối và thử tải lại.';
+      : LocaleController.strings.uiUnableToVerifyServerDataCheckYourConnection;
   void invalidate() {
     if (isClosed || state.phase == ShipmentCreationPhase.invalidated) return;
     _cancel++;
@@ -332,7 +334,7 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
           options: () => options,
           optionsError: () =>
               options.senders.isEmpty || options.receivers.isEmpty
-              ? 'Tuyến chưa có đủ điểm gửi và nhận.'
+              ? LocaleController.strings.uiThisRouteDoesNotHaveEnoughDropOff
               : null,
         ),
       );
@@ -404,7 +406,8 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
         state.copyWith(
           fieldErrors: {
             ...draft.errors,
-            'quote': 'Kiểm tra tuyến, ngày gửi và thông tin kiện hàng.',
+            'quote':
+                LocaleController.strings.uiCheckTheRouteShippingDateAndItemDetails,
           },
         ),
       );
@@ -445,31 +448,32 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
 
   Future<void> create() async {
     if (!_editable) return;
+    final l10n = LocaleController.strings;
     final draft = state.draft, options = state.options;
     if (draft == null) {
-      emit(state.copyWith(fieldErrors: {'draft': 'Nhập thông tin gửi hàng.'}));
+      emit(state.copyWith(fieldErrors: {'draft': l10n.uiEnterShippingDetails}));
       return;
     }
     final errors = {...draft.errors};
     if (options == null ||
         options.routeId != draft.routeId ||
         state.selectedRouteId != draft.routeId) {
-      errors['routeId'] = 'Cần tải cấu hình nhận hàng của đúng tuyến.';
+      errors['routeId'] = l10n.uiLoadShippingOptionsForTheCorrectRoute;
     } else {
       if (!(options.senders.any((p) => p.id == draft.senderPointId))) {
-        errors['senderPointId'] = 'Điểm gửi không thuộc tuyến đã chọn.';
+        errors['senderPointId'] = l10n.uiTheDropOffPointIsNotOnThe;
       }
       if (!(options.receivers.any((p) => p.id == draft.receiverPointId))) {
-        errors['receiverPointId'] = 'Điểm nhận không thuộc tuyến đã chọn.';
+        errors['receiverPointId'] = l10n.uiTheCollectionPointIsNotOnTheSelected;
       }
       for (var i = 0; i < draft.items.length; i++) {
         if (!options.categories.any((c) => c.id == draft.items[i].categoryId)) {
-          errors['items.$i.categoryId'] = 'Loại hàng không còn hợp lệ.';
+          errors['items.$i.categoryId'] = l10n.uiThisItemTypeIsNoLongerValid;
         }
       }
     }
     if (draft.sendDate != state.sendDate) {
-      errors['sendDate'] = 'Ngày gửi đã thay đổi; tìm lại tuyến.';
+      errors['sendDate'] = l10n.uiTheShippingDateHasChangedSearchRoutesAgain;
     }
     final age = state.quotedAt == null
         ? null
@@ -481,7 +485,7 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
             age.isNegative ||
             age > const Duration(minutes: 2) ||
             state.quoteFingerprint != _fingerprint(draft))) {
-      errors['quote'] = 'Cần báo giá lại cho thông tin hiện tại.';
+      errors['quote'] = l10n.uiRequestANewQuoteForTheCurrentDetails;
     }
     if (errors.isNotEmpty) {
       emit(state.copyWith(fieldErrors: errors));
@@ -547,7 +551,7 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
               : {},
           createError: () => rejected
               ? _message(e)
-              : 'Chưa xác minh kết quả tạo đơn. Không tạo lại; hãy tra cứu vận đơn hoặc liên hệ hỗ trợ.',
+              : LocaleController.strings.uiShipmentCreationIsUnconfirmedDoNotCreateIt,
         ),
       );
     } finally {
@@ -567,7 +571,8 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
     if (code == null ||
         _unverifiedCancellations.contains(code) ||
         _ineligibleCancellations.contains(code) ||
-        state.cancellation?.waybillCode == code) {
+        (state.cancellation?.waybillCode == code &&
+            state.cancellation?.status == ShipmentStatus.cancelled)) {
       return false;
     }
     if (fromLookup) {
@@ -587,7 +592,9 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
     if (record != null &&
         record.identity.waybillCode == code &&
         snapshot.orderCode != record.identity.orderCode) {
-      throw const FormatException('Trạng thái trả về thuộc đơn khác.');
+      throw FormatException(
+        LocaleController.strings.uiTheReturnedStatusBelongsToAnotherShipment,
+      );
     }
     if (snapshot.status != ShipmentStatus.created) {
       _unverifiedCancellations.remove(code);
@@ -610,15 +617,34 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
     );
   }
 
-  Future<void> cancelShipment({bool fromLookup = false, String? reason}) async {
+  Future<void> cancelShipment({
+    bool fromLookup = false,
+    String? reason,
+    List<int>? itemIds,
+    List<int>? itemIndices,
+  }) async {
     if (!canCancelShipment(fromLookup: fromLookup)) return;
+    final l10n = LocaleController.strings;
     final code = cancellationCode(fromLookup: fromLookup)!,
         phone = _cancellationPhone(fromLookup)!;
     if ((reason?.trim().length ?? 0) > 255) {
       emit(
         state.copyWith(
           cancellationWaybill: () => code,
-          cancellationError: () => 'Lý do hủy tối đa 255 ký tự.',
+          cancellationError: () =>
+              l10n.uiCancellationReasonMustBeAtMost255Characters,
+        ),
+      );
+      return;
+    }
+    final normalizedItemIds = itemIds?.toSet().toList();
+    final normalizedItemIndices = itemIndices?.toSet().toList();
+    if ((normalizedItemIds?.any((id) => id <= 0) ?? false) ||
+        (normalizedItemIndices?.any((idx) => idx < 0) ?? false)) {
+      emit(
+        state.copyWith(
+          cancellationWaybill: () => code,
+          cancellationError: () => l10n.uiInvalidShipmentCancelSelection,
         ),
       );
       return;
@@ -648,33 +674,78 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
         waybillCode: code,
         phone: phone,
         reason: reason,
+        itemIds: normalizedItemIds,
+        itemIndices: normalizedItemIndices,
       );
       if (!_current || request != _cancel) return;
       _unverifiedCancellations.remove(code);
       final record = state.record, lookup = state.lookup;
+      final isPartial = result.isPartial;
+      final cancelledSet = result.cancelledItemIds.toSet();
+      ShipmentRecord? updatedRecord = record;
+      if (record?.identity.waybillCode == code) {
+        if (isPartial) {
+          final remainingItems = record!.items
+              .where((item) => !cancelledSet.contains(item.id))
+              .toList();
+          final nextTotal = result.newTotalFee ?? record.totalFee;
+          final candidateBase = nextTotal - record.serviceFee + record.discount;
+          final keepBreakdown =
+              (record.serviceFee != 0 || record.discount != 0) &&
+              candidateBase >= 0;
+          updatedRecord = record.copyWithTracking(
+            status: result.rawStatus,
+            items: remainingItems,
+            totalFee: nextTotal,
+            baseFee: keepBreakdown ? candidateBase : nextTotal,
+            serviceFee: keepBreakdown ? record.serviceFee : 0,
+            discount: keepBreakdown ? record.discount : 0,
+            outstandingAmount: () => record.outstandingAmount == null
+                ? null
+                : math.max(0, nextTotal - (record.paidAmount ?? 0)),
+            history: [
+              ...record.timeline,
+              ShipmentTimelineEntry(result.rawStatus, result.updatedAt),
+            ],
+          );
+        } else {
+          updatedRecord = record!.copyWithTracking(
+            status: 'DA_HUY',
+            history: [
+              ...record.timeline,
+              ShipmentTimelineEntry('DA_HUY', result.updatedAt),
+            ],
+          );
+        }
+      }
+      final updatedLookup = lookup?.waybillCode == code
+          ? lookup!.copyWithTracking(
+              status: isPartial ? result.rawStatus : 'DA_HUY',
+              amount: isPartial ? (result.newTotalFee ?? lookup.amount) : null,
+              packageCount: isPartial
+                  ? (updatedRecord?.identity.waybillCode == code
+                        ? updatedRecord!.items.fold<int>(
+                            0,
+                            (sum, item) => sum + item.quantity,
+                          )
+                        : (result.remainingItemsCount ?? lookup.packageCount))
+                  : null,
+              history: [
+                ...lookup.timeline,
+                ShipmentTimelineEntry(
+                  isPartial ? result.rawStatus : 'DA_HUY',
+                  result.updatedAt,
+                ),
+              ],
+            )
+          : lookup;
       emit(
         state.copyWith(
           cancelling: false,
           cancellation: () => result,
           cancellationUncertain: false,
-          record: () => record?.identity.waybillCode == code
-              ? record!.copyWithTracking(
-                  status: 'DA_HUY',
-                  history: [
-                    ...record.timeline,
-                    ShipmentTimelineEntry('DA_HUY', result.updatedAt),
-                  ],
-                )
-              : record,
-          lookup: () => lookup?.waybillCode == code
-              ? lookup!.copyWithTracking(
-                  status: 'DA_HUY',
-                  history: [
-                    ...lookup.timeline,
-                    ShipmentTimelineEntry('DA_HUY', result.updatedAt),
-                  ],
-                )
-              : lookup,
+          record: () => updatedRecord,
+          lookup: () => updatedLookup,
           myShipments: () => null,
         ),
       );
@@ -688,7 +759,6 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
       if (definite) {
         _unverifiedCancellations.remove(code);
         if (const {
-          'BOOKING_SHIPMENT_TRIP_FIXED',
           'SHIPMENT_CANNOT_BE_CANCELLED_ONLINE',
           'SHIPMENT_ALREADY_CANCELLED',
         }.contains(e.errorCode)) {
@@ -701,7 +771,7 @@ class ShipmentFlowCubit extends Cubit<ShipmentFlowState> {
           cancellationUncertain: !definite,
           cancellationError: () => definite
               ? _message(e)
-              : 'Chưa xác minh kết quả hủy. Hãy kiểm tra trạng thái; không gửi lại yêu cầu.',
+              : l10n.uiCancellationIsUnconfirmedCheckStatusDoNotResubmit,
         ),
       );
       if (definite) {

@@ -152,7 +152,7 @@ void main() {
     });
 
     test(
-      'CancelTicketEvent succeeds when departure is >= 3 hours (sub_uc_huy_ve)',
+      'CancelTicketEvent succeeds when departure is >= 2.5 hours (sub_uc_huy_ve)',
       () {
         expect(sampleTicketFuture.canCancel, isTrue);
 
@@ -180,9 +180,9 @@ void main() {
     );
 
     test(
-      'CancelTicketEvent rejects cancellation when departure is < 3 hours (sub_uc_huy_ve)',
+      'CancelTicketEvent rejects cancellation when departure is < 2.5 hours (sub_uc_huy_ve)',
       () {
-        // Simulate urgent ticket that departs soon (< 3 hours)
+        // Simulate urgent ticket that departs soon (< 2.5 hours)
         expect(sampleTicketUrgent.canCancel, isFalse);
 
         bloc.add(AddNewTicketEvent(sampleTicketUrgent));
@@ -202,7 +202,7 @@ void main() {
               final upcoming = state.upcomingTickets;
               return upcoming.any((t) => t.id == 'TKT_TEST_URGENT') &&
                   state.errorMessage != null &&
-                  state.errorMessage!.contains('dưới 3 giờ');
+                  state.errorMessage!.contains('dưới 2 giờ 30 phút');
             }),
           ),
         );

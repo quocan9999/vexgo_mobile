@@ -101,9 +101,7 @@ class _RoundTripSummaryStepState extends State<RoundTripSummaryStep> {
   }
 
   bool _isLegLuggageValid(LuggageCubit? cubit) {
-    if (cubit == null) return true;
-    return cubit.validationError == null &&
-        (cubit.state.phase == LuggagePhase.idle || cubit.policyIsFresh);
+    return cubit == null || cubit.canContinueBooking;
   }
 
   @override
@@ -181,7 +179,7 @@ class _RoundTripSummaryStepState extends State<RoundTripSummaryStep> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      effectiveError,
+                      localizedClientLabel(context, effectiveError),
                       style: DiscoveryTextStyles.bodySmall.copyWith(
                         color: DiscoveryColors.error,
                         fontWeight: FontWeight.w600,
@@ -631,7 +629,7 @@ class _RoundTripSummaryStepState extends State<RoundTripSummaryStep> {
           if (state.quoteError != null) ...[
             const SizedBox(height: 4),
             Text(
-              state.quoteError!,
+              localizedClientLabel(context, state.quoteError!),
               style: DiscoveryTextStyles.caption.copyWith(
                 color: DiscoveryColors.error,
               ),
