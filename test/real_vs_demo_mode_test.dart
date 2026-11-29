@@ -67,6 +67,8 @@ class FakeTicketRemoteDataSource implements TicketRemoteDataSource {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   }) async {
     if (shouldThrow) {
       throw exceptionToThrow ??

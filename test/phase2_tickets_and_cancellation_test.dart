@@ -43,12 +43,16 @@ class FakeTicketRemoteDataSource implements TicketRemoteDataSource {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   }) async {
     lastCancelPayload = {
       'ticketCode': ticketCode,
       'phoneNumber': phoneNumber,
       'reason': reason,
       'expectedCancelFeeRate': expectedCancelFeeRate,
+      'ticketCodes': ?ticketCodes,
+      'cargoItemIds': ?cargoItemIds,
     };
     if (shouldThrow) throw Exception('Backend reject');
     final ticket = mockTickets.firstWhere((t) => t.ticketCode == ticketCode);

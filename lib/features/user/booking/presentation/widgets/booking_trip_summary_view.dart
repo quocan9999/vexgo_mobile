@@ -141,12 +141,8 @@ class BookingTripSummaryDock extends StatelessWidget {
         state.isCheckoutLocked ||
         state.cargo.loading;
     final expired = state.seatHold == null || state.countdownSeconds <= 0;
-    final luggageError = luggageCubit?.validationError;
     final luggageValid =
-        luggageCubit == null ||
-        (luggageError == null &&
-            (luggageCubit!.state.phase == LuggagePhase.idle ||
-                luggageCubit!.policyIsFresh));
+        luggageCubit == null || luggageCubit!.canContinueBooking;
     final enabled = state.canProceed && luggageValid && !busy && !expired;
 
     final mediaQuery = MediaQuery.of(context);

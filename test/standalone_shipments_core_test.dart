@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/core/network/api_client.dart';
 import 'package:vexgo_app/core/network/api_config.dart';
 import 'package:vexgo_app/core/network/api_exceptions.dart';
@@ -232,10 +234,15 @@ class DelayedCredentialStorage extends InMemorySecureStorageAdapter {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    LocaleController.instance.resetForTesting();
     TokenStorage.setStorageAdapterForTesting(InMemorySecureStorageAdapter());
     ApiConfig.resetBaseUrl();
   });
-  tearDown(TokenStorage.resetStorageAdapter);
+  tearDown(() {
+    LocaleController.instance.resetForTesting();
+    TokenStorage.resetStorageAdapter();
+  });
   test(
     'route payload uses DD-MM-YYYY, no trip/booking/admin fields and counter only',
     () {
@@ -674,4 +681,31 @@ void main() {
     expect(c.state.quote, isNull);
     expect(c.state.draft, isNull);
   });
+
+  test(
+    'P1-25 validation and cubit errors follow LocaleController English locale',
+    () async {
+      await LocaleController.instance.select('en');
+      const invalidItem = ShipmentItem(name: '', categoryId: 0, weight: 0);
+      expect(invalidItem.errors['name'], 'Enter the item name.');
+      expect(invalidItem.errors['categoryId'], 'Select an item category.');
+
+      final invalidDraft = draft(sender: 0, items: const []);
+      expect(invalidDraft.errors['senderPointId'], 'Select a drop-off point.');
+      expect(invalidDraft.errors['items'], 'Add at least one item.');
+
+      final s = Server()..failCreate = true;
+      final c = ShipmentFlowCubit(repository: s.repository);
+      addTearDown(c.close);
+      await c.create();
+      expect(c.state.fieldErrors['draft'], 'Enter shipping details.');
+
+      await prepare(c);
+      await c.create();
+      expect(
+        c.state.createError,
+        'Shipment creation is unconfirmed. Do not create it again; look up the shipment or contact support.',
+      );
+    },
+  );
 }

@@ -141,18 +141,33 @@ class StopSnapshot extends Equatable {
 
 /// Read-only cargo metadata. Fee is stored at order level, never per ticket.
 class EvidenceCargo extends Equatable {
+  final int? id;
   final String name, category, categoryName, note;
   final int quantity;
   final double? weight;
   const EvidenceCargo(
     this.name,
     this.quantity, {
+    this.id,
     this.weight,
     this.category = '',
     this.categoryName = '',
     this.note = '',
   });
   factory EvidenceCargo.fromJson(Map<String, dynamic> json) {
+    final rawId = json['id'] ?? json['hangHoaId'];
+    int? id;
+    if (rawId != null) {
+      final parsedId = rawId is num ? rawId : num.tryParse(rawId.toString());
+      if (parsedId == null ||
+          !parsedId.isFinite ||
+          parsedId < 1 ||
+          parsedId > 2147483647 ||
+          parsedId != parsedId.roundToDouble()) {
+        throw const FormatException('Mã kiện hàng không hợp lệ.');
+      }
+      id = parsedId.toInt();
+    }
     final quantity = evidenceMoney(json['quantity']);
     final rawWeight = json['weight'];
     final weight = rawWeight == null
@@ -169,6 +184,7 @@ class EvidenceCargo extends Equatable {
     return EvidenceCargo(
       evidenceText(json['name']),
       quantity,
+      id: id,
       weight: weight,
       category: evidenceText(json['category']),
       categoryName: evidenceText(json['categoryName']),
@@ -191,6 +207,7 @@ class EvidenceCargo extends Equatable {
   }
 
   Map<String, dynamic> toJson() => {
+    if (id != null) 'id': id,
     'name': name,
     'quantity': quantity,
     if (weight != null) 'weight': weight,
@@ -200,6 +217,7 @@ class EvidenceCargo extends Equatable {
   };
   @override
   List<Object?> get props => [
+    id,
     name,
     quantity,
     weight,

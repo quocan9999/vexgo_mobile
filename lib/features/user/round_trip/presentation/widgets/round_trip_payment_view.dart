@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/data/models/cargo_settlement.dart';
 import 'dart:async';
@@ -697,7 +698,7 @@ class _RoundTripPaymentViewState extends State<RoundTripPaymentView>
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      legError,
+                      localizedClientLabel(context, legError),
                       style: DiscoveryTextStyles.caption.copyWith(
                         color: DiscoveryColors.error,
                         fontWeight: FontWeight.w600,

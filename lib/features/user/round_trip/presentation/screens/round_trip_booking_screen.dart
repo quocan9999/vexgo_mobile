@@ -396,7 +396,7 @@ class _RoundTripBookingViewState extends State<_RoundTripBookingView> {
       if (legCubit != null &&
           cubit.state.leg(leg).pendingBookingId == null &&
           legCubit.state.phase == LuggagePhase.ready) {
-        if (legCubit.validationError != null || !legCubit.policyIsFresh) {
+        if (!legCubit.canContinueBooking) {
           return;
         }
         await _syncLegLuggage(cubit, leg, null);
@@ -465,12 +465,18 @@ class _RoundTripBookingViewState extends State<_RoundTripBookingView> {
         }
 
         if (state.isComplete) {
-          return RoundTripSuccessView(
-            request: widget.selection.request,
-            outbound: state.outbound,
-            inbound: state.inbound,
-            onOpenMyTickets: () => context.go(AppRoutes.myTickets),
-            onOpenHome: () => context.go(AppRoutes.home),
+          return PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) context.go(AppRoutes.home);
+            },
+            child: RoundTripSuccessView(
+              request: widget.selection.request,
+              outbound: state.outbound,
+              inbound: state.inbound,
+              onOpenMyTickets: () => context.go(AppRoutes.myTickets),
+              onOpenHome: () => context.go(AppRoutes.home),
+            ),
           );
         }
 
@@ -668,7 +674,7 @@ class _RoundTripBookingViewState extends State<_RoundTripBookingView> {
             if (legCubit != null &&
                 state.leg(leg).pendingBookingId == null &&
                 legCubit.state.phase == LuggagePhase.ready) {
-              if (legCubit.validationError != null || !legCubit.policyIsFresh) {
+              if (!legCubit.canContinueBooking) {
                 return;
               }
               await _syncLegLuggage(cubit, leg, null);

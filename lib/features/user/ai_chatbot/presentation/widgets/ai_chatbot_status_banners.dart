@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:vexgo_app/core/constants/app_typography.dart';
@@ -10,6 +11,9 @@ class AiChatbotUncertainBanner extends StatelessWidget {
   final String? message;
   final bool hasKnownSession;
   final bool loadingHistory;
+  final bool canRecoverRequest;
+  final bool recoveringRequest;
+  final VoidCallback? onRecoverRequest;
   final VoidCallback onReadHistory;
   final VoidCallback onNewConversationKeepDraft;
   final VoidCallback onNewConversationClearDraft;
@@ -19,6 +23,9 @@ class AiChatbotUncertainBanner extends StatelessWidget {
     required this.message,
     required this.hasKnownSession,
     required this.loadingHistory,
+    this.canRecoverRequest = false,
+    this.recoveringRequest = false,
+    this.onRecoverRequest,
     required this.onReadHistory,
     required this.onNewConversationKeepDraft,
     required this.onNewConversationClearDraft,
@@ -26,6 +33,9 @@ class AiChatbotUncertainBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final displayMessage = message != null
+        ? localizedClientLabel(context, message!)
+        : context.l10n.uiItIsUnclearWhetherYourQuestionWasProcessed;
     return Semantics(
       liveRegion: true,
       child: Container(
@@ -55,10 +65,7 @@ class AiChatbotUncertainBanner extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    message ??
-                        context
-                            .l10n
-                            .uiItIsUnclearWhetherYourQuestionWasProcessed,
+                    displayMessage,
                     style: DiscoveryTextStyles.bodySmall.copyWith(
                       color: DiscoveryColors.neutral900,
                       fontWeight: FontWeight.w700,
@@ -85,6 +92,33 @@ class AiChatbotUncertainBanner extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
+                if (canRecoverRequest && onRecoverRequest != null)
+                  OutlinedButton.icon(
+                    key: const Key('ai-chatbot-uncertain-recover-btn'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                      foregroundColor: DiscoveryColors.primaryDark,
+                      backgroundColor: DiscoveryColors.surface,
+                      side: const BorderSide(color: DiscoveryColors.primary),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    onPressed: (recoveringRequest || loadingHistory)
+                        ? null
+                        : onRecoverRequest,
+                    icon: recoveringRequest
+                        ? const SizedBox(
+                            width: 14,
+                            height: 14,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: DiscoveryColors.primary,
+                            ),
+                          )
+                        : const Icon(Icons.sync_rounded, size: 16),
+                    label: Text(context.l10n.uiCheckPendingRequestResult),
+                  ),
                 if (hasKnownSession)
                   OutlinedButton.icon(
                     key: const Key('ai-chatbot-uncertain-history-btn'),
@@ -97,7 +131,9 @@ class AiChatbotUncertainBanner extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    onPressed: loadingHistory ? null : onReadHistory,
+                    onPressed: (loadingHistory || recoveringRequest)
+                        ? null
+                        : onReadHistory,
                     icon: loadingHistory
                         ? const SizedBox(
                             width: 14,
@@ -175,7 +211,7 @@ class AiChatbotErrorBanner extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                error,
+                localizedClientLabel(context, error),
                 style: DiscoveryTextStyles.bodySmall.copyWith(
                   color: DiscoveryColors.errorDark,
                   fontWeight: FontWeight.w700,
@@ -285,7 +321,7 @@ class AiChatbotHistoryCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
-                error!,
+                localizedClientLabel(context, error!),
                 style: DiscoveryTextStyles.bodySmall.copyWith(
                   color: DiscoveryColors.errorDark,
                   fontWeight: FontWeight.w600,

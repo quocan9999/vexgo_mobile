@@ -199,7 +199,7 @@ class _RoundTripPassengerStepState extends State<RoundTripPassengerStep> {
                 _buildField(
                   key: const ValueKey('passenger-name-field'),
                   label: context.l10n.uiFullName,
-                  hint: 'Nguyễn Văn A',
+                  hint: context.l10n.uiExampleNguyNVNAn,
                   controller: _nameController,
                   icon: Icons.person_outline_rounded,
                   onChanged: (_) => _dispatchUpdate(),
@@ -336,9 +336,7 @@ class _RoundTripPassengerStepState extends State<RoundTripPassengerStep> {
   }
 
   bool _isLegLuggageValid(LuggageCubit? cubit) {
-    if (cubit == null) return true;
-    return cubit.validationError == null &&
-        (cubit.state.phase == LuggagePhase.idle || cubit.policyIsFresh);
+    return cubit == null || cubit.canContinueBooking;
   }
 
   Widget _buildActionButtons() {

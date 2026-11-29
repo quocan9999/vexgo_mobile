@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:vexgo_app/core/constants/app_colors.dart';
@@ -174,13 +175,16 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             child: Text(
-                              state.reviewMessage!,
+                              localizedClientLabel(
+                                context,
+                                state.reviewMessage!,
+                              ),
                               key: const Key('review-message'),
                             ),
                           ),
                         if (review != null && !form) ...[
                           Text(
-                            '${review.rating}/5 sao',
+                            context.l10n.uiRatingOutOf5Stars(review.rating),
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           if (review.isEdited) Text(context.l10n.uiEdited),
@@ -297,7 +301,9 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
                             children: List.generate(
                               5,
                               (i) => IconButton(
-                                tooltip: '${i + 1} sao',
+                                tooltip: i == 0
+                                    ? context.l10n.uiSingleStar
+                                    : context.l10n.uiMultipleStars(i + 1),
                                 constraints: const BoxConstraints(
                                   minWidth: 48,
                                   minHeight: 48,

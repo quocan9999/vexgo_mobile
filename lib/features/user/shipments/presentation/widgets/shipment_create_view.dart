@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,12 +52,24 @@ class _ItemFormData {
     note.clear();
   }
 
+  static double? _parseDecimal(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return null;
+    return double.tryParse(trimmed.replaceAll(',', '.'));
+  }
+
+  static double? _parseOptionalDimension(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) return null;
+    return double.tryParse(trimmed.replaceAll(',', '.')) ?? double.nan;
+  }
+
   ShipmentItem toShipmentItem() {
     final qty = int.tryParse(quantity.text.trim()) ?? 1;
-    final w = double.tryParse(weight.text.trim()) ?? 0.0;
-    final l = double.tryParse(length.text.trim());
-    final wi = double.tryParse(width.text.trim());
-    final h = double.tryParse(height.text.trim());
+    final w = _parseDecimal(weight.text) ?? 0.0;
+    final l = _parseOptionalDimension(length.text);
+    final wi = _parseOptionalDimension(width.text);
+    final h = _parseOptionalDimension(height.text);
 
     return ShipmentItem(
       name: name.text.trim(),
@@ -819,7 +832,10 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                     Padding(
                       padding: const EdgeInsets.only(top: 8),
                       child: Text(
-                        widget.state.searchError!,
+                        localizedClientLabel(
+                          context,
+                          widget.state.searchError!,
+                        ),
                         style: const TextStyle(
                           fontFamily: AppTypography.fontFamily,
                           fontSize: 12,
@@ -857,17 +873,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                       ),
                     ),
                     if (fieldErrors.containsKey('routeId'))
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          fieldErrors['routeId']!,
-                          style: const TextStyle(
-                            fontFamily: AppTypography.fontFamily,
-                            fontSize: 12,
-                            color: DiscoveryColors.error,
-                          ),
-                        ),
-                      ),
+                      _errorText(fieldErrors['routeId']!),
                     const SizedBox(height: 8),
                     ...widget.state.routes.map((trip) {
                       final isSelected =
@@ -1007,7 +1013,10 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        widget.state.optionsError!,
+                        localizedClientLabel(
+                          context,
+                          widget.state.optionsError!,
+                        ),
                         style: const TextStyle(
                           fontFamily: AppTypography.fontFamily,
                           fontSize: 13,
@@ -1098,17 +1107,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                       },
                     ),
                     if (fieldErrors.containsKey('senderPointId'))
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          fieldErrors['senderPointId']!,
-                          style: const TextStyle(
-                            fontFamily: AppTypography.fontFamily,
-                            fontSize: 12,
-                            color: DiscoveryColors.error,
-                          ),
-                        ),
-                      ),
+                      _errorText(fieldErrors['senderPointId']!),
                     const SizedBox(height: 12),
 
                     // Receiver point selector
@@ -1154,17 +1153,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                       },
                     ),
                     if (fieldErrors.containsKey('receiverPointId'))
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text(
-                          fieldErrors['receiverPointId']!,
-                          style: const TextStyle(
-                            fontFamily: AppTypography.fontFamily,
-                            fontSize: 12,
-                            color: DiscoveryColors.error,
-                          ),
-                        ),
-                      ),
+                      _errorText(fieldErrors['receiverPointId']!),
                   ],
                 ),
               ),
@@ -1212,7 +1201,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                     const SizedBox(height: 8),
                     CustomTextField(
                       label: context.l10n.uiSenderSPhoneNumber,
-                      hintText: 'VD: 0901234567',
+                      hintText: context.l10n.uiExampleSenderPhone,
                       controller: _senderPhoneController,
                       keyboardType: TextInputType.phone,
                     ),
@@ -1221,7 +1210,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                     const SizedBox(height: 8),
                     CustomTextField(
                       label: context.l10n.uiSenderSEmailOptional,
-                      hintText: 'VD: email@example.com',
+                      hintText: context.l10n.uiExampleEmail,
                       controller: _senderEmailController,
                       keyboardType: TextInputType.emailAddress,
                     ),
@@ -1253,7 +1242,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                     const SizedBox(height: 8),
                     CustomTextField(
                       label: context.l10n.uiRecipientSPhoneNumber,
-                      hintText: 'VD: 0907654321',
+                      hintText: context.l10n.uiExampleReceiverPhone,
                       controller: _receiverPhoneController,
                       keyboardType: TextInputType.phone,
                     ),
@@ -1437,7 +1426,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                     border: Border.all(color: DiscoveryColors.error),
                   ),
                   child: Text(
-                    widget.state.quoteError!,
+                    localizedClientLabel(context, widget.state.quoteError!),
                     style: const TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 13,
@@ -1456,7 +1445,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                     border: Border.all(color: DiscoveryColors.error),
                   ),
                   child: Text(
-                    fieldErrors['quote']!,
+                    localizedClientLabel(context, fieldErrors['quote']!),
                     style: const TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 13,
@@ -1477,8 +1466,11 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 8,
+                        runSpacing: 4,
                         children: [
                           Text(
                             context.l10n.uiEstimatedFeef58e86,
@@ -1532,7 +1524,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
                     border: Border.all(color: DiscoveryColors.error),
                   ),
                   child: Text(
-                    widget.state.createError!,
+                    localizedClientLabel(context, widget.state.createError!),
                     style: const TextStyle(
                       fontFamily: AppTypography.fontFamily,
                       fontSize: 13,
@@ -1567,7 +1559,7 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
     return Padding(
       padding: const EdgeInsets.only(top: 4),
       child: Text(
-        text,
+        localizedClientLabel(context, text),
         style: const TextStyle(
           fontFamily: AppTypography.fontFamily,
           fontSize: 12,
@@ -1674,42 +1666,54 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
             _errorText(fieldErrors['items.$index.categoryId']!),
           const SizedBox(height: 8),
 
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomTextField(
-                      label: context.l10n.uiQuantity,
-                      hintText: '1',
-                      controller: item.quantity,
-                      keyboardType: TextInputType.number,
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final textScale = MediaQuery.textScalerOf(context).scale(1);
+              final useColumn = constraints.maxWidth < 220 || textScale > 1.5;
+              final qtyField = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomTextField(
+                    label: context.l10n.uiQuantity,
+                    hintText: '1',
+                    controller: item.quantity,
+                    keyboardType: TextInputType.number,
+                  ),
+                  if (fieldErrors.containsKey('items.$index.quantity'))
+                    _errorText(fieldErrors['items.$index.quantity']!),
+                ],
+              );
+              final weightField = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomTextField(
+                    key: ValueKey('shipment_item_${index}_weight'),
+                    label: context.l10n.uiWeightKgItem,
+                    hintText: context.l10n.uiExampleWeight5,
+                    controller: item.weight,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
                     ),
-                    if (fieldErrors.containsKey('items.$index.quantity'))
-                      _errorText(fieldErrors['items.$index.quantity']!),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomTextField(
-                      label: context.l10n.uiWeightKgItem,
-                      hintText: 'VD: 5',
-                      controller: item.weight,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                    ),
-                    if (fieldErrors.containsKey('items.$index.weight'))
-                      _errorText(fieldErrors['items.$index.weight']!),
-                  ],
-                ),
-              ),
-            ],
+                  ),
+                  if (fieldErrors.containsKey('items.$index.weight'))
+                    _errorText(fieldErrors['items.$index.weight']!),
+                ],
+              );
+              if (useColumn) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [qtyField, const SizedBox(height: 8), weightField],
+                );
+              }
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: qtyField),
+                  const SizedBox(width: 8),
+                  Expanded(child: weightField),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 8),
 
@@ -1724,38 +1728,56 @@ class _ShipmentCreateViewState extends State<ShipmentCreateView> {
             ),
           ),
           const SizedBox(height: 4),
-          Row(
-            children: [
-              Expanded(
-                child: CustomTextField(
-                  hintText: context.l10n.uiLength,
-                  controller: item.length,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final textScale = MediaQuery.textScalerOf(context).scale(1);
+              final useColumn = constraints.maxWidth < 260 || textScale > 1.3;
+              final lengthField = CustomTextField(
+                key: ValueKey('shipment_item_${index}_length'),
+                hintText: context.l10n.uiLength,
+                controller: item.length,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
                 ),
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: CustomTextField(
-                  hintText: context.l10n.uiWidth,
-                  controller: item.width,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
+              );
+              final widthField = CustomTextField(
+                key: ValueKey('shipment_item_${index}_width'),
+                hintText: context.l10n.uiWidth,
+                controller: item.width,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
                 ),
-              ),
-              const SizedBox(width: 4),
-              Expanded(
-                child: CustomTextField(
-                  hintText: 'Cao',
-                  controller: item.height,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
+              );
+              final heightField = CustomTextField(
+                key: ValueKey('shipment_item_${index}_height'),
+                hintText: context.l10n.uiHeight,
+                controller: item.height,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
                 ),
-              ),
-            ],
+              );
+              if (useColumn) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    lengthField,
+                    const SizedBox(height: 8),
+                    widthField,
+                    const SizedBox(height: 8),
+                    heightField,
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  Expanded(child: lengthField),
+                  const SizedBox(width: 4),
+                  Expanded(child: widthField),
+                  const SizedBox(width: 4),
+                  Expanded(child: heightField),
+                ],
+              );
+            },
           ),
           if (fieldErrors.containsKey('items.$index.dimensions'))
             _errorText(fieldErrors['items.$index.dimensions']!),

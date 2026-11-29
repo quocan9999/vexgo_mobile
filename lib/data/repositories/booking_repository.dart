@@ -277,6 +277,8 @@ abstract class BookingRepository {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   });
 
   Future<TicketModel?> lookupTicket({
@@ -528,6 +530,8 @@ class MockBookingRepository implements BookingRepository {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   }) async {
     final tickets = await getMyTickets();
     final index = tickets.indexWhere((t) => t.ticketCode == ticketCode);
@@ -811,6 +815,8 @@ class HybridBookingRepository implements BookingRepository {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   }) async {
     try {
       final res = await remoteTicketDataSource.cancelTicket(
@@ -818,6 +824,8 @@ class HybridBookingRepository implements BookingRepository {
         phoneNumber: phoneNumber,
         reason: reason,
         expectedCancelFeeRate: expectedCancelFeeRate,
+        ticketCodes: ticketCodes,
+        cargoItemIds: cargoItemIds,
       );
       if (ApiConfig.isDemoMode) {
         try {
@@ -826,6 +834,8 @@ class HybridBookingRepository implements BookingRepository {
             phoneNumber: phoneNumber,
             reason: reason,
             expectedCancelFeeRate: expectedCancelFeeRate,
+            ticketCodes: ticketCodes,
+            cargoItemIds: cargoItemIds,
           );
         } catch (_) {}
       }
@@ -840,6 +850,8 @@ class HybridBookingRepository implements BookingRepository {
           phoneNumber: phoneNumber,
           reason: reason,
           expectedCancelFeeRate: expectedCancelFeeRate,
+          ticketCodes: ticketCodes,
+          cargoItemIds: cargoItemIds,
         );
       }
       rethrow;
@@ -1040,12 +1052,16 @@ class RealBookingRepository implements BookingRepository {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   }) {
     return remoteTicketDataSource.cancelTicket(
       ticketCode: ticketCode,
       phoneNumber: phoneNumber,
       reason: reason,
       expectedCancelFeeRate: expectedCancelFeeRate,
+      ticketCodes: ticketCodes,
+      cargoItemIds: cargoItemIds,
     );
   }
 

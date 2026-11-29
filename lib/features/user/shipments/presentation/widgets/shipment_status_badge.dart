@@ -4,6 +4,16 @@ import 'package:vexgo_app/core/constants/app_typography.dart';
 import 'package:vexgo_app/core/design/discovery_theme.dart';
 import 'package:vexgo_app/data/models/shipment_model.dart';
 
+String localizedShipmentStatus(BuildContext context, ShipmentStatus status) =>
+    switch (status) {
+      ShipmentStatus.created => context.l10n.uiCreated,
+      ShipmentStatus.accepted => context.l10n.uiAccepted,
+      ShipmentStatus.inTransit => context.l10n.uiInTransit,
+      ShipmentStatus.delivered => context.l10n.uiDelivered,
+      ShipmentStatus.cancelled => context.l10n.uiCancelled,
+      ShipmentStatus.unknown => context.l10n.uiUnknown,
+    };
+
 class ShipmentStatusBadge extends StatelessWidget {
   final ShipmentStatus status;
 
@@ -11,34 +21,29 @@ class ShipmentStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (label, bg, fg) = switch (status) {
+    final label = localizedShipmentStatus(context, status);
+    final (bg, fg) = switch (status) {
       ShipmentStatus.created => (
-        context.l10n.uiCreated,
         DiscoveryColors.primaryLight,
         DiscoveryColors.primary,
       ),
       ShipmentStatus.accepted => (
-        context.l10n.uiAccepted,
         DiscoveryColors.infoLight,
         DiscoveryColors.info,
       ),
       ShipmentStatus.inTransit => (
-        context.l10n.uiInTransit,
         DiscoveryColors.warningLight,
         DiscoveryColors.warningDark,
       ),
       ShipmentStatus.delivered => (
-        context.l10n.uiDelivered,
         DiscoveryColors.successLight,
         DiscoveryColors.successDark,
       ),
       ShipmentStatus.cancelled => (
-        context.l10n.uiCancelled,
         DiscoveryColors.errorLight,
         DiscoveryColors.errorDark,
       ),
       ShipmentStatus.unknown => (
-        context.l10n.uiUnknown,
         DiscoveryColors.neutral100,
         DiscoveryColors.neutral600,
       ),

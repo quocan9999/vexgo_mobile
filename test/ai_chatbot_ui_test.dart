@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:vexgo_app/app/routes.dart';
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/core/network/api_client.dart';
 import 'package:vexgo_app/core/network/token_storage.dart';
 import 'package:vexgo_app/data/models/city_model.dart';
@@ -16,6 +18,7 @@ import 'package:vexgo_app/data/repositories/trip_repository.dart';
 import 'package:vexgo_app/features/user/ai_chatbot/ai_chatbot_cubit.dart';
 import 'package:vexgo_app/features/user/ai_chatbot/presentation/screens/ai_chatbot_screen.dart';
 import 'package:vexgo_app/features/user/ai_chatbot/presentation/widgets/ai_chatbot_entry_card.dart';
+import 'package:vexgo_app/l10n/app_localizations.dart';
 
 const _sessionToken = 'ab12cd34-1234-4567-8901-123456789012';
 
@@ -45,6 +48,9 @@ Map<String, Object?> _replyPayload({
   bool handoff = false,
   List<Object?> citations = const [],
   List<Object?> suggestedTrips = const [],
+  List<Object?> suggestedReturnTrips = const [],
+  bool isRoundTrip = false,
+  String? roundTripBookingUrl,
   List<String> suggestedQuestions = const [],
 }) => {
   'sessionToken': session,
@@ -52,6 +58,10 @@ Map<String, Object?> _replyPayload({
   'intent': 'POLICY',
   'citations': citations,
   'suggestedTrips': suggestedTrips,
+  if (suggestedReturnTrips.isNotEmpty || isRoundTrip)
+    'suggestedReturnTrips': suggestedReturnTrips,
+  if (isRoundTrip) 'isRoundTrip': isRoundTrip,
+  'roundTripBookingUrl': ?roundTripBookingUrl,
   'suggestedQuestions': suggestedQuestions,
   'requiresHumanHandoff': handoff,
   'latencyMs': 24,
@@ -1326,6 +1336,418 @@ VEXGO-BOOKING-CONFIRMATION-CODE-20261127-LONG-LINE
           expect(headingLink, isNotNull);
           expect(headingLink!.fontSize, 16.0);
           expect(headingLink.fontWeight, FontWeight.w700);
+        },
+      );
+
+      testWidgets(
+        '14. P1-13 Round-trip AI reply renders grouped outbound & return legs, verifies return trip, navigates to RoundTripSearch, and has 0 overflow at 320x640 @ 2.0x',
+        (tester) async {
+          tester.view.physicalSize = const Size(320, 640);
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(() {
+            tester.view.resetPhysicalSize();
+            tester.view.resetDevicePixelRatio();
+          });
+
+          final fakeTrips = _FakeTripRepository()
+            ..tripsById['901'] = _verifiedTripModel(
+              901,
+              rawDepartureTime: '2026-11-18T14:00:00.000Z',
+            );
+          TripModel? openedTrip;
+          AiRoundTripSearchTarget? openedRoundTripTarget;
+
+          final repo = _makeRepo((req) async {
+            if (req.url.path.endsWith('/suggestions')) return _ok(const []);
+            return _ok(
+              _replyPayload(
+                reply: 'Đã tìm thấy chuyến khứ hồi TP.HCM ↔ Đà Lạt.',
+                isRoundTrip: true,
+                roundTripBookingUrl:
+                    '/trips?tripType=round-trip&from=TP.HCM&to=%C4%90%C3%A0%20L%E1%BA%A1t&date=2026-11-15&returnDate=2026-11-18',
+                suggestedTrips: [_tripPayload(tripId: 833, price: 320000)],
+                suggestedReturnTrips: [
+                  {
+                    ..._tripPayload(tripId: 901, price: 310000),
+                    'origin': 'Đà Lạt',
+                    'destination': 'TP. Hồ Chí Minh',
+                    'departureDate': '2026-11-18',
+                  },
+                ],
+              ),
+            );
+          });
+
+          await tester.pumpWidget(
+            MaterialApp(
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(textScaler: const TextScaler.linear(2.0)),
+                child: child!,
+              ),
+              home: AiChatbotScreen(
+                repository: repo,
+                tripRepository: fakeTrips,
+                onOpenVerifiedTrip: (trip, _) => openedTrip = trip,
+                onOpenRoundTripSearch: (target) =>
+                    openedRoundTripTarget = target,
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          await tester.enterText(
+            find.byKey(const ValueKey('ai-chatbot-composer-input')),
+            'Tìm vé khứ hồi TP.HCM đi Đà Lạt ngày 15/11 về 18/11',
+          );
+          await tester.pump();
+          await tester.tap(find.byKey(const ValueKey('ai-chatbot-send-btn')));
+          await tester.pumpAndSettle();
+
+          expect(tester.takeException(), isNull);
+          expect(
+            find.byKey(const Key('ai-chatbot-round-trip-section-0')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const Key('ai-chatbot-round-trip-outbound-0')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const Key('ai-chatbot-round-trip-return-0')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const Key('ai-chatbot-return-trip-card-0-0')),
+            findsOneWidget,
+          );
+
+          final returnSelectBtn = find.byKey(
+            const Key('ai-chatbot-return-trip-select-btn-0-0'),
+          );
+          await Scrollable.ensureVisible(
+            tester.element(returnSelectBtn),
+            alignment: 0.5,
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(returnSelectBtn);
+          await tester.pumpAndSettle();
+
+          expect(fakeTrips.requestedIds, ['901']);
+          expect(openedTrip?.id, '901');
+
+          final roundTripBtn = find.byKey(
+            const Key('ai-chatbot-round-trip-btn-0'),
+          );
+          expect(tester.getSize(roundTripBtn).height, greaterThanOrEqualTo(48));
+          await Scrollable.ensureVisible(
+            tester.element(roundTripBtn),
+            alignment: 0.5,
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(roundTripBtn);
+          await tester.pumpAndSettle();
+
+          expect(openedRoundTripTarget, isNotNull);
+          expect(
+            openedRoundTripTarget!
+                .toRouteUri(AppRoutes.roundTripSearch)
+                .toString(),
+            startsWith(AppRoutes.roundTripSearch),
+          );
+          expect(tester.takeException(), isNull);
+        },
+      );
+
+      testWidgets(
+        '15. P1-14 Uncertain banner shows Check result button for pending requestId and recovers reply when tapped',
+        (tester) async {
+          var allowComplete = false;
+          String? capturedReqId;
+
+          final repo = _makeRepo((req) async {
+            if (req.url.path.endsWith('/suggestions')) return _ok(const []);
+            if (req.method == 'POST') {
+              final body = jsonDecode(req.body) as Map<String, dynamic>;
+              capturedReqId = body['requestId'] as String?;
+              throw http.ClientException('timeout');
+            }
+            if (!allowComplete) {
+              return _ok({
+                'requestId': capturedReqId,
+                'status': 'PROCESSING',
+                'sessionToken': _sessionToken,
+              });
+            }
+            return _ok({
+              'requestId': capturedReqId,
+              'status': 'COMPLETED',
+              'sessionToken': _sessionToken,
+              'result': _replyPayload(reply: 'Câu trả lời đã được khôi phục!'),
+            });
+          });
+
+          final customCubit = AiChatbotCubit(
+            repository: repo,
+            recoveryPollDelay: Duration.zero,
+            maxRecoveryPolls: 0,
+          );
+          addTearDown(customCubit.close);
+
+          await tester.pumpWidget(
+            MaterialApp(home: AiChatbotScreen(cubit: customCubit)),
+          );
+          await tester.pumpAndSettle();
+
+          await tester.enterText(
+            find.byKey(const ValueKey('ai-chatbot-composer-input')),
+            'Kiểm tra khôi phục',
+          );
+          await tester.pump();
+          await tester.tap(find.byKey(const ValueKey('ai-chatbot-send-btn')));
+          await tester.pumpAndSettle();
+
+          expect(
+            find.byKey(const Key('ai-chatbot-uncertain-banner')),
+            findsOneWidget,
+          );
+          final recoverBtn = find.byKey(
+            const Key('ai-chatbot-uncertain-recover-btn'),
+          );
+          expect(recoverBtn, findsOneWidget);
+
+          allowComplete = true;
+          await Scrollable.ensureVisible(tester.element(recoverBtn));
+          await tester.pumpAndSettle();
+          await tester.tap(recoverBtn);
+          await tester.pumpAndSettle();
+
+          expect(
+            find.byKey(const Key('ai-chatbot-uncertain-banner')),
+            findsNothing,
+          );
+          expect(
+            find.text('Câu trả lời đã được khôi phục!'),
+            findsOneWidget,
+          );
+        },
+      );
+
+      testWidgets(
+        '16. P1-25 English locale renders AI intro, suggestion error, rate limit, and history errors in English',
+        (tester) async {
+          LocaleController.instance.value = const Locale('vi');
+          addTearDown(LocaleController.instance.resetForTesting);
+
+          var postCount = 0;
+          final repo = _makeRepo((req) async {
+            if (req.url.path.endsWith('/suggestions')) return _fail(500);
+            if (req.method == 'POST') {
+              postCount++;
+              if (postCount == 1) return _fail(429);
+              return _ok(_replyPayload());
+            }
+            return _fail(404);
+          });
+
+          await tester.pumpWidget(
+            MaterialApp(
+              locale: const Locale('en'),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              home: AiChatbotScreen(repository: repo),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          expect(
+            find.textContaining('VexGo AI assistant'),
+            findsOneWidget,
+          );
+          expect(
+            find.textContaining('Unable to load suggestions'),
+            findsOneWidget,
+          );
+
+          await tester.enterText(
+            find.byKey(const ValueKey('ai-chatbot-composer-input')),
+            'Luggage rules?',
+          );
+          await tester.pump();
+          await tester.tap(find.byKey(const ValueKey('ai-chatbot-send-btn')));
+          await tester.pumpAndSettle();
+
+          expect(find.textContaining('sending too quickly'), findsOneWidget);
+
+          await tester.tap(find.byKey(const ValueKey('ai-chatbot-send-btn')));
+          await tester.pumpAndSettle();
+
+          await tester.tap(
+            find.byKey(const Key('ai-chatbot-read-history-btn')),
+          );
+          await tester.pumpAndSettle();
+
+          expect(
+            find.textContaining('No history was found for this session'),
+            findsOneWidget,
+          );
+        },
+      );
+
+      testWidgets(
+        '17. P2-16 Unmounting AiChatbotScreen mid-trip-lookup and mid-send ignores late completions safely',
+        (tester) async {
+          final tripCompleter = Completer<TripModel?>();
+          final secondSendCompleter = Completer<http.Response>();
+          final trips = _FakeTripRepository()
+            ..pendingById['833'] = tripCompleter;
+          TripModel? navigated;
+          var postCount = 0;
+
+          final repo = _makeRepo((req) async {
+            if (req.url.path.endsWith('/suggestions')) return _ok(const []);
+            if (req.method == 'POST') {
+              postCount++;
+              if (postCount == 1) {
+                return _ok(_replyPayload(suggestedTrips: [_tripPayload()]));
+              }
+              return secondSendCompleter.future;
+            }
+            return _ok(const []);
+          });
+
+          await tester.pumpWidget(
+            MaterialApp(
+              home: AiChatbotScreen(
+                repository: repo,
+                tripRepository: trips,
+                onOpenVerifiedTrip: (trip, _) => navigated = trip,
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          await tester.enterText(
+            find.byKey(const ValueKey('ai-chatbot-composer-input')),
+            'Tìm chuyến đi Đà Lạt',
+          );
+          await tester.pump();
+          await tester.tap(find.byKey(const ValueKey('ai-chatbot-send-btn')));
+          await tester.pumpAndSettle();
+
+          final selectBtn = find.byKey(
+            const Key('ai-chatbot-trip-select-btn-0-0'),
+          );
+          await Scrollable.ensureVisible(
+            tester.element(selectBtn),
+            alignment: 0.5,
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(selectBtn);
+          await tester.pump();
+
+          await tester.enterText(
+            find.byKey(const ValueKey('ai-chatbot-composer-input')),
+            'Câu hỏi đang gửi dở',
+          );
+          await tester.pump();
+          await tester.tap(find.byKey(const ValueKey('ai-chatbot-send-btn')));
+          await tester.pump();
+
+          // Unmount widget tree before either trip lookup or POST completes.
+          await tester.pumpWidget(const SizedBox.shrink());
+
+          tripCompleter.complete(_verifiedTripModel(833));
+          secondSendCompleter.complete(_ok(_replyPayload(reply: 'Trả lời muộn')));
+          await tester.pump();
+
+          expect(navigated, isNull);
+          expect(tester.takeException(), isNull);
+        },
+      );
+
+      testWidgets(
+        '18. P2-16 No layout overflow at 320dp @ 2.0x and 640x360 @ 2.0x with English long button labels, round-trip, trip select, handoff, and keyboard',
+        (tester) async {
+          LocaleController.instance.value = const Locale('vi');
+          addTearDown(LocaleController.instance.resetForTesting);
+          tester.view.physicalSize = const Size(640, 1280);
+          tester.view.devicePixelRatio = 2.0;
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          addTearDown(tester.view.resetViewInsets);
+
+          var failFirstPost = true;
+          final repo = _makeRepo((req) async {
+            if (req.url.path.endsWith('/suggestions')) {
+              return _fail(500);
+            }
+            if (req.method == 'POST') {
+              if (failFirstPost) {
+                failFirstPost = false;
+                return _fail(429);
+              }
+              return _ok(
+                _replyPayload(
+                  handoff: true,
+                  citations: [_citationPayload()],
+                  suggestedTrips: [_tripPayload()],
+                  suggestedReturnTrips: [_tripPayload(tripId: 834)],
+                  isRoundTrip: true,
+                  roundTripBookingUrl:
+                      '/trips/round-trip-search?from=HCM&to=DL&date=2026-11-15&returnDate=2026-11-18',
+                  suggestedQuestions: const [
+                    'What is the baggage allowance for overnight sleeper coaches?',
+                  ],
+                ),
+              );
+            }
+            return _ok(const []);
+          });
+
+          await tester.pumpWidget(
+            MaterialApp(
+              locale: const Locale('en'),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              home: AiChatbotScreen(repository: repo),
+            ),
+          );
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+
+          await tester.enterText(
+            find.byKey(const ValueKey('ai-chatbot-composer-input')),
+            'Find round trip with luggage and agent support',
+          );
+          await tester.pump();
+          await tester.tap(find.byKey(const ValueKey('ai-chatbot-send-btn')));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+
+          await tester.tap(find.byKey(const ValueKey('ai-chatbot-send-btn')));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+
+          expect(
+            find.byKey(const Key('ai-chatbot-round-trip-btn-0')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const Key('ai-chatbot-trip-select-btn-0-0')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const Key('ai-chatbot-handoff-btn-0')),
+            findsOneWidget,
+          );
+
+          // Simulate 640x360dp @ 2.0x compact landscape with soft keyboard open
+          tester.view.physicalSize = const Size(1280, 720);
+          tester.view.viewInsets = const FakeViewPadding(bottom: 180);
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
         },
       );
     },

@@ -3,6 +3,8 @@ import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vexgo_app/app/routes.dart';
 import 'package:vexgo_app/core/constants/app_dimensions.dart';
 import 'package:vexgo_app/core/design/discovery_theme.dart';
 import 'package:vexgo_app/core/network/token_storage.dart';
@@ -12,6 +14,7 @@ import '../../bloc/my_tickets_bloc.dart';
 import '../../bloc/my_tickets_event.dart';
 import '../../bloc/my_tickets_state.dart';
 import '../../bloc/cancellation_policy.dart';
+import 'ticket_cargo_section.dart';
 
 class CancelTicketSheet extends StatefulWidget {
   final TicketModel ticket;
@@ -56,6 +59,8 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
   String? _readError;
   String? _operationError;
   int _readRequest = 0;
+  final Set<int> _selectedCargoItemIds = <int>{};
+  List<TicketModel> _bookingPeers = const [];
 
   bool get _current =>
       mounted &&
@@ -64,6 +69,49 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
       _session == widget.bloc.sessionGeneration &&
       _tokenVersion == TokenStorage.sessionVersion &&
       !widget.bloc.state.requiresLogin;
+
+  bool get _willCancelAllTickets => computeWillCancelAllTickets(
+    _ticket,
+    bookingPeers: _bookingPeers.isNotEmpty
+        ? _bookingPeers
+        : widget.bloc.state.tickets,
+  );
+
+  void _navigateToSupport() {
+    if (!_current) return;
+    final router = GoRouter.maybeOf(context);
+    _closeIfCurrent();
+    router?.push(AppRoutes.supportChat);
+  }
+
+  Future<void> _navigateToShipmentLookup(String? waybillCode) async {
+    if (!_current) return;
+    final router = GoRouter.maybeOf(context);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final copiedText = context.l10n.uiShipmentCodeCopied;
+    final trimmed = waybillCode?.trim();
+    if (trimmed != null && trimmed.isNotEmpty) {
+      await Clipboard.setData(ClipboardData(text: trimmed));
+      messenger?.showSnackBar(
+        SnackBar(
+          content: Text(copiedText),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    }
+    if (!mounted || !_current) return;
+    _closeIfCurrent();
+    router?.go(AppRoutes.shipments);
+  }
+
+  void _toggleCargoItem(int id) {
+    if (_isSubmitting || !_current) return;
+    setState(() {
+      if (!_selectedCargoItemIds.remove(id)) {
+        _selectedCargoItemIds.add(id);
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -122,8 +170,43 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
           LocaleController.strings.uiNoValidCancellationFeeIsAvailable,
         );
       }
+      List<TicketModel> peers = fresh.bookingTickets.isNotEmpty
+          ? fresh.bookingTickets
+          : widget.bloc.state.tickets;
+      if (fresh.isCargoNew &&
+          fresh.bookingTickets.isEmpty &&
+          fresh.bookingId != null &&
+          computeWillCancelAllTickets(fresh, bookingPeers: peers)) {
+        try {
+          final booking = await widget.bloc.bookingRepository.getBookingById(
+            fresh.bookingId,
+          );
+          if (!_current || request != _readRequest) return;
+          if (booking != null && booking.tickets.isNotEmpty) {
+            peers = booking.tickets;
+          }
+        } catch (_) {
+          // Best-effort lookup for sibling tickets; fallback keeps safe default.
+        }
+      }
+      final validCargoIds = fresh.cargoItems
+          .map((item) => item.id)
+          .whereType<int>()
+          .toSet();
+      final willCancelAll = computeWillCancelAllTickets(
+        fresh,
+        bookingPeers: peers,
+      );
       setState(() {
         _ticket = fresh;
+        _bookingPeers = peers;
+        if (willCancelAll || !fresh.isCargoNew) {
+          _selectedCargoItemIds.clear();
+        } else {
+          _selectedCargoItemIds.removeWhere(
+            (id) => !validCargoIds.contains(id),
+          );
+        }
         _loadingQuote = false;
       });
     } catch (_) {
@@ -484,6 +567,44 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
                   ),
                 ),
 
+                if (ticket.isBlockedByActiveShipment) ...[
+                  const SizedBox(height: AppDimensions.md),
+                  if (ticket.hasAttachedCargo)
+                    TicketCargoSection(
+                      ticket: ticket,
+                      interactive: false,
+                      onOpenShipmentLookup: () =>
+                          _navigateToShipmentLookup(ticket.cargoWaybillCode),
+                      onOpenSupport: _navigateToSupport,
+                    )
+                  else
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          key: const Key('cargo-lookup-shipment-button'),
+                          onPressed: () =>
+                              _navigateToShipmentLookup(ticket.cargoWaybillCode),
+                          icon: const Icon(
+                            Icons.local_shipping_outlined,
+                            size: 16,
+                          ),
+                          label: Text(context.l10n.uiLookUpShipment),
+                        ),
+                        OutlinedButton.icon(
+                          key: const Key('cargo-contact-support-button'),
+                          onPressed: _navigateToSupport,
+                          icon: const Icon(
+                            Icons.support_agent_rounded,
+                            size: 16,
+                          ),
+                          label: Text(context.l10n.uiContactSupport),
+                        ),
+                      ],
+                    ),
+                ],
+
                 if (ticket.driverPhone != null &&
                     ticket.driverPhone!.isNotEmpty) ...[
                   const SizedBox(height: AppDimensions.md),
@@ -761,6 +882,17 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
 
                 const SizedBox(height: AppDimensions.base),
 
+                if (ticket.hasAttachedCargo) ...[
+                  TicketCargoSection(
+                    ticket: ticket,
+                    interactive: true,
+                    willCancelAllTickets: _willCancelAllTickets,
+                    selectedCargoItemIds: _selectedCargoItemIds,
+                    onToggleCargoItem: _isSubmitting ? null : _toggleCargoItem,
+                  ),
+                  const SizedBox(height: AppDimensions.base),
+                ],
+
                 // Cancellation Reason
                 Text(
                   context.l10n.uiSelectCancellationReason,
@@ -862,6 +994,16 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
                               final effectiveReason = _selectedReason == 'Khác'
                                   ? _customReasonController.text.trim()
                                   : _selectedReason;
+                              final validSelectedCargoIds =
+                                  (!_willCancelAllTickets && ticket.isCargoNew)
+                                  ? _selectedCargoItemIds
+                                        .where(
+                                          (id) => ticket.cargoItems.any(
+                                            (item) => item.id == id,
+                                          ),
+                                        )
+                                        .toList()
+                                  : const <int>[];
 
                               widget.bloc.add(
                                 CancelTicketEvent(
@@ -869,6 +1011,9 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
                                   reason: effectiveReason,
                                   refundAmount: refundAmount,
                                   quotedTicket: ticket,
+                                  cargoItemIds: validSelectedCargoIds.isEmpty
+                                      ? null
+                                      : validSelectedCargoIds,
                                   sessionGeneration: _session,
                                   tokenSessionVersion: _tokenVersion,
                                 ),

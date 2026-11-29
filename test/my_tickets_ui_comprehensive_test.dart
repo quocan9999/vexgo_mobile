@@ -46,6 +46,8 @@ class _MockCountingRepo extends MockBookingRepository {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   }) async {
     return {'success': true, 'refundAmount': 200000};
   }

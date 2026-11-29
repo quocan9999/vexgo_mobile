@@ -48,12 +48,16 @@ class _MockBookingRepo extends MockBookingRepository {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   }) async {
     cancelCalls.add({
       'ticketCode': ticketCode,
       'phoneNumber': phoneNumber,
       'reason': reason,
       'expectedCancelFeeRate': expectedCancelFeeRate,
+      'ticketCodes': ?ticketCodes,
+      'cargoItemIds': ?cargoItemIds,
     });
     final t = ticketsById.values.firstWhere((t) => t.ticketCode == ticketCode);
     return {'ticketId': t.id, 'ticketCode': ticketCode, 'status': 'HUY'};

@@ -198,8 +198,7 @@ class _BookingFlowContentState extends State<_BookingFlowContent>
   Future<void> _advanceWithLuggageSync(BookingFlowBloc bloc) async {
     final cubit = _luggageCubit;
     if (cubit != null) {
-      if (cubit.validationError != null ||
-          (cubit.state.phase != LuggagePhase.idle && !cubit.policyIsFresh)) {
+      if (!cubit.canContinueBooking) {
         return;
       }
       if (cubit.state.phase == LuggagePhase.ready) {

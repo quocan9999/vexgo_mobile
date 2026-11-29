@@ -3146,5 +3146,244 @@
         "type": "int"
       }
     }
-  }
+  },
+  "uiCheckPendingRequestResult": "Kiểm tra kết quả",
+  "uiRequestStillProcessingTryAgainLater": "Yêu cầu vẫn đang được xử lý. Bạn có thể kiểm tra lại sau giây lát.",
+  "uiPreviousRequestDidNotCompleteRetry": "Yêu cầu trước chưa hoàn tất. Bạn có thể gửi lại câu hỏi.",
+  "uiRoundTripSuggestions": "Gợi ý chuyến xe khứ hồi",
+  "uiSelectConversationToTransferAiSummary": "Chọn hoặc mở hội thoại với nhà xe để chuyển tiếp nội dung từ Trợ lý AI.",
+  "uiOpenedSupportChatWithoutAiSummary": "Đã mở chat với nhà xe nhưng chưa chuyển được tóm tắt từ Trợ lý AI.",
+  "uiUnableToLoadOutboundTripsTryAgain": "Không tải được chuyến đi. Vui lòng thử lại.",
+  "uiUnableToLoadReturnTripsTryAgain": "Không tải được chuyến về. Vui lòng thử lại.",
+  "uiOutboundLegNotReadyOrHoldExpired": "Chặng đi chưa sẵn sàng hoặc giữ chỗ đã hết hạn. Đơn đã tạo được giữ nguyên.",
+  "uiReturnLegNotReadyOrHoldExpired": "Chặng về chưa sẵn sàng hoặc giữ chỗ đã hết hạn. Đơn đã tạo được giữ nguyên.",
+  "uiOutboundLegUnverifiedExistingBookingKept": "Chưa xác minh được chặng đi. Đơn đã có được giữ nguyên.",
+  "uiReturnLegUnverifiedExistingBookingKept": "Chưa xác minh được chặng về. Đơn đã có được giữ nguyên.",
+  "uiLuggageStatusChangedRefreshAndConfirm": "Trạng thái hành lý đã thay đổi. Vui lòng tải lại thông tin và xác nhận.",
+  "uiReviewDeleted": "Đã xóa đánh giá.",
+  "uiReviewEditingPeriodExpired": "Đã hết thời hạn chỉnh sửa đánh giá.",
+  "uiReviewUpdated": "Đã cập nhật đánh giá.",
+  "uiReviewChangesUnconfirmedRefreshBeforeRetrying": "Chưa xác nhận được thay đổi. Hãy tải lại đánh giá trước khi thử lại.",
+  "uiTicketToReviewNotFound": "Không tìm thấy vé để đánh giá.",
+  "uiYouHaveAlreadyReviewedThisTrip": "Bạn đã đánh giá chuyến đi này rồi.",
+  "uiDemoReviewRecordedLocally": "[Demo] Đánh giá đã được ghi nhận cục bộ (chế độ thử nghiệm).",
+  "uiUnableToIdentifyValidTripToSubmitReview": "Không thể xác định mã chuyến đi hợp lệ để gửi đánh giá.",
+  "uiReviewSubmitted": "Đã gửi đánh giá.",
+  "uiReviewSubmissionUnconfirmedRefreshBeforeResubmitting": "Chưa xác nhận được đánh giá. Hãy tải lại trước khi gửi lại.",
+  "uiTicketStatusChangedRefreshDetails": "Trạng thái vé đã thay đổi. Vui lòng cập nhật thông tin vé.",
+  "uiReturnedTicketDetailsIncomplete": "Thông tin vé trả về không đầy đủ.",
+  "uiTicketStatusUnsupportedContactOperator": "Trạng thái vé chưa được hỗ trợ. Vui lòng liên hệ nhà xe.",
+  "uiTicketCancellationStatusNotSynced": "Trạng thái hủy vé chưa được đồng bộ.",
+  "uiTicketCancellationResponseMismatch": "Phản hồi hủy vé không khớp.",
+  "uiCancellationRequestUnconfirmedCheckStatusAndFee": "Chưa xác nhận được yêu cầu hủy. Hãy kiểm tra trạng thái vé và mức phí mới trước khi thử lại.",
+  "uiAttachedLuggagePackageCancelledSuffix": "Gói hành lý gửi kèm đã được hủy.",
+  "uiAccompanyingLuggageCancelled": "Gói hành lý đi kèm của đơn này đã được hủy.",
+  "uiLastActiveTicketCargoAutoCancelWarning": "Đây là vé còn hiệu lực cuối cùng của đơn. Khi xác nhận hủy vé, toàn bộ gói hành lý đi kèm (Mới tạo) sẽ tự động bị hủy (Đã hủy) cùng với vé.",
+  "uiOtherActiveTicketsSelectCargoItemsHint": "Đơn vẫn còn vé hiệu lực khác. Bạn có thể chọn các kiện hành lý muốn hủy kèm lượt này (hoặc bỏ trống để giữ nguyên hành lý):",
+  "uiCargoItemSelectionUnavailable": "Chưa thể chọn hủy lẻ từng kiện hành lý cho đơn này. Vui lòng liên hệ hỗ trợ nếu cần điều chỉnh.",
+  "uiCargoBeyondNewCannotCancelOnline": "Gói hành lý đi kèm đã qua trạng thái Mới tạo nên không thể hủy trực tuyến.",
+  "uiAttachedLuggageFeeLabel": "Cước hành lý đi kèm:",
+  "uiWillCancelWithTicket": "Sẽ hủy kèm vé",
+  "uiUnableToLoadTicketsWithReason": "Không thể tải danh sách vé: {p0}",
+  "@uiUnableToLoadTicketsWithReason": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiBookingSuccessfulTicketCodeSaved": "Đặt vé thành công! Mã vé {p0} đã được lưu.",
+  "@uiBookingSuccessfulTicketCodeSaved": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiSelectedLuggageItemsCancelledSuffix": "Đã hủy {p0} kiện hành lý đã chọn.",
+  "@uiSelectedLuggageItemsCancelledSuffix": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiTicketCancelledSuccessWithRefund": "Hủy vé {p0} thành công. Số tiền dự kiến hoàn: {p1} đ. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.{p2}",
+  "@uiTicketCancelledSuccessWithRefund": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiTicketCancelledSuccess": "Hủy vé {p0} thành công. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.{p1}",
+  "@uiTicketCancelledSuccess": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiDemoTicketCancelledSuccessWithRefund": "Hủy vé {p0} thành công. Số tiền dự kiến hoàn: {p1} đ. Vui lòng liên hệ hỗ trợ để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.",
+  "@uiDemoTicketCancelledSuccessWithRefund": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiDemoTicketCancellationSubmitted": "Yêu cầu hủy vé {p0} đã được tiếp nhận. Vui lòng liên hệ hỗ trợ để yêu cầu hoàn tiền sau khi vé được xác nhận hủy; hệ thống không hoàn tiền online.",
+  "@uiDemoTicketCancellationSubmitted": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiUnableToCancelTicketWithReason": "Không thể hủy vé: {p0}",
+  "@uiUnableToCancelTicketWithReason": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiThankYouForReviewingOperatorTrip": "Cảm ơn bạn đã gửi đánh giá cho chuyến đi của nhà xe {p0}!",
+  "@uiThankYouForReviewingOperatorTrip": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiUnableToLoadTicketDetailsCheckCodePhone": "Không thể tải thông tin vé. Vui lòng kiểm tra mã vé, số điện thoại và thử lại. ({p0})",
+  "@uiUnableToLoadTicketDetailsCheckCodePhone": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiGuestTicketCancellationConfirmed": "Yêu cầu hủy vé đã được xác nhận. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.{p0}",
+  "@uiGuestTicketCancellationConfirmed": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiSelectedCargoItemsCountToCancel": "Đã chọn hủy {p0} kiện hành lý cùng với vé.",
+  "@uiSelectedCargoItemsCountToCancel": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiShipmentInvalidDetails": "Thông tin gửi hàng chưa hợp lệ.",
+  "uiEnterShipmentItemName": "Nhập tên hàng hóa.",
+  "uiSelectShipmentItemCategory": "Chọn loại hàng hóa.",
+  "uiShipmentQuantityMustBePositive": "Số lượng phải là số nguyên dương.",
+  "uiShipmentItemWeightMin": "Khối lượng mỗi kiện phải từ 0,1 kg.",
+  "uiShipmentItemDimensionsRule": "Nhập đủ ba kích thước dương hoặc để trống cả ba.",
+  "uiSelectShipmentRouteAndOperator": "Chọn tuyến và nhà xe.",
+  "uiShipmentSendDateFormat": "Ngày gửi phải theo DD-MM-YYYY.",
+  "uiSelectShipmentSenderPoint": "Chọn điểm gửi.",
+  "uiSelectShipmentReceiverPoint": "Chọn điểm nhận.",
+  "uiEnterShipmentSenderName": "Nhập họ tên người gửi.",
+  "uiEnterShipmentReceiverName": "Nhập họ tên người nhận.",
+  "uiInvalidEmailAddress": "Email không hợp lệ.",
+  "uiReceiverCccdDigitsRule": "CCCD/CMND gồm 9 hoặc 12 chữ số.",
+  "uiAddAtLeastOneShipmentItem": "Thêm ít nhất một kiện hàng.",
+  "uiStandaloneShipmentCounterOnly": "Gửi hàng độc lập chỉ thanh toán tại bến.",
+  "uiShipmentCreationUnconfirmedShort": "Chưa xác minh kết quả tạo đơn; không gửi lại yêu cầu.",
+  "uiShipmentCancellationUnconfirmedShort": "Chưa xác nhận kết quả hủy đơn gửi hàng.",
+  "uiSelectShipmentItemsToCancel": "Chọn kiện hàng cần hủy",
+  "uiPartialOrFullShipmentCancelHint": "Chọn một số kiện để hủy lẻ, hoặc chọn tất cả để hủy toàn bộ đơn.",
+  "uiSelectAtLeastOneItemToCancel": "Chọn ít nhất một kiện hàng để hủy.",
+  "uiWillCancelEntireShipment": "Sẽ hủy toàn bộ vận đơn.",
+  "uiPartialCancelSelectedSummary": "Hủy {p0} kiện đã chọn; giữ lại {p1} kiện và tính lại cước.",
+  "uiPartialShipmentCancelledSummary": "Đã hủy {p0} kiện hàng. Còn lại {p1} kiện — Tổng cước mới: {p2}.",
+  "uiInvalidShipmentCancelSelection": "Danh sách kiện hàng cần hủy không hợp lệ.",
+  "@uiPartialCancelSelectedSummary": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "@uiPartialShipmentCancelledSummary": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiHeight": "Cao",
+  "uiNextPage": "Trang sau",
+  "uiPageOfTotal": "Trang {p0} / {p1}",
+  "@uiPageOfTotal": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiExampleSenderPhone": "VD: 0901234567",
+  "uiExampleReceiverPhone": "VD: 0907654321",
+  "uiExampleEmail": "VD: email@example.com",
+  "uiExampleWeight5": "VD: 5",
+  "uiExampleWaybillCode": "VD: WAY-123456",
+  "uiNationalIdWithValue": "CCCD: {p0}",
+  "@uiNationalIdWithValue": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiCancellationUnavailableWithin2Hours30Minutes": "Không thể hủy vé vì chuyến xe khởi hành trong vòng dưới 2 giờ 30 phút (theo quy định tối thiểu nhà xe)! Vui lòng liên hệ tổng đài để được trợ giúp.",
+  "uiRatingOutOf5Stars": "{p0}/5 sao",
+  "@uiRatingOutOf5Stars": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiSingleStar": "1 sao",
+  "uiMultipleStars": "{p0} sao",
+  "@uiMultipleStars": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiHeightCm": "Cao (cm)",
+  "uiSelectPickUpPoint": "Chọn điểm đón"
 }

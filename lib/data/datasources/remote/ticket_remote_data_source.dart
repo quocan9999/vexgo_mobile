@@ -21,6 +21,8 @@ abstract class TicketRemoteDataSource {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   });
 }
 
@@ -108,6 +110,8 @@ class TicketRemoteDataSourceImpl implements TicketRemoteDataSource {
     required String phoneNumber,
     String? reason,
     required double expectedCancelFeeRate,
+    List<String>? ticketCodes,
+    List<int>? cargoItemIds,
   }) async {
     final body = <String, dynamic>{
       'ticketCode': ticketCode,
@@ -116,6 +120,21 @@ class TicketRemoteDataSourceImpl implements TicketRemoteDataSource {
     };
     if (reason != null && reason.isNotEmpty) {
       body['reason'] = reason;
+    }
+    final normalizedTicketCodes = ticketCodes
+        ?.map((code) => code.trim())
+        .where((code) => code.isNotEmpty)
+        .toSet()
+        .toList();
+    if (normalizedTicketCodes != null && normalizedTicketCodes.isNotEmpty) {
+      body['ticketCodes'] = normalizedTicketCodes;
+    }
+    final normalizedCargoItemIds = cargoItemIds
+        ?.where((id) => id > 0)
+        .toSet()
+        .toList();
+    if (normalizedCargoItemIds != null && normalizedCargoItemIds.isNotEmpty) {
+      body['cargoItemIds'] = normalizedCargoItemIds;
     }
 
     final res = await client.post(

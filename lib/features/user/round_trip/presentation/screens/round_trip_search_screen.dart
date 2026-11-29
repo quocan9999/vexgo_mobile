@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -340,7 +341,7 @@ class _RoundTripSearchView extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                error,
+                localizedClientLabel(context, error),
                 style: DiscoveryTextStyles.bodyMedium.copyWith(
                   color: DiscoveryColors.neutral800,
                 ),

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/data/models/trip_model.dart';
 import 'package:vexgo_app/data/repositories/trip_repository.dart';
 import 'round_trip_request.dart';
@@ -80,8 +81,9 @@ class RoundTripSearchCubit extends Cubit<RoundTripSearchState> {
           result.where((trip) => request.accepts(leg, trip)),
         );
       } catch (_) {
-        error =
-            'Không tải được chuyến ${leg == TripLeg.outbound ? 'đi' : 'về'}. Vui lòng thử lại.';
+        error = leg == TripLeg.outbound
+            ? LocaleController.strings.uiUnableToLoadOutboundTripsTryAgain
+            : LocaleController.strings.uiUnableToLoadReturnTripsTryAgain;
       }
       if (isClosed || revision != _revision) return;
       final s = state;

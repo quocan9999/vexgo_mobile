@@ -143,7 +143,7 @@ class _Step6PaymentState extends State<Step6Payment>
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      state.quoteError!,
+                      localizedClientLabel(context, state.quoteError!),
                       style: DiscoveryTextStyles.bodyMedium.copyWith(
                         color: DiscoveryColors.error,
                       ),

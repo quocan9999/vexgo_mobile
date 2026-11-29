@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:vexgo_app/core/constants/app_dimensions.dart';
@@ -157,7 +158,10 @@ class _ShipmentMyListViewState extends State<ShipmentMyListView> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          widget.state.listError!,
+                          localizedClientLabel(
+                            context,
+                            widget.state.listError!,
+                          ),
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontFamily: AppTypography.fontFamily,
@@ -214,18 +218,24 @@ class _ShipmentMyListViewState extends State<ShipmentMyListView> {
                       ? () => _fetch(page: pageData.page - 1)
                       : null,
                 ),
-                Text(
-                  'Trang ${pageData.page} / ${pageData.totalPages}',
-                  style: const TextStyle(
-                    fontFamily: AppTypography.fontFamily,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: DiscoveryColors.neutral700,
+                Flexible(
+                  child: Text(
+                    context.l10n.uiPageOfTotal(
+                      pageData.page,
+                      pageData.totalPages,
+                    ),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: DiscoveryColors.neutral700,
+                    ),
                   ),
                 ),
                 IconButton(
                   icon: const Icon(Icons.chevron_right_rounded),
-                  tooltip: 'Trang sau',
+                  tooltip: context.l10n.uiNextPage,
                   onPressed: pageData.page < pageData.totalPages
                       ? () => _fetch(page: pageData.page + 1)
                       : null,
@@ -319,20 +329,28 @@ class _ShipmentMyListViewState extends State<ShipmentMyListView> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      context.l10n.uiRecipient3b3790(item.receiverName),
-                      style: const TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 12,
-                        color: DiscoveryColors.neutral600,
+                    Flexible(
+                      child: Text(
+                        context.l10n.uiRecipient3b3790(item.receiverName),
+                        style: const TextStyle(
+                          fontFamily: AppTypography.fontFamily,
+                          fontSize: 12,
+                          color: DiscoveryColors.neutral600,
+                        ),
+                        softWrap: true,
                       ),
                     ),
-                    Text(
-                      context.l10n.uiItems930257(item.itemsCount),
-                      style: const TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 12,
-                        color: DiscoveryColors.neutral600,
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        context.l10n.uiItems930257(item.itemsCount),
+                        textAlign: TextAlign.end,
+                        style: const TextStyle(
+                          fontFamily: AppTypography.fontFamily,
+                          fontSize: 12,
+                          color: DiscoveryColors.neutral600,
+                        ),
+                        softWrap: true,
                       ),
                     ),
                   ],
@@ -341,21 +359,27 @@ class _ShipmentMyListViewState extends State<ShipmentMyListView> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      DateFormatter.formatDayMonthYear(item.sentAt.toLocal()),
-                      style: const TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 12,
-                        color: DiscoveryColors.neutral500,
+                    Flexible(
+                      child: Text(
+                        DateFormatter.formatDayMonthYear(item.sentAt.toLocal()),
+                        style: const TextStyle(
+                          fontFamily: AppTypography.fontFamily,
+                          fontSize: 12,
+                          color: DiscoveryColors.neutral500,
+                        ),
                       ),
                     ),
-                    Text(
-                      CurrencyFormatter.format(item.totalFee),
-                      style: const TextStyle(
-                        fontFamily: AppTypography.fontFamily,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: DiscoveryColors.primary,
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        CurrencyFormatter.format(item.totalFee),
+                        textAlign: TextAlign.end,
+                        style: const TextStyle(
+                          fontFamily: AppTypography.fontFamily,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: DiscoveryColors.primary,
+                        ),
                       ),
                     ),
                   ],

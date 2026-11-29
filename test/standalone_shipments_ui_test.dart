@@ -22,9 +22,11 @@ import 'package:vexgo_app/features/user/shipments/presentation/screens/shipments
 import 'package:vexgo_app/features/user/shipments/presentation/widgets/shipment_create_view.dart';
 import 'package:vexgo_app/features/user/shipments/presentation/widgets/shipment_detail_view.dart';
 import 'package:vexgo_app/features/user/shipments/presentation/widgets/shipment_lookup_view.dart';
+import 'package:vexgo_app/features/user/shipments/presentation/widgets/shipment_my_list_view.dart';
 import 'package:vexgo_app/features/user/shipments/presentation/widgets/shipment_status_badge.dart';
 import 'package:vexgo_app/features/user/shipments/presentation/widgets/shipment_uncertain_view.dart';
 import 'package:vexgo_app/features/user/shipments/shipment_flow_cubit.dart';
+import 'package:vexgo_app/l10n/app_localizations.dart';
 import 'standalone_shipments_core_test.dart' as fixture;
 
 const _testBank = VietQrReceivingAccount(
@@ -192,6 +194,8 @@ class FakeShipmentRepository implements ShipmentRepository {
     required String waybillCode,
     required String phone,
     String? reason,
+    List<int>? itemIds,
+    List<int>? itemIndices,
   }) async => throw UnimplementedError();
 
   List<ShipmentRoute> routesToReturn = [
@@ -221,6 +225,7 @@ class FakeShipmentRepository implements ShipmentRepository {
   int lookupCalls = 0;
   int listMineCalls = 0;
   int detailCalls = 0;
+  ShipmentDraft? lastQuotedDraft;
 
   @override
   Future<List<ShipmentRoute>> searchRoutes({
@@ -245,15 +250,17 @@ class FakeShipmentRepository implements ShipmentRepository {
   }
 
   @override
-  Future<ShipmentQuote> quote(ShipmentDraft draft) async =>
-      ShipmentQuote.fromJson({
-        'baseFee': 50000,
-        'serviceFee': 0,
-        'totalFee': 50000,
-        'rates': [
-          {'categoryId': 1, 'rateId': 7, 'fee': 50000, 'billableWeight': 2},
-        ],
-      });
+  Future<ShipmentQuote> quote(ShipmentDraft draft) async {
+    lastQuotedDraft = draft;
+    return ShipmentQuote.fromJson({
+      'baseFee': 50000,
+      'serviceFee': 0,
+      'totalFee': 50000,
+      'rates': [
+        {'categoryId': 1, 'rateId': 7, 'fee': 50000, 'billableWeight': 2},
+      ],
+    });
+  }
 
   @override
   Future<ShipmentRecord> create(
@@ -382,8 +389,12 @@ Widget _wrap(
   double width = 400,
   double height = 800,
   double textScale = 1.0,
+  Locale locale = const Locale('vi'),
 }) {
   return MaterialApp(
+    locale: locale,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
     home: MediaQuery(
       data: MediaQueryData(
         size: Size(width, height),
@@ -2123,6 +2134,721 @@ void main() {
           find.text('Hạn mang hàng ra bến: $expectedDeadlineText'),
           findsOneWidget,
         );
+      },
+    );
+
+    testWidgets(
+      '26. [P1-24] Timeline tra cứu vận đơn dịch trạng thái sang l10n thay vì mã rawStatus',
+      (tester) async {
+        final fakeRepo = FakeShipmentRepository();
+        final cubit = ShipmentFlowCubit(
+          repository: fakeRepo,
+          account: _testBank,
+          now: () => _testTime,
+        );
+        addTearDown(cubit.close);
+
+        final lookupWithTimeline = ShipmentLookup(
+          waybillCode: 'WAY-TIMELINE',
+          orderCode: 'HMGD-TIMELINE',
+          rawStatus: 'DANG_VAN_CHUYEN',
+          rawOrderStatus: 'CHO_THANH_TOAN',
+          rawPaymentStatus: 'DANG_XU_LY',
+          amount: 50000,
+          packageCount: 1,
+          paymentMethod: ShipmentPaymentMethod.counter,
+          requiresReconciliation: false,
+          expiresAt: _testTime.add(const Duration(minutes: 10)),
+          serverTime: _testTime,
+          pickupName: 'VP Miền Đông',
+          pickupAddress: '292 Đinh Bộ Lĩnh',
+          dropoffName: 'Bến xe Đà Lạt',
+          dropoffAddress: '01 Tô Hiến Thành',
+          carrier: 'Xe Test 1',
+          origin: 'Hồ Chí Minh',
+          destination: 'Đà Lạt',
+          timeline: [
+            ShipmentTimelineEntry('MOI_TAO', _testTime),
+            ShipmentTimelineEntry(
+              'DA_TIEP_NHAN',
+              _testTime.add(const Duration(hours: 1)),
+            ),
+            ShipmentTimelineEntry(
+              'DANG_VAN_CHUYEN',
+              _testTime.add(const Duration(hours: 2)),
+            ),
+            ShipmentTimelineEntry(
+              'DA_GIAO',
+              _testTime.add(const Duration(hours: 6)),
+            ),
+            ShipmentTimelineEntry(
+              'DA_HUY',
+              _testTime.add(const Duration(hours: 7)),
+            ),
+            ShipmentTimelineEntry(
+              'UNKNOWN_FUTURE',
+              _testTime.add(const Duration(hours: 8)),
+            ),
+          ],
+        );
+
+        // Vietnamese locale
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentLookupView(
+                cubit: cubit,
+                state: ShipmentFlowState(lookup: lookupWithTimeline),
+              ),
+            ),
+            locale: const Locale('vi'),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('MOI_TAO'), findsNothing);
+        expect(find.text('DA_TIEP_NHAN'), findsNothing);
+        expect(find.text('DANG_VAN_CHUYEN'), findsNothing);
+        expect(find.text('DA_GIAO'), findsNothing);
+        expect(find.text('DA_HUY'), findsNothing);
+        expect(find.text('UNKNOWN_FUTURE'), findsNothing);
+        expect(find.text('Mới tạo'), findsOneWidget);
+        expect(find.text('Đã tiếp nhận'), findsOneWidget);
+        expect(find.text('Đang vận chuyển'), findsWidgets);
+        expect(find.text('Đã giao'), findsOneWidget);
+        expect(find.text('Đã hủy'), findsOneWidget);
+        expect(find.text('Chưa xác định'), findsOneWidget);
+
+        // English locale
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentLookupView(
+                cubit: cubit,
+                state: ShipmentFlowState(lookup: lookupWithTimeline),
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Created'), findsOneWidget);
+        expect(find.text('Accepted'), findsOneWidget);
+        expect(find.text('In transit'), findsWidgets);
+        expect(find.text('Delivered'), findsOneWidget);
+        expect(find.text('Cancelled'), findsOneWidget);
+        expect(find.text('Unknown'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      '27. [P1-25] Các view Shipments hiển thị lỗi Cubit/validation bằng tiếng Anh qua localizedClientLabel khi Locale(en)',
+      (tester) async {
+        final fakeRepo = FakeShipmentRepository();
+        final cubit = ShipmentFlowCubit(
+          repository: fakeRepo,
+          account: _testBank,
+          now: () => _testTime,
+        );
+        addTearDown(cubit.close);
+
+        // 1. LookupView error
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentLookupView(
+                cubit: cubit,
+                state: const ShipmentFlowState(
+                  lookupError:
+                      'Không thể xác minh dữ liệu từ máy chủ. Vui lòng kiểm tra kết nối và thử tải lại.',
+                ),
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            'Unable to verify server data. Check your connection and refresh.',
+          ),
+          findsOneWidget,
+        );
+
+        // 2. MyListView error
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentMyListView(
+                cubit: cubit,
+                state: const ShipmentFlowState(
+                  listError:
+                      'Không thể xác minh dữ liệu từ máy chủ. Vui lòng kiểm tra kết nối và thử tải lại.',
+                ),
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            'Unable to verify server data. Check your connection and refresh.',
+          ),
+          findsOneWidget,
+        );
+
+        // 3. DetailView error
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentDetailView(
+                cubit: cubit,
+                state: const ShipmentFlowState(
+                  refreshError:
+                      'Không thể xác minh dữ liệu từ máy chủ. Vui lòng kiểm tra kết nối và thử tải lại.',
+                ),
+                onNewShipment: () {},
+                enablePollingTimer: false,
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            'Unable to verify server data. Check your connection and refresh.',
+          ),
+          findsOneWidget,
+        );
+
+        // 4. UncertainView createError & refreshError
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentUncertainView(
+                cubit: cubit,
+                state: const ShipmentFlowState(
+                  phase: ShipmentCreationPhase.uncertain,
+                  createError:
+                      'Chưa xác minh kết quả tạo đơn. Không tạo lại; hãy tra cứu vận đơn hoặc liên hệ hỗ trợ.',
+                  refreshError:
+                      'Không thể xác minh dữ liệu từ máy chủ. Vui lòng kiểm tra kết nối và thử tải lại.',
+                ),
+                isAuthenticated: true,
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text(
+            'Shipment creation is unconfirmed. Do not create it again; look up the shipment or contact support.',
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.text(
+            'Unable to verify server data. Check your connection and refresh.',
+          ),
+          findsOneWidget,
+        );
+
+        // 5. CreateView searchError, optionsError, fieldErrors, quoteError, createError
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentCreateView(
+                cubit: cubit,
+                state: ShipmentFlowState(
+                  routes: const [
+                    ShipmentRoute(
+                      id: 1,
+                      carrierId: 1,
+                      carrier: 'Xe Test 1',
+                      origin: 'Hồ Chí Minh',
+                      destination: 'Đà Lạt',
+                    ),
+                  ],
+                  selectedRouteId: 1,
+                  options: _fakeOptions(1),
+                  searchError:
+                      'Không thể xác minh dữ liệu từ máy chủ. Vui lòng kiểm tra kết nối và thử tải lại.',
+                  optionsError: 'Tuyến chưa có đủ điểm gửi và nhận.',
+                  quoteError:
+                      'Không thể xác minh dữ liệu từ máy chủ. Vui lòng kiểm tra kết nối và thử tải lại.',
+                  createError:
+                      'Chưa xác minh kết quả tạo đơn. Không tạo lại; hãy tra cứu vận đơn hoặc liên hệ hỗ trợ.',
+                  fieldErrors: const {
+                    'routeId': 'Cần tải cấu hình nhận hàng của đúng tuyến.',
+                    'senderPointId': 'Chọn điểm gửi.',
+                    'receiverPointId': 'Chọn điểm nhận.',
+                    'sender.fullName': 'Nhập họ tên người gửi.',
+                    'items.0.name': 'Nhập tên hàng hóa.',
+                    'quote': 'Cần báo giá lại cho thông tin hiện tại.',
+                  },
+                ),
+                citiesLoader: _fixtureCities,
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('This route does not have enough drop-off and collection points.'),
+          findsOneWidget,
+        );
+        expect(
+          find.text('Load shipping options for the correct route.'),
+          findsOneWidget,
+        );
+        expect(find.text('Select a drop-off point.'), findsOneWidget);
+        expect(find.text('Select a collection point.'), findsOneWidget);
+        expect(find.text("Enter the sender's full name."), findsOneWidget);
+        expect(find.text('Enter the item name.'), findsOneWidget);
+        expect(
+          find.text('Request a new quote for the current details.'),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      '28. [P2-13] Chuẩn hóa dấu phẩy thập phân tiếng Việt cho khối lượng và kích thước trước khi báo cước',
+      (tester) async {
+        _setPhoneViewport(tester);
+        final fakeRepo = FakeShipmentRepository();
+        final cubit = ShipmentFlowCubit(
+          repository: fakeRepo,
+          account: _testBank,
+          now: () => _testTime,
+        );
+        addTearDown(cubit.close);
+
+        await tester.pumpWidget(
+          _wrap(_host(repository: fakeRepo, cubit: cubit)),
+        );
+        await tester.pumpAndSettle();
+
+        await _selectCitiesAndSearch(tester);
+        await tester.ensureVisible(find.text('Xe Test 1'));
+        await tester.tap(find.text('Xe Test 1'));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.text('Chọn văn phòng/bến gửi hàng'));
+        await tester.tap(
+          find.text('Chọn văn phòng/bến gửi hàng'),
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.textContaining('VP Miền Đông').last,
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.text('Chọn văn phòng/bến nhận hàng'));
+        await tester.tap(
+          find.text('Chọn văn phòng/bến nhận hàng'),
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.textContaining('Bến xe Đà Lạt').last,
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+
+        await tester.enterText(
+          find.widgetWithText(TextField, 'Nhập đầy đủ họ tên'),
+          'Nguyễn Văn Gửi',
+        );
+        await tester.enterText(
+          find.widgetWithText(TextField, 'VD: 0901234567'),
+          '0901234567',
+        );
+        await tester.enterText(
+          find.widgetWithText(TextField, 'Nhập đầy đủ họ tên người nhận'),
+          'Trần Thị Nhận',
+        );
+        await tester.enterText(
+          find.widgetWithText(TextField, 'VD: 0907654321'),
+          '0907654321',
+        );
+
+        await tester.enterText(
+          find.widgetWithText(TextField, 'VD: Thùng trái cây, Tài liệu...'),
+          'Hàng dễ vỡ',
+        );
+        await tester.ensureVisible(find.text('Chọn loại hàng'));
+        tester.testTextInput.hide();
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.ancestor(
+            of: find.text('Chọn loại hàng'),
+            matching: find.byWidgetPredicate(
+              (w) => w is DropdownButtonFormField<int>,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.text('Tài liệu / Bưu phẩm').last,
+          warnIfMissed: false,
+        );
+        await tester.pumpAndSettle();
+
+        // Enter comma decimal values
+        await tester.enterText(
+          find.byKey(const ValueKey('shipment_item_0_weight')),
+          ' 2,5 ',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('shipment_item_0_length')),
+          '30,5',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('shipment_item_0_width')),
+          '20,25',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('shipment_item_0_height')),
+          '10,75',
+        );
+
+        await tester.ensureVisible(find.text('Báo cước'));
+        await tester.tap(find.text('Báo cước'));
+        await tester.pumpAndSettle();
+
+        expect(fakeRepo.lastQuotedDraft, isNotNull);
+        final quotedItem = fakeRepo.lastQuotedDraft!.items.single;
+        expect(quotedItem.weight, 2.5);
+        expect(quotedItem.length, 30.5);
+        expect(quotedItem.width, 20.25);
+        expect(quotedItem.height, 10.75);
+
+        // Invalid dimension string with multiple separators triggers dimensions error
+        final lengthField = find.byKey(const ValueKey('shipment_item_0_length'));
+        await tester.ensureVisible(lengthField);
+        await tester.enterText(lengthField, '1,2,3');
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Báo cước'));
+        await tester.tap(find.text('Báo cước'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('Nhập đủ ba kích thước dương hoặc để trống cả ba.'),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      '29. [P2-14] Không còn chuỗi hardcode tiếng Việt trong pagination MyList, Create hints/Height, Lookup hint & Detail CCCD khi Locale(en)',
+      (tester) async {
+        final fakeRepo = FakeShipmentRepository();
+        final cubit = ShipmentFlowCubit(
+          repository: fakeRepo,
+          account: _testBank,
+          now: () => _testTime,
+        );
+        addTearDown(cubit.close);
+
+        // 1. MyListView pagination EN & VI
+        final paged = ShipmentPage(
+          records: [
+            ShipmentListEntry.fromJson({
+              'shipmentId': 100,
+              'waybillCode': 'WAY-100',
+              'orderCode': 'HMGD-100',
+              'status': 'MOI_TAO',
+              'paymentStatus': 'CHO_THANH_TOAN',
+              'totalFee': 50000,
+              'itemsCount': 1,
+              'sender': {
+                'fullName': 'Nguyễn Văn Gửi',
+                'phoneNumber': '0901234567',
+              },
+              'receiver': {
+                'fullName': 'Trần Thị Nhận',
+                'phoneNumber': '0907654321',
+              },
+              'trip': {'route': 'HCM - Đà Lạt', 'busCompany': 'Xe Test 1'},
+              'sentAt': _testTime.toIso8601String(),
+            }),
+          ],
+          page: 1,
+          pageSize: 10,
+          totalItems: 12,
+          totalPages: 2,
+        );
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentMyListView(
+                cubit: cubit,
+                state: ShipmentFlowState(myShipments: paged),
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Page 1 / 2'), findsOneWidget);
+        expect(find.byTooltip('Next page'), findsOneWidget);
+        expect(find.byTooltip('Previous page'), findsOneWidget);
+        expect(find.textContaining('Trang '), findsNothing);
+        expect(find.byTooltip('Trang sau'), findsNothing);
+
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentMyListView(
+                cubit: cubit,
+                state: ShipmentFlowState(myShipments: paged),
+              ),
+            ),
+            locale: const Locale('vi'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Trang 1 / 2'), findsOneWidget);
+        expect(find.byTooltip('Trang sau'), findsOneWidget);
+
+        // 2. CreateView EN hints ('Height', 'E.g. 5', phone/email hints)
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentCreateView(
+                cubit: cubit,
+                state: ShipmentFlowState(
+                  routes: fakeRepo.routesToReturn,
+                  selectedRouteId: 1,
+                  options: _fakeOptions(1),
+                ),
+                citiesLoader: _fixtureCities,
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Height'), findsOneWidget);
+        expect(find.text('Cao'), findsNothing);
+        expect(find.text('E.g. 5'), findsOneWidget);
+        expect(find.text('E.g. 0901234567'), findsOneWidget);
+        expect(find.text('E.g. 0907654321'), findsOneWidget);
+        expect(find.text('E.g. email@example.com'), findsOneWidget);
+
+        // 3. LookupView EN hint
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentLookupView(
+                cubit: cubit,
+                state: const ShipmentFlowState(),
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('E.g. WAY-123456'), findsOneWidget);
+
+        // 4. DetailView receiver CCCD label EN & VI
+        final baseRecord = _fakeRecord();
+        final recordWithCccd = ShipmentRecord(
+          trip: baseRecord.trip,
+          pickup: baseRecord.pickup,
+          dropoff: baseRecord.dropoff,
+          items: baseRecord.items,
+          timeline: baseRecord.timeline,
+          sentAt: baseRecord.sentAt,
+          receiverCccd: '079099001234',
+          identity: baseRecord.identity,
+          paymentId: baseRecord.paymentId,
+          tripId: baseRecord.tripId,
+          senderPointId: baseRecord.senderPointId,
+          receiverPointId: baseRecord.receiverPointId,
+          totalFee: baseRecord.totalFee,
+          baseFee: baseRecord.baseFee,
+          serviceFee: baseRecord.serviceFee,
+          discount: baseRecord.discount,
+          senderName: baseRecord.senderName,
+          senderPhone: baseRecord.senderPhone,
+          receiverName: baseRecord.receiverName,
+          receiverPhone: baseRecord.receiverPhone,
+          rawStatus: baseRecord.rawStatus,
+          rawPaymentStatus: baseRecord.rawPaymentStatus,
+          paymentMethod: baseRecord.paymentMethod,
+          payer: baseRecord.payer,
+          expiresAt: baseRecord.expiresAt,
+        );
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentDetailView(
+                cubit: cubit,
+                state: ShipmentFlowState(
+                  phase: ShipmentCreationPhase.created,
+                  record: recordWithCccd,
+                ),
+                onNewShipment: () {},
+                enablePollingTimer: false,
+              ),
+            ),
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('ID: 079099001234'), findsOneWidget);
+        expect(find.text('CCCD: 079099001234'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      '30. [P2-15] 3 ô kích thước Dài-Rộng-Cao xếp dọc và không overflow trên 320dp @ 2.0x text scale',
+      (tester) async {
+        final fakeRepo = FakeShipmentRepository();
+        final cubit = ShipmentFlowCubit(
+          repository: fakeRepo,
+          account: _testBank,
+          now: () => _testTime,
+        );
+        addTearDown(cubit.close);
+
+        final loadedState = ShipmentFlowState(
+          routes: fakeRepo.routesToReturn,
+          selectedRouteId: 1,
+          options: _fakeOptions(1),
+          quote: ShipmentQuote.fromJson({
+            'baseFee': 50000,
+            'serviceFee': 0,
+            'totalFee': 50000,
+            'rates': [
+              {
+                'categoryId': 1,
+                'rateId': 7,
+                'fee': 50000,
+                'billableWeight': 2,
+              },
+            ],
+          }),
+        );
+
+        // Normal 400x800 @ 1.0x -> Length, Width, Height aligned horizontally in Row
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentCreateView(
+                cubit: cubit,
+                state: loadedState,
+                citiesLoader: _fixtureCities,
+              ),
+            ),
+            width: 400,
+            height: 800,
+            textScale: 1.0,
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        final lPosRow = tester.getTopLeft(
+          find.byKey(const ValueKey('shipment_item_0_length')),
+        );
+        final wPosRow = tester.getTopLeft(
+          find.byKey(const ValueKey('shipment_item_0_width')),
+        );
+        final hPosRow = tester.getTopLeft(
+          find.byKey(const ValueKey('shipment_item_0_height')),
+        );
+        expect((lPosRow.dy - wPosRow.dy).abs(), lessThan(1.0));
+        expect((wPosRow.dy - hPosRow.dy).abs(), lessThan(1.0));
+        expect(wPosRow.dx, greaterThan(lPosRow.dx));
+        expect(hPosRow.dx, greaterThan(wPosRow.dx));
+
+        // Compact 320x700 @ 2.0x -> stacks vertically without RenderFlex overflow
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentCreateView(
+                cubit: cubit,
+                state: loadedState,
+                citiesLoader: _fixtureCities,
+              ),
+            ),
+            width: 320,
+            height: 700,
+            textScale: 2.0,
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        final lPosCol = tester.getTopLeft(
+          find.byKey(const ValueKey('shipment_item_0_length')),
+        );
+        final wPosCol = tester.getTopLeft(
+          find.byKey(const ValueKey('shipment_item_0_width')),
+        );
+        final hPosCol = tester.getTopLeft(
+          find.byKey(const ValueKey('shipment_item_0_height')),
+        );
+        expect(wPosCol.dy, greaterThan(lPosCol.dy));
+        expect(hPosCol.dy, greaterThan(wPosCol.dy));
+
+        // MyListView with pagination and card at 320x700 @ 2.0x -> no overflow
+        final paged = ShipmentPage(
+          records: [
+            ShipmentListEntry.fromJson({
+              'shipmentId': 100,
+              'waybillCode': 'WAY-100-VERY-LONG-CODE',
+              'orderCode': 'HMGD-100',
+              'status': 'DANG_VAN_CHUYEN',
+              'paymentStatus': 'CHO_THANH_TOAN',
+              'totalFee': 1500000,
+              'itemsCount': 3,
+              'sender': {
+                'fullName': 'Nguyễn Văn Gửi',
+                'phoneNumber': '0901234567',
+              },
+              'receiver': {
+                'fullName': 'Trần Thị Nhận Tên Rất Dài',
+                'phoneNumber': '0907654321',
+              },
+              'trip': {'route': 'HCM - Đà Lạt', 'busCompany': 'Xe Test 1'},
+              'sentAt': _testTime.toIso8601String(),
+            }),
+          ],
+          page: 1,
+          pageSize: 10,
+          totalItems: 30,
+          totalPages: 3,
+        );
+        await tester.pumpWidget(
+          _wrap(
+            Scaffold(
+              body: ShipmentMyListView(
+                cubit: cubit,
+                state: ShipmentFlowState(myShipments: paged),
+              ),
+            ),
+            width: 320,
+            height: 700,
+            textScale: 2.0,
+            locale: const Locale('en'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
       },
     );
   });

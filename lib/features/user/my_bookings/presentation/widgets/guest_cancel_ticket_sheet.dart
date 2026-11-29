@@ -1,7 +1,10 @@
 import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:vexgo_app/app/routes.dart';
 import 'package:vexgo_app/core/constants/app_dimensions.dart';
 import 'package:vexgo_app/core/design/discovery_theme.dart';
 import 'package:vexgo_app/core/network/token_storage.dart';
@@ -9,6 +12,7 @@ import 'package:vexgo_app/data/models/ticket_model.dart';
 import '../../bloc/cancellation_policy.dart';
 import 'package:vexgo_app/core/utils/currency_formatter.dart';
 import '../../bloc/ticket_read_cubit.dart';
+import 'ticket_cargo_section.dart';
 
 class GuestCancelTicketSheet extends StatefulWidget {
   final TicketReadCubit reader;
@@ -36,7 +40,57 @@ class GuestCancelTicketSheet extends StatefulWidget {
 class _GuestCancelTicketSheetState extends State<GuestCancelTicketSheet> {
   bool _agreed = false;
   TicketModel? _agreedTicket;
-  final _reason = TextEditingController(text: 'Thay đổi kế hoạch cá nhân');
+  final _reason = TextEditingController();
+  bool _reasonInitialized = false;
+  final Set<int> _selectedCargoItemIds = <int>{};
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_reasonInitialized) {
+      _reasonInitialized = true;
+      _reason.text = context.l10n.uiChangeOfPlans;
+    }
+  }
+
+  void _closeIfCurrent() {
+    if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+      Navigator.of(context).pop();
+    }
+  }
+
+  void _navigateToSupport() {
+    final router = GoRouter.maybeOf(context);
+    _closeIfCurrent();
+    router?.push(AppRoutes.supportChat);
+  }
+
+  Future<void> _navigateToShipmentLookup(String? waybillCode) async {
+    final router = GoRouter.maybeOf(context);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final copiedText = context.l10n.uiShipmentCodeCopied;
+    final trimmed = waybillCode?.trim();
+    if (trimmed != null && trimmed.isNotEmpty) {
+      await Clipboard.setData(ClipboardData(text: trimmed));
+      messenger?.showSnackBar(
+        SnackBar(
+          content: Text(copiedText),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+    }
+    if (!mounted) return;
+    _closeIfCurrent();
+    router?.go(AppRoutes.shipments);
+  }
+
+  void _toggleCargoItem(int id) {
+    setState(() {
+      if (!_selectedCargoItemIds.remove(id)) {
+        _selectedCargoItemIds.add(id);
+      }
+    });
+  }
 
   @override
   void dispose() {
@@ -307,6 +361,46 @@ class _GuestCancelTicketSheetState extends State<GuestCancelTicketSheet> {
                           ),
                         ),
                       ),
+                      if (ticket.isBlockedByActiveShipment) ...[
+                        const SizedBox(height: AppDimensions.md),
+                        if (ticket.hasAttachedCargo)
+                          TicketCargoSection(
+                            ticket: ticket,
+                            interactive: false,
+                            onOpenShipmentLookup: () =>
+                                _navigateToShipmentLookup(
+                                  ticket.cargoWaybillCode,
+                                ),
+                            onOpenSupport: _navigateToSupport,
+                          )
+                        else
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              OutlinedButton.icon(
+                                key: const Key('cargo-lookup-shipment-button'),
+                                onPressed: () => _navigateToShipmentLookup(
+                                  ticket.cargoWaybillCode,
+                                ),
+                                icon: const Icon(
+                                  Icons.local_shipping_outlined,
+                                  size: 16,
+                                ),
+                                label: Text(context.l10n.uiLookUpShipment),
+                              ),
+                              OutlinedButton.icon(
+                                key: const Key('cargo-contact-support-button'),
+                                onPressed: _navigateToSupport,
+                                icon: const Icon(
+                                  Icons.support_agent_rounded,
+                                  size: 16,
+                                ),
+                                label: Text(context.l10n.uiContactSupport),
+                              ),
+                            ],
+                          ),
+                      ],
                     ],
 
                     if (canCancel) ...[
@@ -322,7 +416,7 @@ class _GuestCancelTicketSheetState extends State<GuestCancelTicketSheet> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Phí hủy (${(quote.cancelFeeRate * 100).round()}%): '
+                              '${context.l10n.uiCancellationFee942acf((quote.cancelFeeRate * 100).round())}'
                               '${CurrencyFormatter.format(quote.cancelFee)}',
                               style: DiscoveryTextStyles.bodyMedium.copyWith(
                                 color: DiscoveryColors.error,
@@ -358,6 +452,19 @@ class _GuestCancelTicketSheetState extends State<GuestCancelTicketSheet> {
                           ],
                         ),
                       ),
+
+                      if (ticket.hasAttachedCargo) ...[
+                        const SizedBox(height: AppDimensions.base),
+                        TicketCargoSection(
+                          ticket: ticket,
+                          interactive: true,
+                          willCancelAllTickets: computeWillCancelAllTickets(
+                            ticket,
+                          ),
+                          selectedCargoItemIds: _selectedCargoItemIds,
+                          onToggleCargoItem: busy ? null : _toggleCargoItem,
+                        ),
+                      ],
 
                       const SizedBox(height: AppDimensions.base),
 
@@ -398,10 +505,25 @@ class _GuestCancelTicketSheetState extends State<GuestCancelTicketSheet> {
                             ? null
                             : () async {
                                 if (!current()) return;
+                                final willCancelAll =
+                                    computeWillCancelAllTickets(ticket);
+                                final validSelectedCargoIds =
+                                    (!willCancelAll && ticket.isCargoNew)
+                                    ? _selectedCargoItemIds
+                                          .where(
+                                            (id) => ticket.cargoItems.any(
+                                              (item) => item.id == id,
+                                            ),
+                                          )
+                                          .toList()
+                                    : const <int>[];
                                 setState(() => _agreed = false);
                                 await widget.reader.cancelTicket(
                                   quotedTicket: ticket,
                                   reason: _reason.text.trim(),
+                                  cargoItemIds: validSelectedCargoIds.isEmpty
+                                      ? null
+                                      : validSelectedCargoIds,
                                 );
                                 final result = widget.reader.state;
                                 if (context.mounted &&

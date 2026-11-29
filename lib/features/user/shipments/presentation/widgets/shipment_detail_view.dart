@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'shipment_cancellation_section.dart';
 import 'dart:async';
@@ -141,7 +142,10 @@ class _ShipmentDetailViewState extends State<ShipmentDetailView>
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  widget.state.refreshError ??
+                  localizedClientValidation(
+                        context,
+                        widget.state.refreshError,
+                      ) ??
                       context.l10n.uiShipmentDetailsNotFound,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
@@ -536,7 +540,9 @@ class _ShipmentDetailViewState extends State<ShipmentDetailView>
                           if (record.receiverCccd != null &&
                               record.receiverCccd!.isNotEmpty)
                             Text(
-                              'CCCD: ${record.receiverCccd}',
+                              context.l10n.uiNationalIdWithValue(
+                                record.receiverCccd!,
+                              ),
                               style: const TextStyle(
                                 fontFamily: AppTypography.fontFamily,
                                 fontSize: 12,
@@ -832,7 +838,9 @@ class _ShipmentDetailViewState extends State<ShipmentDetailView>
               type: ButtonType.outline,
             ),
             if (widget.state.refreshError != null)
-              Text(widget.state.refreshError!),
+              Text(
+                localizedClientLabel(context, widget.state.refreshError!),
+              ),
           ],
           const SizedBox(height: 20),
 

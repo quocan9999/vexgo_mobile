@@ -5133,4 +5133,345 @@ class AppLocalizationsVi extends AppLocalizations {
   String uiDurationMinutes(int minutes) {
     return '$minutes phút';
   }
+
+  @override
+  String get uiCheckPendingRequestResult => 'Kiểm tra kết quả';
+
+  @override
+  String get uiRequestStillProcessingTryAgainLater =>
+      'Yêu cầu vẫn đang được xử lý. Bạn có thể kiểm tra lại sau giây lát.';
+
+  @override
+  String get uiPreviousRequestDidNotCompleteRetry =>
+      'Yêu cầu trước chưa hoàn tất. Bạn có thể gửi lại câu hỏi.';
+
+  @override
+  String get uiRoundTripSuggestions => 'Gợi ý chuyến xe khứ hồi';
+
+  @override
+  String get uiSelectConversationToTransferAiSummary =>
+      'Chọn hoặc mở hội thoại với nhà xe để chuyển tiếp nội dung từ Trợ lý AI.';
+
+  @override
+  String get uiOpenedSupportChatWithoutAiSummary =>
+      'Đã mở chat với nhà xe nhưng chưa chuyển được tóm tắt từ Trợ lý AI.';
+
+  @override
+  String get uiUnableToLoadOutboundTripsTryAgain =>
+      'Không tải được chuyến đi. Vui lòng thử lại.';
+
+  @override
+  String get uiUnableToLoadReturnTripsTryAgain =>
+      'Không tải được chuyến về. Vui lòng thử lại.';
+
+  @override
+  String get uiOutboundLegNotReadyOrHoldExpired =>
+      'Chặng đi chưa sẵn sàng hoặc giữ chỗ đã hết hạn. Đơn đã tạo được giữ nguyên.';
+
+  @override
+  String get uiReturnLegNotReadyOrHoldExpired =>
+      'Chặng về chưa sẵn sàng hoặc giữ chỗ đã hết hạn. Đơn đã tạo được giữ nguyên.';
+
+  @override
+  String get uiOutboundLegUnverifiedExistingBookingKept =>
+      'Chưa xác minh được chặng đi. Đơn đã có được giữ nguyên.';
+
+  @override
+  String get uiReturnLegUnverifiedExistingBookingKept =>
+      'Chưa xác minh được chặng về. Đơn đã có được giữ nguyên.';
+
+  @override
+  String get uiLuggageStatusChangedRefreshAndConfirm =>
+      'Trạng thái hành lý đã thay đổi. Vui lòng tải lại thông tin và xác nhận.';
+
+  @override
+  String get uiReviewDeleted => 'Đã xóa đánh giá.';
+
+  @override
+  String get uiReviewEditingPeriodExpired =>
+      'Đã hết thời hạn chỉnh sửa đánh giá.';
+
+  @override
+  String get uiReviewUpdated => 'Đã cập nhật đánh giá.';
+
+  @override
+  String get uiReviewChangesUnconfirmedRefreshBeforeRetrying =>
+      'Chưa xác nhận được thay đổi. Hãy tải lại đánh giá trước khi thử lại.';
+
+  @override
+  String get uiTicketToReviewNotFound => 'Không tìm thấy vé để đánh giá.';
+
+  @override
+  String get uiYouHaveAlreadyReviewedThisTrip =>
+      'Bạn đã đánh giá chuyến đi này rồi.';
+
+  @override
+  String get uiDemoReviewRecordedLocally =>
+      '[Demo] Đánh giá đã được ghi nhận cục bộ (chế độ thử nghiệm).';
+
+  @override
+  String get uiUnableToIdentifyValidTripToSubmitReview =>
+      'Không thể xác định mã chuyến đi hợp lệ để gửi đánh giá.';
+
+  @override
+  String get uiReviewSubmitted => 'Đã gửi đánh giá.';
+
+  @override
+  String get uiReviewSubmissionUnconfirmedRefreshBeforeResubmitting =>
+      'Chưa xác nhận được đánh giá. Hãy tải lại trước khi gửi lại.';
+
+  @override
+  String get uiTicketStatusChangedRefreshDetails =>
+      'Trạng thái vé đã thay đổi. Vui lòng cập nhật thông tin vé.';
+
+  @override
+  String get uiReturnedTicketDetailsIncomplete =>
+      'Thông tin vé trả về không đầy đủ.';
+
+  @override
+  String get uiTicketStatusUnsupportedContactOperator =>
+      'Trạng thái vé chưa được hỗ trợ. Vui lòng liên hệ nhà xe.';
+
+  @override
+  String get uiTicketCancellationStatusNotSynced =>
+      'Trạng thái hủy vé chưa được đồng bộ.';
+
+  @override
+  String get uiTicketCancellationResponseMismatch =>
+      'Phản hồi hủy vé không khớp.';
+
+  @override
+  String get uiCancellationRequestUnconfirmedCheckStatusAndFee =>
+      'Chưa xác nhận được yêu cầu hủy. Hãy kiểm tra trạng thái vé và mức phí mới trước khi thử lại.';
+
+  @override
+  String get uiAttachedLuggagePackageCancelledSuffix =>
+      'Gói hành lý gửi kèm đã được hủy.';
+
+  @override
+  String get uiAccompanyingLuggageCancelled =>
+      'Gói hành lý đi kèm của đơn này đã được hủy.';
+
+  @override
+  String get uiLastActiveTicketCargoAutoCancelWarning =>
+      'Đây là vé còn hiệu lực cuối cùng của đơn. Khi xác nhận hủy vé, toàn bộ gói hành lý đi kèm (Mới tạo) sẽ tự động bị hủy (Đã hủy) cùng với vé.';
+
+  @override
+  String get uiOtherActiveTicketsSelectCargoItemsHint =>
+      'Đơn vẫn còn vé hiệu lực khác. Bạn có thể chọn các kiện hành lý muốn hủy kèm lượt này (hoặc bỏ trống để giữ nguyên hành lý):';
+
+  @override
+  String get uiCargoItemSelectionUnavailable =>
+      'Chưa thể chọn hủy lẻ từng kiện hành lý cho đơn này. Vui lòng liên hệ hỗ trợ nếu cần điều chỉnh.';
+
+  @override
+  String get uiCargoBeyondNewCannotCancelOnline =>
+      'Gói hành lý đi kèm đã qua trạng thái Mới tạo nên không thể hủy trực tuyến.';
+
+  @override
+  String get uiAttachedLuggageFeeLabel => 'Cước hành lý đi kèm:';
+
+  @override
+  String get uiWillCancelWithTicket => 'Sẽ hủy kèm vé';
+
+  @override
+  String uiUnableToLoadTicketsWithReason(Object p0) {
+    return 'Không thể tải danh sách vé: $p0';
+  }
+
+  @override
+  String uiBookingSuccessfulTicketCodeSaved(Object p0) {
+    return 'Đặt vé thành công! Mã vé $p0 đã được lưu.';
+  }
+
+  @override
+  String uiSelectedLuggageItemsCancelledSuffix(Object p0) {
+    return 'Đã hủy $p0 kiện hành lý đã chọn.';
+  }
+
+  @override
+  String uiTicketCancelledSuccessWithRefund(Object p0, Object p1, Object p2) {
+    return 'Hủy vé $p0 thành công. Số tiền dự kiến hoàn: $p1 đ. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.$p2';
+  }
+
+  @override
+  String uiTicketCancelledSuccess(Object p0, Object p1) {
+    return 'Hủy vé $p0 thành công. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.$p1';
+  }
+
+  @override
+  String uiDemoTicketCancelledSuccessWithRefund(Object p0, Object p1) {
+    return 'Hủy vé $p0 thành công. Số tiền dự kiến hoàn: $p1 đ. Vui lòng liên hệ hỗ trợ để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.';
+  }
+
+  @override
+  String uiDemoTicketCancellationSubmitted(Object p0) {
+    return 'Yêu cầu hủy vé $p0 đã được tiếp nhận. Vui lòng liên hệ hỗ trợ để yêu cầu hoàn tiền sau khi vé được xác nhận hủy; hệ thống không hoàn tiền online.';
+  }
+
+  @override
+  String uiUnableToCancelTicketWithReason(Object p0) {
+    return 'Không thể hủy vé: $p0';
+  }
+
+  @override
+  String uiThankYouForReviewingOperatorTrip(Object p0) {
+    return 'Cảm ơn bạn đã gửi đánh giá cho chuyến đi của nhà xe $p0!';
+  }
+
+  @override
+  String uiUnableToLoadTicketDetailsCheckCodePhone(Object p0) {
+    return 'Không thể tải thông tin vé. Vui lòng kiểm tra mã vé, số điện thoại và thử lại. ($p0)';
+  }
+
+  @override
+  String uiGuestTicketCancellationConfirmed(Object p0) {
+    return 'Yêu cầu hủy vé đã được xác nhận. Vui lòng liên hệ hỗ trợ và cung cấp mã vé để yêu cầu hoàn tiền; hệ thống không hoàn tiền online.$p0';
+  }
+
+  @override
+  String uiSelectedCargoItemsCountToCancel(Object p0) {
+    return 'Đã chọn hủy $p0 kiện hành lý cùng với vé.';
+  }
+
+  @override
+  String get uiShipmentInvalidDetails => 'Thông tin gửi hàng chưa hợp lệ.';
+
+  @override
+  String get uiEnterShipmentItemName => 'Nhập tên hàng hóa.';
+
+  @override
+  String get uiSelectShipmentItemCategory => 'Chọn loại hàng hóa.';
+
+  @override
+  String get uiShipmentQuantityMustBePositive =>
+      'Số lượng phải là số nguyên dương.';
+
+  @override
+  String get uiShipmentItemWeightMin => 'Khối lượng mỗi kiện phải từ 0,1 kg.';
+
+  @override
+  String get uiShipmentItemDimensionsRule =>
+      'Nhập đủ ba kích thước dương hoặc để trống cả ba.';
+
+  @override
+  String get uiSelectShipmentRouteAndOperator => 'Chọn tuyến và nhà xe.';
+
+  @override
+  String get uiShipmentSendDateFormat => 'Ngày gửi phải theo DD-MM-YYYY.';
+
+  @override
+  String get uiSelectShipmentSenderPoint => 'Chọn điểm gửi.';
+
+  @override
+  String get uiSelectShipmentReceiverPoint => 'Chọn điểm nhận.';
+
+  @override
+  String get uiEnterShipmentSenderName => 'Nhập họ tên người gửi.';
+
+  @override
+  String get uiEnterShipmentReceiverName => 'Nhập họ tên người nhận.';
+
+  @override
+  String get uiInvalidEmailAddress => 'Email không hợp lệ.';
+
+  @override
+  String get uiReceiverCccdDigitsRule => 'CCCD/CMND gồm 9 hoặc 12 chữ số.';
+
+  @override
+  String get uiAddAtLeastOneShipmentItem => 'Thêm ít nhất một kiện hàng.';
+
+  @override
+  String get uiStandaloneShipmentCounterOnly =>
+      'Gửi hàng độc lập chỉ thanh toán tại bến.';
+
+  @override
+  String get uiShipmentCreationUnconfirmedShort =>
+      'Chưa xác minh kết quả tạo đơn; không gửi lại yêu cầu.';
+
+  @override
+  String get uiShipmentCancellationUnconfirmedShort =>
+      'Chưa xác nhận kết quả hủy đơn gửi hàng.';
+
+  @override
+  String get uiSelectShipmentItemsToCancel => 'Chọn kiện hàng cần hủy';
+
+  @override
+  String get uiPartialOrFullShipmentCancelHint =>
+      'Chọn một số kiện để hủy lẻ, hoặc chọn tất cả để hủy toàn bộ đơn.';
+
+  @override
+  String get uiSelectAtLeastOneItemToCancel =>
+      'Chọn ít nhất một kiện hàng để hủy.';
+
+  @override
+  String get uiWillCancelEntireShipment => 'Sẽ hủy toàn bộ vận đơn.';
+
+  @override
+  String uiPartialCancelSelectedSummary(Object p0, Object p1) {
+    return 'Hủy $p0 kiện đã chọn; giữ lại $p1 kiện và tính lại cước.';
+  }
+
+  @override
+  String uiPartialShipmentCancelledSummary(Object p0, Object p1, Object p2) {
+    return 'Đã hủy $p0 kiện hàng. Còn lại $p1 kiện — Tổng cước mới: $p2.';
+  }
+
+  @override
+  String get uiInvalidShipmentCancelSelection =>
+      'Danh sách kiện hàng cần hủy không hợp lệ.';
+
+  @override
+  String get uiHeight => 'Cao';
+
+  @override
+  String get uiNextPage => 'Trang sau';
+
+  @override
+  String uiPageOfTotal(Object p0, Object p1) {
+    return 'Trang $p0 / $p1';
+  }
+
+  @override
+  String get uiExampleSenderPhone => 'VD: 0901234567';
+
+  @override
+  String get uiExampleReceiverPhone => 'VD: 0907654321';
+
+  @override
+  String get uiExampleEmail => 'VD: email@example.com';
+
+  @override
+  String get uiExampleWeight5 => 'VD: 5';
+
+  @override
+  String get uiExampleWaybillCode => 'VD: WAY-123456';
+
+  @override
+  String uiNationalIdWithValue(Object p0) {
+    return 'CCCD: $p0';
+  }
+
+  @override
+  String get uiCancellationUnavailableWithin2Hours30Minutes =>
+      'Không thể hủy vé vì chuyến xe khởi hành trong vòng dưới 2 giờ 30 phút (theo quy định tối thiểu nhà xe)! Vui lòng liên hệ tổng đài để được trợ giúp.';
+
+  @override
+  String uiRatingOutOf5Stars(Object p0) {
+    return '$p0/5 sao';
+  }
+
+  @override
+  String get uiSingleStar => '1 sao';
+
+  @override
+  String uiMultipleStars(Object p0) {
+    return '$p0 sao';
+  }
+
+  @override
+  String get uiHeightCm => 'Cao (cm)';
+
+  @override
+  String get uiSelectPickUpPoint => 'Chọn điểm đón';
 }

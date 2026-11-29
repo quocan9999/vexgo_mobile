@@ -51,6 +51,8 @@ class CancelTicketEvent extends MyTicketsEvent {
   final String reason;
   final int refundAmount;
   final TicketModel? quotedTicket;
+  final List<String>? ticketCodes;
+  final List<int>? cargoItemIds;
   final int? sessionGeneration;
   final int? tokenSessionVersion;
 
@@ -59,6 +61,8 @@ class CancelTicketEvent extends MyTicketsEvent {
     required this.reason,
     required this.refundAmount,
     this.quotedTicket,
+    this.ticketCodes,
+    this.cargoItemIds,
     this.sessionGeneration,
     this.tokenSessionVersion,
   });
@@ -69,6 +73,8 @@ class CancelTicketEvent extends MyTicketsEvent {
     reason,
     refundAmount,
     quotedTicket,
+    ticketCodes,
+    cargoItemIds,
     sessionGeneration,
     tokenSessionVersion,
   ];

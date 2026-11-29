@@ -1,3 +1,4 @@
+import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/data/models/cargo_settlement.dart';
 import 'package:flutter/material.dart';
@@ -111,7 +112,7 @@ class Step5TripSummary extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          state.quoteError!,
+                          localizedClientLabel(context, state.quoteError!),
                           style: DiscoveryTextStyles.bodySmall.copyWith(
                             color: DiscoveryColors.error,
                             fontWeight: FontWeight.w600,

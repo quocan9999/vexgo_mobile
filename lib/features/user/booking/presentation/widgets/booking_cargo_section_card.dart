@@ -618,7 +618,7 @@ class _BookingCargoSectionCardState extends State<BookingCargoSectionCard> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  message,
+                  localizedClientLabel(context, message),
                   style: const TextStyle(
                     color: DiscoveryColors.neutral900,
                     fontSize: 13,
@@ -741,7 +741,7 @@ class _BookingCargoSectionCardState extends State<BookingCargoSectionCard> {
             key: Key('cargo-validation-error-$scope'),
             icon: Icons.warning_amber_rounded,
             color: DiscoveryColors.warningDark,
-            text: widget.cargo.validationError!,
+            text: localizedClientLabel(context, widget.cargo.validationError!),
           ),
         ],
       ],
@@ -1289,52 +1289,61 @@ class _BookingCargoSectionCardState extends State<BookingCargoSectionCard> {
             },
           ),
           const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  key: Key('cargo-item-quantity-$scope'),
-                  controller: _quantityCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.uiQuantity,
-                    filled: true,
-                    fillColor: DiscoveryColors.surface,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final textScale = MediaQuery.textScalerOf(context).scale(1);
+              final stack = constraints.maxWidth < 300 || textScale > 1.3;
+              final qtyField = TextField(
+                key: Key('cargo-item-quantity-$scope'),
+                controller: _quantityCtrl,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: context.l10n.uiQuantity,
+                  filled: true,
+                  fillColor: DiscoveryColors.surface,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  onChanged: (_) => setState(() => _editorError = null),
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: TextField(
-                  key: Key('cargo-item-weight-$scope'),
-                  controller: _weightCtrl,
-                  enabled: !isVehicle,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(
-                    labelText: isVehicle
-                        ? context.l10n.uiFixedWeightKg
-                        : context.l10n.uiWeightKg40,
-                    filled: true,
-                    fillColor: DiscoveryColors.surface,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  onChanged: (_) {
-                    setState(() {
-                      _selectedCategoryId = _resolvedCategoryId(options);
-                      _editorError = null;
-                    });
-                  },
+                onChanged: (_) => setState(() => _editorError = null),
+              );
+              final weightField = TextField(
+                key: Key('cargo-item-weight-$scope'),
+                controller: _weightCtrl,
+                enabled: !isVehicle,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
                 ),
-              ),
-            ],
+                decoration: InputDecoration(
+                  labelText: isVehicle
+                      ? context.l10n.uiFixedWeightKg
+                      : context.l10n.uiWeightKg40,
+                  filled: true,
+                  fillColor: DiscoveryColors.surface,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onChanged: (_) {
+                  setState(() {
+                    _selectedCategoryId = _resolvedCategoryId(options);
+                    _editorError = null;
+                  });
+                },
+              );
+              if (stack) {
+                return Column(
+                  children: [qtyField, const SizedBox(height: 8), weightField],
+                );
+              }
+              return Row(
+                children: [
+                  Expanded(child: qtyField),
+                  const SizedBox(width: 10),
+                  Expanded(child: weightField),
+                ],
+              );
+            },
           ),
           if (!isVehicle) ...[
             const SizedBox(height: 10),
@@ -1347,80 +1356,94 @@ class _BookingCargoSectionCardState extends State<BookingCargoSectionCard> {
               ),
             ),
             const SizedBox(height: 6),
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    key: Key('cargo-item-length-$scope'),
-                    controller: _lengthCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: InputDecoration(
-                      labelText: context.l10n.uiLength150,
-                      filled: true,
-                      fillColor: DiscoveryColors.surface,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    onChanged: (_) {
-                      setState(() {
-                        _selectedCategoryId = _resolvedCategoryId(options);
-                        _editorError = null;
-                      });
-                    },
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final textScale = MediaQuery.textScalerOf(context).scale(1);
+                final stack = constraints.maxWidth < 340 || textScale > 1.3;
+                final lField = TextField(
+                  key: Key('cargo-item-length-$scope'),
+                  controller: _lengthCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TextField(
-                    key: Key('cargo-item-width-$scope'),
-                    controller: _widthCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
+                  decoration: InputDecoration(
+                    labelText: context.l10n.uiLength150,
+                    filled: true,
+                    fillColor: DiscoveryColors.surface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    decoration: InputDecoration(
-                      labelText: context.l10n.uiWidth80,
-                      filled: true,
-                      fillColor: DiscoveryColors.surface,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    onChanged: (_) {
-                      setState(() {
-                        _selectedCategoryId = _resolvedCategoryId(options);
-                        _editorError = null;
-                      });
-                    },
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TextField(
-                    key: Key('cargo-item-height-$scope'),
-                    controller: _heightCtrl,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: InputDecoration(
-                      labelText: context.l10n.uiHeight80,
-                      filled: true,
-                      fillColor: DiscoveryColors.surface,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    onChanged: (_) {
-                      setState(() {
-                        _selectedCategoryId = _resolvedCategoryId(options);
-                        _editorError = null;
-                      });
-                    },
+                  onChanged: (_) {
+                    setState(() {
+                      _selectedCategoryId = _resolvedCategoryId(options);
+                      _editorError = null;
+                    });
+                  },
+                );
+                final wField = TextField(
+                  key: Key('cargo-item-width-$scope'),
+                  controller: _widthCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
                   ),
-                ),
-              ],
+                  decoration: InputDecoration(
+                    labelText: context.l10n.uiWidth80,
+                    filled: true,
+                    fillColor: DiscoveryColors.surface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  onChanged: (_) {
+                    setState(() {
+                      _selectedCategoryId = _resolvedCategoryId(options);
+                      _editorError = null;
+                    });
+                  },
+                );
+                final hField = TextField(
+                  key: Key('cargo-item-height-$scope'),
+                  controller: _heightCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.uiHeight80,
+                    filled: true,
+                    fillColor: DiscoveryColors.surface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  onChanged: (_) {
+                    setState(() {
+                      _selectedCategoryId = _resolvedCategoryId(options);
+                      _editorError = null;
+                    });
+                  },
+                );
+                if (stack) {
+                  return Column(
+                    children: [
+                      lField,
+                      const SizedBox(height: 8),
+                      wField,
+                      const SizedBox(height: 8),
+                      hField,
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: lField),
+                    const SizedBox(width: 8),
+                    Expanded(child: wField),
+                    const SizedBox(width: 8),
+                    Expanded(child: hField),
+                  ],
+                );
+              },
             ),
             if (_validateDimensionInputs() != null) ...[
               const SizedBox(height: 4),
@@ -1437,38 +1460,51 @@ class _BookingCargoSectionCardState extends State<BookingCargoSectionCard> {
           ],
           if (isVehicle) ...[
             const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    key: Key('cargo-item-vehicle-model-$scope'),
-                    controller: _vehicleModelCtrl,
-                    decoration: InputDecoration(
-                      labelText: context.l10n.uiVehicleModelType,
-                      filled: true,
-                      fillColor: DiscoveryColors.surface,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final textScale = MediaQuery.textScalerOf(context).scale(1);
+                final stack = constraints.maxWidth < 300 || textScale > 1.3;
+                final modelField = TextField(
+                  key: Key('cargo-item-vehicle-model-$scope'),
+                  controller: _vehicleModelCtrl,
+                  decoration: InputDecoration(
+                    labelText: context.l10n.uiVehicleModelType,
+                    filled: true,
+                    fillColor: DiscoveryColors.surface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: TextField(
-                    key: Key('cargo-item-license-plate-$scope'),
-                    controller: _licensePlateCtrl,
-                    decoration: InputDecoration(
-                      labelText: context.l10n.uiLicencePlate,
-                      filled: true,
-                      fillColor: DiscoveryColors.surface,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                );
+                final plateField = TextField(
+                  key: Key('cargo-item-license-plate-$scope'),
+                  controller: _licensePlateCtrl,
+                  decoration: InputDecoration(
+                    labelText: context.l10n.uiLicencePlate,
+                    filled: true,
+                    fillColor: DiscoveryColors.surface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                ),
-              ],
+                );
+                if (stack) {
+                  return Column(
+                    children: [
+                      modelField,
+                      const SizedBox(height: 8),
+                      plateField,
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: modelField),
+                    const SizedBox(width: 10),
+                    Expanded(child: plateField),
+                  ],
+                );
+              },
             ),
           ],
           const SizedBox(height: 10),

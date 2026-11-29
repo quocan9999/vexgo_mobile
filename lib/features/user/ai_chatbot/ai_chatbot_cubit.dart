@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/localization/locale_controller.dart';
 import '../../../core/network/api_exceptions.dart';
 import '../../../core/network/token_storage.dart';
 import '../../../data/models/ai_chatbot_model.dart';
@@ -18,17 +19,27 @@ class AiChatbotState {
   final List<AiChatExchange> exchanges;
   final List<AiSuggestion> suggestions;
   final String draft;
-  final bool sending, loadingSuggestions, loadingHistory, uncertain;
+  final bool sending,
+      recoveringRequest,
+      loadingSuggestions,
+      loadingHistory,
+      uncertain;
   final String? error, suggestionsError, historyError;
   final AiChatHistory? historySnapshot;
-  // A capability, kept in memory only. Never render/log or pass via route URLs.
+  // Capabilities, kept in memory only. Never render/log or pass via route URLs.
   final String? sessionToken;
+  final String? pendingRequestId;
+  final String? pendingRecoveryKey;
+  final String? pendingRequestQuestion;
+  final String? pendingRequestSessionToken;
+  final int? pendingRequestCompanyId;
   final int? companyId;
   const AiChatbotState({
     this.exchanges = const [],
     this.suggestions = const [],
     this.draft = '',
     this.sending = false,
+    this.recoveringRequest = false,
     this.loadingSuggestions = false,
     this.loadingHistory = false,
     this.uncertain = false,
@@ -37,14 +48,25 @@ class AiChatbotState {
     this.historyError,
     this.historySnapshot,
     this.sessionToken,
+    this.pendingRequestId,
+    this.pendingRecoveryKey,
+    this.pendingRequestQuestion,
+    this.pendingRequestSessionToken,
+    this.pendingRequestCompanyId,
     this.companyId,
   });
   bool get canSend =>
       !sending &&
+      !recoveringRequest &&
       !loadingHistory &&
       !uncertain &&
       draft.trim().isNotEmpty &&
       draft.trim().runes.length <= 2000;
+  bool get canRecoverPendingRequest =>
+      pendingRequestId != null &&
+      !sending &&
+      !recoveringRequest &&
+      !loadingHistory;
   bool get requiresHumanHandoff =>
       exchanges.isNotEmpty && exchanges.last.answer.requiresHumanHandoff;
   String? get handoffReason =>
@@ -55,6 +77,7 @@ class AiChatbotState {
     List<AiSuggestion>? suggestions,
     String? draft,
     bool? sending,
+    bool? recoveringRequest,
     bool? loadingSuggestions,
     bool? loadingHistory,
     bool? uncertain,
@@ -63,6 +86,11 @@ class AiChatbotState {
     Object? historyError = _keep,
     Object? historySnapshot = _keep,
     Object? sessionToken = _keep,
+    Object? pendingRequestId = _keep,
+    Object? pendingRecoveryKey = _keep,
+    Object? pendingRequestQuestion = _keep,
+    Object? pendingRequestSessionToken = _keep,
+    Object? pendingRequestCompanyId = _keep,
   }) => AiChatbotState(
     exchanges: exchanges == null
         ? this.exchanges
@@ -72,6 +100,7 @@ class AiChatbotState {
         : List.unmodifiable(suggestions),
     draft: draft ?? this.draft,
     sending: sending ?? this.sending,
+    recoveringRequest: recoveringRequest ?? this.recoveringRequest,
     loadingSuggestions: loadingSuggestions ?? this.loadingSuggestions,
     loadingHistory: loadingHistory ?? this.loadingHistory,
     uncertain: uncertain ?? this.uncertain,
@@ -88,6 +117,21 @@ class AiChatbotState {
     sessionToken: identical(sessionToken, _keep)
         ? this.sessionToken
         : sessionToken as String?,
+    pendingRequestId: identical(pendingRequestId, _keep)
+        ? this.pendingRequestId
+        : pendingRequestId as String?,
+    pendingRecoveryKey: identical(pendingRecoveryKey, _keep)
+        ? this.pendingRecoveryKey
+        : pendingRecoveryKey as String?,
+    pendingRequestQuestion: identical(pendingRequestQuestion, _keep)
+        ? this.pendingRequestQuestion
+        : pendingRequestQuestion as String?,
+    pendingRequestSessionToken: identical(pendingRequestSessionToken, _keep)
+        ? this.pendingRequestSessionToken
+        : pendingRequestSessionToken as String?,
+    pendingRequestCompanyId: identical(pendingRequestCompanyId, _keep)
+        ? this.pendingRequestCompanyId
+        : pendingRequestCompanyId as int?,
     companyId: companyId,
   );
 }
@@ -95,11 +139,17 @@ class AiChatbotState {
 /// Does not navigate, call an LLM provider, persist a token, or send to CSKH.
 class AiChatbotCubit extends Cubit<AiChatbotState> {
   final AiChatbotRepository repository;
+  final Duration recoveryPollDelay;
+  final int maxRecoveryPolls;
   late final StreamSubscription<void> _changes, _invalidations;
   int _generation = 0;
   bool _closing = false;
-  AiChatbotCubit({required this.repository, int? companyId})
-    : super(AiChatbotState(companyId: companyId)) {
+  AiChatbotCubit({
+    required this.repository,
+    int? companyId,
+    this.recoveryPollDelay = const Duration(milliseconds: 800),
+    this.maxRecoveryPolls = 2,
+  }) : super(AiChatbotState(companyId: companyId)) {
     if (companyId != null && companyId < 1) {
       throw ArgumentError('Invalid company');
     }
@@ -159,7 +209,7 @@ class AiChatbotCubit extends Cubit<AiChatbotState> {
           state.copyWith(
             loadingSuggestions: false,
             suggestionsError:
-                'Chưa tải được câu hỏi gợi ý. Bạn vẫn có thể nhập câu hỏi.',
+                LocaleController.strings.uiUnableToLoadSuggestionsYouCanStillEnter,
           ),
         );
       }
@@ -170,23 +220,45 @@ class AiChatbotCubit extends Cubit<AiChatbotState> {
     if (_closing ||
         isClosed ||
         state.sending ||
+        state.recoveringRequest ||
         state.loadingHistory ||
         state.uncertain) {
       return;
     }
     final question = state.draft.trim();
     if (question.isEmpty || question.runes.length > 2000) {
-      emit(state.copyWith(error: 'Nhập câu hỏi từ 1 đến 2.000 ký tự.'));
+      emit(
+        state.copyWith(
+          error: LocaleController.strings.uiEnterAQuestionBetween1And2000,
+        ),
+      );
       return;
     }
     final generation = _generation, session = TokenStorage.sessionVersion;
     final originalDraft = state.draft;
+    final matchesPendingPayload =
+        state.pendingRequestId != null &&
+        state.pendingRequestQuestion == question &&
+        state.pendingRequestSessionToken == state.sessionToken &&
+        state.pendingRequestCompanyId == state.companyId;
+    final requestId = matchesPendingPayload
+        ? state.pendingRequestId!
+        : generateAiUuidV4();
+    final recoveryKey = matchesPendingPayload
+        ? (state.pendingRecoveryKey ?? generateAiRecoveryKey())
+        : generateAiRecoveryKey();
+
     emit(
       state.copyWith(
         sending: true,
         error: null,
         historySnapshot: null,
         historyError: null,
+        pendingRequestId: requestId,
+        pendingRecoveryKey: recoveryKey,
+        pendingRequestQuestion: question,
+        pendingRequestSessionToken: state.sessionToken,
+        pendingRequestCompanyId: state.companyId,
       ),
     );
     try {
@@ -194,31 +266,217 @@ class AiChatbotCubit extends Cubit<AiChatbotState> {
         message: question,
         sessionToken: state.sessionToken,
         companyId: state.companyId,
+        requestId: requestId,
+        recoveryKey: recoveryKey,
       );
       if (!_current(generation, session)) return;
       emit(
         state.copyWith(
           sending: false,
+          uncertain: false,
+          error: null,
           sessionToken: answer.sessionToken,
           exchanges: [...state.exchanges, AiChatExchange(question, answer)],
           draft: state.draft == originalDraft ? '' : state.draft,
+          pendingRequestId: null,
+          pendingRecoveryKey: null,
+          pendingRequestQuestion: null,
+          pendingRequestSessionToken: null,
+          pendingRequestCompanyId: null,
         ),
       );
     } catch (e) {
       if (!_current(generation, session)) return;
-      // Unknown/parse/server errors may arrive after server-side persistence.
-      final uncertain =
-          e is! ApiException || e.statusCode >= 500 || e.statusCode == 408;
+      final shouldRecover =
+          e is NetworkException ||
+          (e is ApiException &&
+              (e.statusCode >= 500 ||
+                  e.statusCode == 408 ||
+                  (e.statusCode == 409 &&
+                      e.errorCode == 'IDEMPOTENCY_CONCURRENT_PROCESSING')));
+      if (shouldRecover) {
+        await _recoverRequest(
+          generation: generation,
+          session: session,
+          requestId: requestId,
+          recoveryKey: recoveryKey,
+          question: question,
+          originalDraft: originalDraft,
+        );
+        return;
+      }
+
+      if (e is ApiException &&
+          e.statusCode == 409 &&
+          e.errorCode == 'IDEMPOTENCY_PAYLOAD_MISMATCH') {
+        emit(
+          state.copyWith(
+            sending: false,
+            uncertain: false,
+            error: LocaleController.strings.uiUnableToSendYourQuestionCheckAndTry,
+            pendingRequestId: null,
+            pendingRecoveryKey: null,
+            pendingRequestQuestion: null,
+            pendingRequestSessionToken: null,
+            pendingRequestCompanyId: null,
+          ),
+        );
+        return;
+      }
+
+      // Parse/unknown errors after HTTP 200 may occur after server-side persistence.
+      final uncertain = e is! ApiException;
       final message = uncertain
-          ? 'Chưa xác định được câu hỏi đã xử lý hay chưa. Giữ lại bản nháp; không gửi lại tự động.'
+          ? LocaleController.strings.uiItIsUnclearWhetherYourQuestionWasProcessed
           : e is UnauthorizedException
-          ? 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.'
+          ? LocaleController.strings.uiYourSessionHasExpiredSignInAgain
           : e.statusCode == 429
-          ? 'Bạn đang gửi quá nhanh. Vui lòng chờ rồi thử lại.'
-          : 'Chưa gửi được câu hỏi. Vui lòng kiểm tra và thử lại.';
+          ? LocaleController.strings.uiYouAreSendingTooQuicklyWaitAndTry
+          : LocaleController.strings.uiUnableToSendYourQuestionCheckAndTry;
       emit(
         state.copyWith(sending: false, uncertain: uncertain, error: message),
       );
+    }
+  }
+
+  Future<void> recoverPendingRequest() async {
+    final requestId = state.pendingRequestId;
+    if (_closing ||
+        isClosed ||
+        state.sending ||
+        state.recoveringRequest ||
+        state.loadingHistory ||
+        requestId == null) {
+      return;
+    }
+    final generation = _generation, session = TokenStorage.sessionVersion;
+    final question = state.pendingRequestQuestion ?? state.draft.trim();
+    final originalDraft = state.draft;
+    emit(state.copyWith(recoveringRequest: true, error: null));
+    await _recoverRequest(
+      generation: generation,
+      session: session,
+      requestId: requestId,
+      recoveryKey: state.pendingRecoveryKey,
+      question: question,
+      originalDraft: originalDraft,
+    );
+  }
+
+  Future<void> _recoverRequest({
+    required int generation,
+    required int session,
+    required String requestId,
+    required String? recoveryKey,
+    required String question,
+    required String originalDraft,
+  }) async {
+    for (var attempt = 0; attempt <= maxRecoveryPolls; attempt++) {
+      if (!_current(generation, session)) return;
+      try {
+        final statusResult = await repository.requestStatus(
+          requestId,
+          recoveryKey: recoveryKey,
+        );
+        if (!_current(generation, session)) return;
+
+        switch (statusResult.status) {
+          case AiRequestRecoveryStatus.completed:
+            final reply = statusResult.result!;
+            final shouldClearDraft =
+                state.draft == originalDraft || state.draft.trim() == question;
+            emit(
+              state.copyWith(
+                sending: false,
+                recoveringRequest: false,
+                uncertain: false,
+                error: null,
+                sessionToken: reply.sessionToken,
+                exchanges: [
+                  ...state.exchanges,
+                  AiChatExchange(question, reply),
+                ],
+                draft: shouldClearDraft ? '' : state.draft,
+                pendingRequestId: null,
+                pendingRecoveryKey: null,
+                pendingRequestQuestion: null,
+                pendingRequestSessionToken: null,
+                pendingRequestCompanyId: null,
+              ),
+            );
+            return;
+
+          case AiRequestRecoveryStatus.failed:
+            emit(
+              state.copyWith(
+                sending: false,
+                recoveringRequest: false,
+                uncertain: false,
+                error: LocaleController
+                    .strings
+                    .uiPreviousRequestDidNotCompleteRetry,
+              ),
+            );
+            return;
+
+          case AiRequestRecoveryStatus.processing:
+            if (attempt < maxRecoveryPolls) {
+              if (recoveryPollDelay > Duration.zero) {
+                await Future<void>.delayed(recoveryPollDelay);
+              }
+              continue;
+            }
+            emit(
+              state.copyWith(
+                sending: false,
+                recoveringRequest: false,
+                uncertain: true,
+                sessionToken: statusResult.sessionToken ?? state.sessionToken,
+                error: LocaleController
+                    .strings
+                    .uiRequestStillProcessingTryAgainLater,
+              ),
+            );
+            return;
+        }
+      } catch (e) {
+        if (!_current(generation, session)) return;
+        if (e is ApiException && e.statusCode == 404) {
+          emit(
+            state.copyWith(
+              sending: false,
+              recoveringRequest: false,
+              uncertain: false,
+              error: LocaleController
+                  .strings
+                  .uiPreviousRequestDidNotCompleteRetry,
+            ),
+          );
+          return;
+        }
+        if (e is UnauthorizedException) {
+          emit(
+            state.copyWith(
+              sending: false,
+              recoveringRequest: false,
+              uncertain: false,
+              error:
+                  LocaleController.strings.uiYourSessionHasExpiredSignInAgain,
+            ),
+          );
+          return;
+        }
+        emit(
+          state.copyWith(
+            sending: false,
+            recoveringRequest: false,
+            uncertain: true,
+            error:
+                LocaleController.strings.uiItIsUnclearWhetherYourQuestionWasProcessed,
+          ),
+        );
+        return;
+      }
     }
   }
 
@@ -228,6 +486,7 @@ class AiChatbotCubit extends Cubit<AiChatbotState> {
     if (_closing ||
         isClosed ||
         state.sending ||
+        state.recoveringRequest ||
         state.loadingHistory ||
         state.sessionToken == null) {
       return;
@@ -246,8 +505,10 @@ class AiChatbotCubit extends Cubit<AiChatbotState> {
           state.copyWith(
             loadingHistory: false,
             historyError: e is ApiException && e.statusCode == 404
-                ? 'Chưa tìm thấy lịch sử phiên này.'
-                : 'Chưa tải được lịch sử. Hội thoại trên máy vẫn được giữ.',
+                ? LocaleController.strings.uiNoHistoryWasFoundForThisSession
+                : LocaleController
+                      .strings
+                      .uiUnableToLoadHistoryYourLocalConversationIs,
           ),
         );
       }

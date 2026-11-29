@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:vexgo_app/core/network/token_storage.dart';
 import 'package:vexgo_app/core/network/vietqr_config.dart';
 import 'package:vexgo_app/data/repositories/booking_repository.dart';
@@ -381,8 +382,9 @@ class RoundTripCheckoutCubit extends Cubit<RoundTripCheckoutState> {
         if (!_active) return;
         final flow = _flows[leg]!;
         if (!_ready(flow.state)) {
-          error =
-              'Chặng ${leg.name} chưa sẵn sàng hoặc giữ chỗ đã hết hạn. Đơn đã tạo được giữ nguyên.';
+          error = leg == TripLeg.outbound
+              ? LocaleController.strings.uiOutboundLegNotReadyOrHoldExpired
+              : LocaleController.strings.uiReturnLegNotReadyOrHoldExpired;
           break;
         }
         await flow.confirmPayment();
@@ -394,7 +396,13 @@ class RoundTripCheckoutCubit extends Cubit<RoundTripCheckoutState> {
                 result.status != BookingFlowStatus.success)) {
           error =
               result.errorMessage ??
-              'Chưa xác minh được chặng ${leg.name}. Đơn đã có được giữ nguyên.';
+              (leg == TripLeg.outbound
+                  ? LocaleController
+                        .strings
+                        .uiOutboundLegUnverifiedExistingBookingKept
+                  : LocaleController
+                        .strings
+                        .uiReturnLegUnverifiedExistingBookingKept);
           break;
         }
       }
