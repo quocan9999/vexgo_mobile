@@ -23,7 +23,7 @@ class DateSelectorStrip extends StatelessWidget {
     final days = List.generate(14, (i) => today.add(Duration(days: i)));
 
     return Container(
-      height: 48 + MediaQuery.textScalerOf(context).scale(30),
+      height: 36 + MediaQuery.textScalerOf(context).scale(20),
       decoration: const BoxDecoration(
         color: Colors.white,
         border: Border(bottom: BorderSide(color: DiscoveryColors.neutral200)),
@@ -43,12 +43,6 @@ class DateSelectorStrip extends StatelessWidget {
               date.year == selectedDate.year &&
               date.month == selectedDate.month &&
               date.day == selectedDate.day;
-
-          // Format price: e.g. 240k or 280k
-          // Only the selected date has been queried; adjacent prices are unknown.
-          final priceK = isSelected && minPrice > 0
-              ? '${(minPrice / 1000).round()}k'
-              : '—';
 
           final isToday =
               date.year == today.year &&
@@ -78,7 +72,7 @@ class DateSelectorStrip extends StatelessWidget {
           return Semantics(
             button: true,
             selected: isSelected,
-            label: context.l10n.uiFare(dateTitle, priceK),
+            label: dateTitle,
             child: InkWell(
               onTap: () => onDateSelected(date),
               borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
@@ -109,39 +103,22 @@ class DateSelectorStrip extends StatelessWidget {
                         ]
                       : null,
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      dateTitle,
-                      style: DiscoveryTextStyles.caption.copyWith(
-                        color: isSelected
-                            ? Colors.white
-                            : DiscoveryColors.neutral700,
-                        fontWeight: isSelected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
-                        fontSize: 11,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
+                child: Center(
+                  child: Text(
+                    dateTitle,
+                    style: DiscoveryTextStyles.caption.copyWith(
+                      color: isSelected
+                          ? Colors.white
+                          : DiscoveryColors.neutral700,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      fontSize: 12,
                     ),
-                    const SizedBox(height: 3),
-                    Text(
-                      priceK,
-                      style: DiscoveryTextStyles.caption.copyWith(
-                        color: isSelected
-                            ? Colors.white
-                            : DiscoveryColors.secondary,
-                        fontWeight: FontWeight.w800,
-                        fontSize: 12,
-                      ),
-                      maxLines: 1,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
               ),
             ),
