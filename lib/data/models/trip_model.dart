@@ -162,10 +162,17 @@ class TripModel extends Equatable {
     // Map operator/busCompany
     String operatorId = '';
     String operatorName = '';
+    Map<String, dynamic>? busCompanyMap;
     if (json['busCompany'] is Map<String, dynamic>) {
-      final bc = json['busCompany'] as Map<String, dynamic>;
-      operatorId = bc['id']?.toString() ?? bc['busCompanyId']?.toString() ?? '';
-      operatorName = bc['name'] as String? ?? bc['tenNhaXe'] as String? ?? '';
+      busCompanyMap = json['busCompany'] as Map<String, dynamic>;
+      operatorId =
+          busCompanyMap['id']?.toString() ??
+          busCompanyMap['busCompanyId']?.toString() ??
+          '';
+      operatorName =
+          busCompanyMap['name'] as String? ??
+          busCompanyMap['tenNhaXe'] as String? ??
+          '';
     }
     if (operatorId.isEmpty) {
       operatorId =
@@ -271,8 +278,15 @@ class TripModel extends Equatable {
       availableSeats: json['availableSeats'] as int? ?? 0,
       totalSeats: totalSeats,
       seatLayoutType: json['seatLayoutType'] as String? ?? 'SLEEPER_34',
-      rating: (json['rating'] as num?)?.toDouble(),
-      reviewCount: json['reviewCount'] as int? ?? 0,
+      rating:
+          (busCompanyMap?['rating'] as num?)?.toDouble() ??
+          (json['rating'] as num?)?.toDouble(),
+      reviewCount:
+          (busCompanyMap?['reviewsCount'] as num?)?.toInt() ??
+          (busCompanyMap?['reviewCount'] as num?)?.toInt() ??
+          (json['reviewsCount'] as num?)?.toInt() ??
+          (json['reviewCount'] as num?)?.toInt() ??
+          0,
       amenities: amenities,
       images:
           (json['images'] as List<dynamic>?)

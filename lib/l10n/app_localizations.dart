@@ -9302,6 +9302,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tôi đồng ý hủy vé chưa thanh toán này.'**
   String get uiUnpaidTicketCancelAgree;
+
+  /// No description provided for @uiPayNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh toán ngay'**
+  String get uiPayNow;
+
+  /// No description provided for @uiRemainingHoldTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian giữ vé còn lại: {time}'**
+  String uiRemainingHoldTime(String time);
+
+  /// No description provided for @uiHoldTimeExpiredRefreshing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết thời gian giữ vé. Đang cập nhật trạng thái...'**
+  String get uiHoldTimeExpiredRefreshing;
+
+  /// No description provided for @uiPaymentNotConfirmedYet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa ghi nhận thanh toán. Nếu bạn vừa chuyển khoản, vui lòng đợi vài giây rồi kiểm tra lại.'**
+  String get uiPaymentNotConfirmedYet;
 }
 
 class _AppLocalizationsDelegate

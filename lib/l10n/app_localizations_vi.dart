@@ -5539,4 +5539,20 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get uiUnpaidTicketCancelAgree =>
       'Tôi đồng ý hủy vé chưa thanh toán này.';
+
+  @override
+  String get uiPayNow => 'Thanh toán ngay';
+
+  @override
+  String uiRemainingHoldTime(String time) {
+    return 'Thời gian giữ vé còn lại: $time';
+  }
+
+  @override
+  String get uiHoldTimeExpiredRefreshing =>
+      'Hết thời gian giữ vé. Đang cập nhật trạng thái...';
+
+  @override
+  String get uiPaymentNotConfirmedYet =>
+      'Chưa ghi nhận thanh toán. Nếu bạn vừa chuyển khoản, vui lòng đợi vài giây rồi kiểm tra lại.';
 }

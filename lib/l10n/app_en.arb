@@ -1554,5 +1554,17 @@
   "uiNotDeparted": "Not departed",
   "uiDeparted": "Departed",
   "uiUnpaidTicketCancelNotice": "This ticket is unpaid. Cancelling will release your seat with no cancellation fee or refund.",
-  "uiUnpaidTicketCancelAgree": "I agree to cancel this unpaid ticket."
+  "uiUnpaidTicketCancelAgree": "I agree to cancel this unpaid ticket.",
+  "uiPayNow": "Pay now",
+  "uiRemainingHoldTime": "Remaining hold time: {time}",
+  "@uiRemainingHoldTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uiHoldTimeExpiredRefreshing": "Hold time expired. Updating ticket status...",
+  "uiCheckPayment": "Check payment",
+  "uiPaymentNotConfirmedYet": "Payment not confirmed yet. If you just transferred, please wait a moment and check again."
 }

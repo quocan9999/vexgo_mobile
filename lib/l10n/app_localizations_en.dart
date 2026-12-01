@@ -5546,4 +5546,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get uiUnpaidTicketCancelAgree =>
       'I agree to cancel this unpaid ticket.';
+
+  @override
+  String get uiPayNow => 'Pay now';
+
+  @override
+  String uiRemainingHoldTime(String time) {
+    return 'Remaining hold time: $time';
+  }
+
+  @override
+  String get uiHoldTimeExpiredRefreshing =>
+      'Hold time expired. Updating ticket status...';
+
+  @override
+  String get uiPaymentNotConfirmedYet =>
+      'Payment not confirmed yet. If you just transferred, please wait a moment and check again.';
 }

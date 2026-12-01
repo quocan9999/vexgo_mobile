@@ -3,6 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../notification/bloc/notification_bloc.dart';
 import '../notification/bloc/notification_event.dart';
 import '../notification/bloc/notification_state.dart';
+import '../my_bookings/bloc/my_tickets_bloc.dart';
+import '../my_bookings/bloc/my_tickets_event.dart';
+import '../my_bookings/bloc/my_tickets_state.dart';
+import '../../../data/models/ticket_model.dart';
 import 'package:vexgo_app/core/design/discovery_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +19,19 @@ class MainShellScreen extends StatelessWidget {
   const MainShellScreen({super.key, required this.navigationShell});
 
   void _onItemTapped(BuildContext context, int index) {
+    if (index == 1) {
+      final ticketsBloc = context.read<MyTicketsBloc?>();
+      if (ticketsBloc != null &&
+          !ticketsBloc.state.requiresLogin &&
+          ticketsBloc.state.status != MyTicketsStatus.initial) {
+        final hasUnpaid = ticketsBloc.state.tickets.any(
+          (t) => !t.isPaid && t.status == TicketStatus.upcoming,
+        );
+        if (hasUnpaid) {
+          ticketsBloc.add(const LoadMyTicketsEvent());
+        }
+      }
+    }
     if (index == 3) {
       final bloc = context.read<NotificationBloc?>();
       if (bloc != null && bloc.state.status != NotificationStatus.initial) {

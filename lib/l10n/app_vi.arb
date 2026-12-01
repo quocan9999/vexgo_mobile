@@ -3425,5 +3425,17 @@
   "uiNotDeparted": "Chưa khởi hành",
   "uiDeparted": "Đã khởi hành",
   "uiUnpaidTicketCancelNotice": "Vé chưa thanh toán. Hủy vé sẽ giải phóng chỗ và không phát sinh phí hủy hay hoàn tiền.",
-  "uiUnpaidTicketCancelAgree": "Tôi đồng ý hủy vé chưa thanh toán này."
+  "uiUnpaidTicketCancelAgree": "Tôi đồng ý hủy vé chưa thanh toán này.",
+  "uiPayNow": "Thanh toán ngay",
+  "uiRemainingHoldTime": "Thời gian giữ vé còn lại: {time}",
+  "@uiRemainingHoldTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uiHoldTimeExpiredRefreshing": "Hết thời gian giữ vé. Đang cập nhật trạng thái...",
+  "uiCheckPayment": "Kiểm tra thanh toán",
+  "uiPaymentNotConfirmedYet": "Chưa ghi nhận thanh toán. Nếu bạn vừa chuyển khoản, vui lòng đợi vài giây rồi kiểm tra lại."
 }
