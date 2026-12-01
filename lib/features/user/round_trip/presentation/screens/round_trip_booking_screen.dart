@@ -458,7 +458,7 @@ class _RoundTripBookingViewState extends State<_RoundTripBookingView> {
               busy: state.busy,
               hasAnyOrder: state.hasAnyOrder,
               onResume: () => cubit.resumeAfterRateLimit(),
-              onReviewOrders: () => context.push(AppRoutes.myTickets),
+              onReviewOrders: () => context.go(AppRoutes.myTickets),
               onSupport: () => context.push(AppRoutes.supportChat),
             ),
           );
@@ -540,7 +540,7 @@ class _RoundTripBookingViewState extends State<_RoundTripBookingView> {
                             setState(() => _activeLeg = leg);
                           },
                           onOpenMyTickets: () =>
-                              context.push(AppRoutes.myTickets),
+                              context.go(AppRoutes.myTickets),
                           onOpenSupport: () =>
                               context.push(AppRoutes.supportChat),
                         )
@@ -831,7 +831,7 @@ class _RoundTripBookingViewState extends State<_RoundTripBookingView> {
           context: context,
           seatCount: activeState.selectedSeats.length,
           seatNames: activeState.selectedSeats.map((s) => s.name).join(', '),
-          totalPrice: activeState.finalAmount ?? 0,
+          totalPrice: activeState.finalAmount ?? activeState.seatsTotalAmount ?? 0,
           canContinue: canContinue,
           onNext: () {
             cubit.dispatch(_activeLeg, const NextStepEvent());
@@ -868,7 +868,7 @@ class _RoundTripBookingViewState extends State<_RoundTripBookingView> {
           context: context,
           seatCount: activeState.selectedSeats.length,
           seatNames: activeState.selectedSeats.map((s) => s.name).join(', '),
-          totalPrice: activeState.finalAmount ?? 0,
+          totalPrice: activeState.finalAmount ?? activeState.seatsTotalAmount ?? 0,
           canContinue: canContinue,
           onNext: () => cubit.dispatch(_activeLeg, const NextStepEvent()),
         ),
@@ -903,7 +903,7 @@ class _RoundTripBookingViewState extends State<_RoundTripBookingView> {
           context: context,
           seatCount: activeState.selectedSeats.length,
           seatNames: activeState.selectedSeats.map((s) => s.name).join(', '),
-          totalPrice: activeState.finalAmount ?? 0,
+          totalPrice: activeState.finalAmount ?? activeState.seatsTotalAmount ?? 0,
           canContinue: canContinue,
           onNext: () {
             cubit.dispatch(_activeLeg, const NextStepEvent());

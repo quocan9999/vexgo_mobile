@@ -354,7 +354,7 @@ class _BookingFlowContentState extends State<_BookingFlowContent>
                   hasAnyOrder: state.pendingBookingId != null,
                   onResume: () =>
                       bloc.add(const ResumeAfterBookingRateLimitEvent()),
-                  onReviewOrders: () => context.push(AppRoutes.myTickets),
+                  onReviewOrders: () => context.go(AppRoutes.myTickets),
                   onSupport: () => context.push(AppRoutes.supportChat),
                 )
               : _buildStepShell(context, state, bloc),

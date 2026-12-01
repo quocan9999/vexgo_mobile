@@ -717,40 +717,42 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
                                     color: DiscoveryColors.neutral900,
                                   ),
                                 ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  context.l10n.uiCancellationFee(feePercent),
-                                  style: DiscoveryTextStyles.caption.copyWith(
-                                    color: DiscoveryColors.error,
+                                if (ticket.isPaid) ...[
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    context.l10n.uiCancellationFee(feePercent),
+                                    style: DiscoveryTextStyles.caption.copyWith(
+                                      color: DiscoveryColors.error,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  '- ${CurrencyFormatter.format(cancellationFee)}',
-                                  style: DiscoveryTextStyles.caption.copyWith(
-                                    color: DiscoveryColors.error,
-                                    fontWeight: FontWeight.w700,
+                                  Text(
+                                    '- ${CurrencyFormatter.format(cancellationFee)}',
+                                    style: DiscoveryTextStyles.caption.copyWith(
+                                      color: DiscoveryColors.error,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
-                                ),
-                                const Divider(
-                                  height: 16,
-                                  color: DiscoveryColors.divider,
-                                ),
-                                Text(
-                                  context.l10n.uiEstimatedRefundAmount,
-                                  style: DiscoveryTextStyles.bodyMedium
-                                      .copyWith(
-                                        fontWeight: FontWeight.w700,
-                                        color: DiscoveryColors.neutral900,
-                                      ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  CurrencyFormatter.format(refundAmount),
-                                  style: DiscoveryTextStyles.h4.copyWith(
-                                    color: DiscoveryColors.successDark,
-                                    fontWeight: FontWeight.w800,
+                                  const Divider(
+                                    height: 16,
+                                    color: DiscoveryColors.divider,
                                   ),
-                                ),
+                                  Text(
+                                    context.l10n.uiEstimatedRefundAmount,
+                                    style: DiscoveryTextStyles.bodyMedium
+                                        .copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          color: DiscoveryColors.neutral900,
+                                        ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    CurrencyFormatter.format(refundAmount),
+                                    style: DiscoveryTextStyles.h4.copyWith(
+                                      color: DiscoveryColors.successDark,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ],
                               ],
                             );
                           }
@@ -784,60 +786,63 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 6),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      context.l10n.uiCancellationFee(
-                                        feePercent,
+                              if (ticket.isPaid) ...[
+                                const SizedBox(height: 6),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        context.l10n.uiCancellationFee(
+                                          feePercent,
+                                        ),
+                                        style: DiscoveryTextStyles.caption
+                                            .copyWith(
+                                              color: DiscoveryColors.error,
+                                            ),
                                       ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      '- ${CurrencyFormatter.format(cancellationFee)}',
                                       style: DiscoveryTextStyles.caption
                                           .copyWith(
                                             color: DiscoveryColors.error,
-                                          ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    '- ${CurrencyFormatter.format(cancellationFee)}',
-                                    style: DiscoveryTextStyles.caption.copyWith(
-                                      color: DiscoveryColors.error,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const Divider(
-                                height: 16,
-                                color: DiscoveryColors.divider,
-                              ),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      context.l10n.uiEstimatedRefundAmount,
-                                      style: DiscoveryTextStyles.bodyMedium
-                                          .copyWith(
                                             fontWeight: FontWeight.w700,
-                                            color: DiscoveryColors.neutral900,
                                           ),
                                     ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    CurrencyFormatter.format(refundAmount),
-                                    style: DiscoveryTextStyles.h4.copyWith(
-                                      color: DiscoveryColors.successDark,
-                                      fontWeight: FontWeight.w800,
+                                  ],
+                                ),
+                                const Divider(
+                                  height: 16,
+                                  color: DiscoveryColors.divider,
+                                ),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        context.l10n.uiEstimatedRefundAmount,
+                                        style: DiscoveryTextStyles.bodyMedium
+                                            .copyWith(
+                                              fontWeight: FontWeight.w700,
+                                              color: DiscoveryColors.neutral900,
+                                            ),
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      CurrencyFormatter.format(refundAmount),
+                                      style: DiscoveryTextStyles.h4.copyWith(
+                                        color: DiscoveryColors.successDark,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ],
                           );
                         },
@@ -863,9 +868,11 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                context
-                                    .l10n
-                                    .uiOnlineRefundsAreNotAvailableAfterCancellingContact,
+                                ticket.isPaid
+                                    ? context
+                                          .l10n
+                                          .uiOnlineRefundsAreNotAvailableAfterCancellingContact
+                                    : context.l10n.uiUnpaidTicketCancelNotice,
                                 style: DiscoveryTextStyles.caption.copyWith(
                                   color: DiscoveryColors.neutral600,
                                   fontSize: 11,
@@ -951,10 +958,12 @@ class _CancelTicketSheetState extends State<CancelTicketSheet> {
                   onChanged: (val) =>
                       setState(() => _agreedToPolicy = val ?? false),
                   title: Text(
-                    context.l10n.uiIAgreeToCancelAndAcceptTheCancellation(
-                      feePercent,
-                      CurrencyFormatter.format(cancellationFee),
-                    ),
+                    ticket.isPaid
+                        ? context.l10n.uiIAgreeToCancelAndAcceptTheCancellation(
+                            feePercent,
+                            CurrencyFormatter.format(cancellationFee),
+                          )
+                        : context.l10n.uiUnpaidTicketCancelAgree,
                     style: DiscoveryTextStyles.caption.copyWith(
                       color: DiscoveryColors.neutral800,
                     ),

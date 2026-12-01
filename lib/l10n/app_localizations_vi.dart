@@ -1858,7 +1858,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get uiClearSearch => 'Xóa tìm kiếm';
 
   @override
-  String get uiUpcoming => 'Sắp đi';
+  String get uiUpcoming => 'Chưa đi';
 
   @override
   String get uiPastTrips => 'Đã đi';
@@ -5474,4 +5474,69 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get uiSelectPickUpPoint => 'Chọn điểm đón';
+
+  @override
+  String get uiOperatorReviews => 'Đánh giá nhà xe';
+
+  @override
+  String get uiViewOperatorReviews => 'Xem đánh giá nhà xe';
+
+  @override
+  String uiReviewsCountSummary(Object p0) {
+    return '$p0 đánh giá';
+  }
+
+  @override
+  String uiReviewsWithComments(Object p0) {
+    return 'Có bình luận ($p0)';
+  }
+
+  @override
+  String get uiLowRatings12Stars => '1–2 sao';
+
+  @override
+  String get uiSortNewest => 'Mới nhất';
+
+  @override
+  String get uiSortOldest => 'Cũ nhất';
+
+  @override
+  String get uiSortHighestRating => 'Điểm cao nhất';
+
+  @override
+  String get uiSortLowestRating => 'Điểm thấp nhất';
+
+  @override
+  String get uiNoReviewsYet => 'Nhà xe chưa có đánh giá nào.';
+
+  @override
+  String get uiNoMatchingReviews => 'Không có đánh giá phù hợp bộ lọc.';
+
+  @override
+  String get uiResetReviewFilters => 'Xóa bộ lọc';
+
+  @override
+  String uiOperatorReply(Object p0) {
+    return 'Phản hồi từ $p0';
+  }
+
+  @override
+  String get uiUnableToLoadReviews => 'Không thể tải danh sách đánh giá.';
+
+  @override
+  String get uiVexgoCustomerFallback => 'Khách hàng VexGo';
+
+  @override
+  String get uiNotDeparted => 'Chưa khởi hành';
+
+  @override
+  String get uiDeparted => 'Đã khởi hành';
+
+  @override
+  String get uiUnpaidTicketCancelNotice =>
+      'Vé chưa thanh toán. Hủy vé sẽ giải phóng chỗ và không phát sinh phí hủy hay hoàn tiền.';
+
+  @override
+  String get uiUnpaidTicketCancelAgree =>
+      'Tôi đồng ý hủy vé chưa thanh toán này.';
 }

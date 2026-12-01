@@ -25,14 +25,19 @@ String cancellationReasonText(String? reason) {
 
 bool hasUsableCancellationQuote(TicketModel ticket) {
   final quote = ticket.cancellation;
-  return ticket.canCancel &&
-      quote != null &&
-      quote.cancelFeeRate.isFinite &&
-      quote.cancelFeeRate >= 0 &&
-      quote.cancelFeeRate <= 1 &&
-      quote.cancelFee >= 0 &&
-      quote.refundAmount >= 0 &&
-      quote.cancelFee + quote.refundAmount == ticket.finalAmount;
+  if (!ticket.canCancel ||
+      quote == null ||
+      !quote.cancelFeeRate.isFinite ||
+      quote.cancelFeeRate < 0 ||
+      quote.cancelFeeRate > 1 ||
+      quote.cancelFee < 0 ||
+      quote.refundAmount < 0) {
+    return false;
+  }
+  if (!ticket.isPaid && quote.cancelFee == 0 && quote.refundAmount == 0) {
+    return true;
+  }
+  return quote.cancelFee + quote.refundAmount == ticket.finalAmount;
 }
 
 bool sameCancellationQuote(TicketModel a, TicketModel b) =>

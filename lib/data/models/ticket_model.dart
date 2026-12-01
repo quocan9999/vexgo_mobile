@@ -764,6 +764,12 @@ class TicketModel extends Equatable {
     return diff.inMinutes / 60.0;
   }
 
+  /// Whether the scheduled departure time has been reached or passed.
+  bool get hasDeparted {
+    final dep = departureDateTime;
+    return dep != null && !dep.isAfter(DateTime.now());
+  }
+
   /// Cancellation permitted per backend quote, or if hoursUntilDeparture >= 2.5
   bool get canCancel {
     if (status != TicketStatus.upcoming) return false;

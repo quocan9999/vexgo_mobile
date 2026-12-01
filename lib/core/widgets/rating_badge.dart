@@ -7,12 +7,16 @@ class RatingBadge extends StatelessWidget {
   final double rating;
   final int? reviewCount;
   final bool showReviewCount;
+  final VoidCallback? onTap;
+  final bool showChevron;
 
   const RatingBadge({
     super.key,
     required this.rating,
     this.reviewCount,
     this.showReviewCount = true,
+    this.onTap,
+    this.showChevron = false,
   });
 
   String _formatCount(int count) {
@@ -25,7 +29,7 @@ class RatingBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    final content = Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -72,7 +76,32 @@ class RatingBadge extends StatelessWidget {
             ),
           ),
         ],
+        if (showChevron) ...[
+          const SizedBox(width: 2),
+          const Icon(
+            Icons.chevron_right_rounded,
+            size: 16,
+            color: AppColors.primary,
+          ),
+        ],
       ],
+    );
+
+    if (onTap == null) return content;
+
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppDimensions.radiusSm),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 36),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+            child: content,
+          ),
+        ),
+      ),
     );
   }
 }

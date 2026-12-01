@@ -1277,6 +1277,18 @@ String localizedClientLabel(BuildContext context, String value) => switch (value
   "1 sao" => context.l10n.uiSingleStar,
   "Cao (cm)" => context.l10n.uiHeightCm,
   "Chọn điểm đón" => context.l10n.uiSelectPickUpPoint,
+  "Đánh giá nhà xe" => context.l10n.uiOperatorReviews,
+  "Xem đánh giá nhà xe" => context.l10n.uiViewOperatorReviews,
+  "1–2 sao" => context.l10n.uiLowRatings12Stars,
+  "Mới nhất" => context.l10n.uiSortNewest,
+  "Cũ nhất" => context.l10n.uiSortOldest,
+  "Điểm cao nhất" => context.l10n.uiSortHighestRating,
+  "Điểm thấp nhất" => context.l10n.uiSortLowestRating,
+  "Nhà xe chưa có đánh giá nào." => context.l10n.uiNoReviewsYet,
+  "Không có đánh giá phù hợp bộ lọc." => context.l10n.uiNoMatchingReviews,
+  "Xóa bộ lọc" => context.l10n.uiResetReviewFilters,
+  "Không thể tải danh sách đánh giá." => context.l10n.uiUnableToLoadReviews,
+  "Khách hàng VexGo" => context.l10n.uiVexgoCustomerFallback,
   _ => value,
 };
 

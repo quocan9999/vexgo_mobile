@@ -443,7 +443,7 @@ class _TicketDetailContent extends StatelessWidget {
                             color: Colors.white,
                             size: 18,
                           ),
-                          onPressed: () => context.go('/search-trips'),
+                          onPressed: () => context.push('/search-trips'),
                         ),
                         const SizedBox(height: AppDimensions.sm),
                         CustomButton(
@@ -489,7 +489,7 @@ class _TicketDetailContent extends StatelessWidget {
                             color: Colors.white,
                             size: 18,
                           ),
-                          onPressed: () => context.go('/search-trips'),
+                          onPressed: () => context.push('/search-trips'),
                         ),
                       ),
                     ],
@@ -541,7 +541,7 @@ class _TicketDetailContent extends StatelessWidget {
                         color: Colors.white,
                         size: 18,
                       ),
-                      onPressed: () => context.go('/search-trips'),
+                      onPressed: () => context.push('/search-trips'),
                     ),
                   ],
                 ),
@@ -588,7 +588,7 @@ class _TicketDetailContent extends StatelessWidget {
               const SizedBox(height: AppDimensions.sm),
               CustomButton(
                 text: context.l10n.uiFindANewTicket,
-                onPressed: () => context.go('/search-trips'),
+                onPressed: () => context.push('/search-trips'),
               ),
             ],
 
