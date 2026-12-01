@@ -31,6 +31,7 @@ class FirebasePushGateway implements PushGateway {
   FirebaseMessaging get _sdk => FirebaseMessaging.instance;
   @override
   Future<bool> requestPermission() async {
+    await _sdk.setAutoInitEnabled(true);
     final settings = await _sdk.requestPermission();
     return settings.authorizationStatus == AuthorizationStatus.authorized ||
         settings.authorizationStatus == AuthorizationStatus.provisional;

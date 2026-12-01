@@ -3,6 +3,7 @@ import 'package:vexgo_app/core/design/discovery_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vexgo_app/core/constants/app_dimensions.dart';
+import 'package:vexgo_app/core/widgets/operator_reviews_sheet.dart';
 import 'package:vexgo_app/core/widgets/rating_badge.dart';
 import 'package:vexgo_app/data/models/operator_model.dart';
 import '../../bloc/home_bloc.dart';
@@ -12,10 +13,12 @@ class FeaturedOperatorsSection extends StatelessWidget {
   const FeaturedOperatorsSection({super.key});
 
   void _showOperatorInfo(BuildContext context, OperatorModel op) {
+    final rootContext = context;
+    final operatorId = int.tryParse(op.id);
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (context) {
+      builder: (sheetContext) {
         return Container(
           padding: const EdgeInsets.all(AppDimensions.xl),
           decoration: const BoxDecoration(
@@ -70,6 +73,19 @@ class FeaturedOperatorsSection extends StatelessWidget {
                           RatingBadge(
                             rating: op.rating!,
                             reviewCount: op.reviewCount,
+                            showChevron: operatorId != null && operatorId > 0,
+                            onTap: operatorId != null && operatorId > 0
+                                ? () {
+                                    Navigator.of(sheetContext).pop();
+                                    OperatorReviewsSheet.show(
+                                      rootContext,
+                                      busCompanyId: operatorId,
+                                      operatorName: op.name,
+                                      initialRating: op.rating,
+                                      initialReviewsCount: op.reviewCount,
+                                    );
+                                  }
+                                : null,
                           ),
                         ],
                       ],
@@ -119,13 +135,39 @@ class FeaturedOperatorsSection extends StatelessWidget {
                     const SizedBox(width: AppDimensions.sm),
                     Expanded(
                       child: Text(
-                        context.l10n.uiPolicy(op.policy!),
+                        sheetContext.l10n.uiPolicy(op.policy!),
                         style: DiscoveryTextStyles.bodySmall.copyWith(
                           color: DiscoveryColors.neutral600,
                         ),
                       ),
                     ),
                   ],
+                ),
+              ],
+              if (operatorId != null && operatorId > 0) ...[
+                const SizedBox(height: AppDimensions.lg),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    key: const ValueKey('operator-info-view-reviews'),
+                    onPressed: () {
+                      Navigator.of(sheetContext).pop();
+                      OperatorReviewsSheet.show(
+                        rootContext,
+                        busCompanyId: operatorId,
+                        operatorName: op.name,
+                        initialRating: op.rating,
+                        initialReviewsCount: op.reviewCount,
+                      );
+                    },
+                    icon: const Icon(Icons.rate_review_outlined, size: 18),
+                    label: Text(sheetContext.l10n.uiViewOperatorReviews),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: DiscoveryColors.primary,
+                      side: const BorderSide(color: DiscoveryColors.primary),
+                      minimumSize: const Size(double.infinity, 44),
+                    ),
+                  ),
                 ),
               ],
               const SizedBox(height: AppDimensions.xl),

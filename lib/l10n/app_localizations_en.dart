@@ -5481,4 +5481,85 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiSelectPickUpPoint => 'Select pick-up point';
+
+  @override
+  String get uiOperatorReviews => 'Operator reviews';
+
+  @override
+  String get uiViewOperatorReviews => 'View operator reviews';
+
+  @override
+  String uiReviewsCountSummary(Object p0) {
+    return '$p0 reviews';
+  }
+
+  @override
+  String uiReviewsWithComments(Object p0) {
+    return 'With comments ($p0)';
+  }
+
+  @override
+  String get uiLowRatings12Stars => '1–2 stars';
+
+  @override
+  String get uiSortNewest => 'Newest';
+
+  @override
+  String get uiSortOldest => 'Oldest';
+
+  @override
+  String get uiSortHighestRating => 'Highest rating';
+
+  @override
+  String get uiSortLowestRating => 'Lowest rating';
+
+  @override
+  String get uiNoReviewsYet => 'No reviews yet for this operator.';
+
+  @override
+  String get uiNoMatchingReviews => 'No reviews match the selected filters.';
+
+  @override
+  String get uiResetReviewFilters => 'Clear filters';
+
+  @override
+  String uiOperatorReply(Object p0) {
+    return 'Reply from $p0';
+  }
+
+  @override
+  String get uiUnableToLoadReviews => 'Unable to load reviews.';
+
+  @override
+  String get uiVexgoCustomerFallback => 'VexGo Customer';
+
+  @override
+  String get uiNotDeparted => 'Not departed';
+
+  @override
+  String get uiDeparted => 'Departed';
+
+  @override
+  String get uiUnpaidTicketCancelNotice =>
+      'This ticket is unpaid. Cancelling will release your seat with no cancellation fee or refund.';
+
+  @override
+  String get uiUnpaidTicketCancelAgree =>
+      'I agree to cancel this unpaid ticket.';
+
+  @override
+  String get uiPayNow => 'Pay now';
+
+  @override
+  String uiRemainingHoldTime(String time) {
+    return 'Remaining hold time: $time';
+  }
+
+  @override
+  String get uiHoldTimeExpiredRefreshing =>
+      'Hold time expired. Updating ticket status...';
+
+  @override
+  String get uiPaymentNotConfirmedYet =>
+      'Payment not confirmed yet. If you just transferred, please wait a moment and check again.';
 }

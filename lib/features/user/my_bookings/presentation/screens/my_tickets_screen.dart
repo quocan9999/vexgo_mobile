@@ -302,7 +302,7 @@ class _MyTicketsScreenState extends State<MyTicketsScreen> {
               ReviewBottomSheet.show(context, ticket, bloc);
             },
             onRebook: () {
-              context.go('/search-trips');
+              context.push('/search-trips');
             },
           );
         },
@@ -561,7 +561,7 @@ class _MyTicketsScreenState extends State<MyTicketsScreen> {
                       SizedBox(
                         height: 44,
                         child: ElevatedButton.icon(
-                          onPressed: () => context.go('/search-trips'),
+                          onPressed: () => context.push('/search-trips'),
                           icon: const Icon(Icons.search_rounded, size: 18),
                           label: Text(context.l10n.uiFindATrip),
                           style: ElevatedButton.styleFrom(

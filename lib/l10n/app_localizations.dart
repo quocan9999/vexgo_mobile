@@ -3503,7 +3503,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiUpcoming.
   ///
   /// In vi, this message translates to:
-  /// **'Sắp đi'**
+  /// **'Chưa đi'**
   String get uiUpcoming;
 
   /// No description provided for @uiPastTrips.
@@ -9188,6 +9188,144 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chọn điểm đón'**
   String get uiSelectPickUpPoint;
+
+  /// No description provided for @uiOperatorReviews.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đánh giá nhà xe'**
+  String get uiOperatorReviews;
+
+  /// No description provided for @uiViewOperatorReviews.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem đánh giá nhà xe'**
+  String get uiViewOperatorReviews;
+
+  /// No description provided for @uiReviewsCountSummary.
+  ///
+  /// In vi, this message translates to:
+  /// **'{p0} đánh giá'**
+  String uiReviewsCountSummary(Object p0);
+
+  /// No description provided for @uiReviewsWithComments.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có bình luận ({p0})'**
+  String uiReviewsWithComments(Object p0);
+
+  /// No description provided for @uiLowRatings12Stars.
+  ///
+  /// In vi, this message translates to:
+  /// **'1–2 sao'**
+  String get uiLowRatings12Stars;
+
+  /// No description provided for @uiSortNewest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mới nhất'**
+  String get uiSortNewest;
+
+  /// No description provided for @uiSortOldest.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cũ nhất'**
+  String get uiSortOldest;
+
+  /// No description provided for @uiSortHighestRating.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm cao nhất'**
+  String get uiSortHighestRating;
+
+  /// No description provided for @uiSortLowestRating.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điểm thấp nhất'**
+  String get uiSortLowestRating;
+
+  /// No description provided for @uiNoReviewsYet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhà xe chưa có đánh giá nào.'**
+  String get uiNoReviewsYet;
+
+  /// No description provided for @uiNoMatchingReviews.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có đánh giá phù hợp bộ lọc.'**
+  String get uiNoMatchingReviews;
+
+  /// No description provided for @uiResetReviewFilters.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa bộ lọc'**
+  String get uiResetReviewFilters;
+
+  /// No description provided for @uiOperatorReply.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phản hồi từ {p0}'**
+  String uiOperatorReply(Object p0);
+
+  /// No description provided for @uiUnableToLoadReviews.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể tải danh sách đánh giá.'**
+  String get uiUnableToLoadReviews;
+
+  /// No description provided for @uiVexgoCustomerFallback.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khách hàng VexGo'**
+  String get uiVexgoCustomerFallback;
+
+  /// No description provided for @uiNotDeparted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa khởi hành'**
+  String get uiNotDeparted;
+
+  /// No description provided for @uiDeparted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã khởi hành'**
+  String get uiDeparted;
+
+  /// No description provided for @uiUnpaidTicketCancelNotice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vé chưa thanh toán. Hủy vé sẽ giải phóng chỗ và không phát sinh phí hủy hay hoàn tiền.'**
+  String get uiUnpaidTicketCancelNotice;
+
+  /// No description provided for @uiUnpaidTicketCancelAgree.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đồng ý hủy vé chưa thanh toán này.'**
+  String get uiUnpaidTicketCancelAgree;
+
+  /// No description provided for @uiPayNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh toán ngay'**
+  String get uiPayNow;
+
+  /// No description provided for @uiRemainingHoldTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian giữ vé còn lại: {time}'**
+  String uiRemainingHoldTime(String time);
+
+  /// No description provided for @uiHoldTimeExpiredRefreshing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết thời gian giữ vé. Đang cập nhật trạng thái...'**
+  String get uiHoldTimeExpiredRefreshing;
+
+  /// No description provided for @uiPaymentNotConfirmedYet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa ghi nhận thanh toán. Nếu bạn vừa chuyển khoản, vui lòng đợi vài giây rồi kiểm tra lại.'**
+  String get uiPaymentNotConfirmedYet;
 }
 
 class _AppLocalizationsDelegate

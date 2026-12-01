@@ -267,6 +267,8 @@ class TicketModel extends Equatable {
   final String? rawStatus;
   final StopSnapshot? pickupSnapshot, dropoffSnapshot;
   final DateTime? departureAt;
+  final DateTime? createdAt;
+  final DateTime? paymentExpiresAt;
   final List<EvidenceCargo> cargoItems;
   final int? cargoFee, originalTicketSubtotal, ticketSubtotal;
   final String? cargoWaybillCode;
@@ -302,6 +304,8 @@ class TicketModel extends Equatable {
     this.pickupSnapshot,
     this.dropoffSnapshot,
     this.departureAt,
+    this.createdAt,
+    this.paymentExpiresAt,
     this.cargoItems = const [],
     this.cargoFee,
     this.originalTicketSubtotal,
@@ -532,6 +536,10 @@ class TicketModel extends Equatable {
       departureAt: evidenceInstant(
         json['departureAt'] ?? json['departureTime'],
       ),
+      createdAt: evidenceInstant(json['createdAt']),
+      paymentExpiresAt: evidenceInstant(
+        json['paymentExpiresAt'] ?? json['expiresAt'],
+      ),
       cargoItems: EvidenceCargo.parseList(json['cargoItems']),
       cargoFee: evidenceMoney(json['cargoFee']),
       originalTicketSubtotal: evidenceMoney(json['originalTicketSubtotal']),
@@ -612,6 +620,8 @@ class TicketModel extends Equatable {
     StopSnapshot? pickupSnapshot,
     StopSnapshot? dropoffSnapshot,
     DateTime? departureAt,
+    DateTime? createdAt,
+    DateTime? paymentExpiresAt,
     List<EvidenceCargo>? cargoItems,
     int? cargoFee,
     int? originalTicketSubtotal,
@@ -649,6 +659,8 @@ class TicketModel extends Equatable {
       pickupSnapshot: pickupSnapshot ?? this.pickupSnapshot,
       dropoffSnapshot: dropoffSnapshot ?? this.dropoffSnapshot,
       departureAt: departureAt ?? this.departureAt,
+      createdAt: createdAt ?? this.createdAt,
+      paymentExpiresAt: paymentExpiresAt ?? this.paymentExpiresAt,
       cargoItems: cargoItems ?? this.cargoItems,
       cargoFee: cargoFee ?? this.cargoFee,
       originalTicketSubtotal:
@@ -691,6 +703,18 @@ class TicketModel extends Equatable {
       : dropoffSnapshot == null
       ? trip.arrivalTime
       : '—';
+
+  /// Effective payment deadline (explicit deadline or createdAt + 10 min).
+  DateTime? get effectivePaymentExpiresAt =>
+      paymentExpiresAt ?? createdAt?.add(const Duration(minutes: 10));
+
+  /// Remaining hold/payment time before the unpaid booking expires.
+  Duration get remainingPaymentTime {
+    final deadline = effectivePaymentExpiresAt;
+    if (deadline == null) return Duration.zero;
+    final diff = deadline.difference(DateTime.now());
+    return diff.isNegative ? Duration.zero : diff;
+  }
 
   /// A reserved seat (DA_DAT) is created before payment. Only authoritative
   /// booking AND order settlement permits a boarding credential.
@@ -764,6 +788,12 @@ class TicketModel extends Equatable {
     return diff.inMinutes / 60.0;
   }
 
+  /// Whether the scheduled departure time has been reached or passed.
+  bool get hasDeparted {
+    final dep = departureDateTime;
+    return dep != null && !dep.isAfter(DateTime.now());
+  }
+
   /// Cancellation permitted per backend quote, or if hoursUntilDeparture >= 2.5
   bool get canCancel {
     if (status != TicketStatus.upcoming) return false;
@@ -810,6 +840,8 @@ class TicketModel extends Equatable {
     pickupSnapshot,
     dropoffSnapshot,
     departureAt,
+    createdAt,
+    paymentExpiresAt,
     cargoItems,
     cargoFee,
     cargoWaybillCode,

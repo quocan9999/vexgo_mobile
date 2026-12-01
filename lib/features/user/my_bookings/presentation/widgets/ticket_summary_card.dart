@@ -149,9 +149,16 @@ class TicketSummaryCard extends StatelessWidget {
 
     switch (ticket.status) {
       case TicketStatus.upcoming:
-        bg = DiscoveryColors.primaryLight;
-        text = DiscoveryColors.primary;
-        label = LocaleController.strings.uiUpcoming;
+        final departed = ticket.hasDeparted;
+        bg = departed
+            ? DiscoveryColors.warningLight
+            : DiscoveryColors.primaryLight;
+        text = departed
+            ? DiscoveryColors.warningDark
+            : DiscoveryColors.primary;
+        label = departed
+            ? LocaleController.strings.uiDeparted
+            : LocaleController.strings.uiNotDeparted;
         break;
       case TicketStatus.completed:
         bg = DiscoveryColors.successLight;

@@ -55,7 +55,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     context.read<NotificationBloc>().add(MarkNotificationAsReadEvent(item.id));
     if (item.ticketId == null) {
       if (item.ticketCode != null || item.bookingId != null) {
-        context.push('/my-tickets');
+        context.go('/my-tickets');
       }
       return;
     }

@@ -7,6 +7,7 @@ import 'package:vexgo_app/data/repositories/trip_repository.dart';
 import '../../bloc/trip_detail_cubit.dart';
 import 'package:vexgo_app/core/constants/app_dimensions.dart';
 import 'package:vexgo_app/core/utils/currency_formatter.dart';
+import 'package:vexgo_app/core/widgets/operator_reviews_sheet.dart';
 import 'package:vexgo_app/core/widgets/rating_badge.dart';
 import 'package:vexgo_app/data/models/trip_model.dart';
 
@@ -249,6 +250,20 @@ class _TripDetailContent extends StatelessWidget {
                               RatingBadge(
                                 rating: trip.rating!,
                                 reviewCount: trip.reviewCount,
+                                showChevron: true,
+                                onTap: () => OperatorReviewsSheet.show(
+                                  context,
+                                  busCompanyId: int.tryParse(trip.operatorId),
+                                  tripId: int.tryParse(trip.id),
+                                  operatorName: trip.operatorName,
+                                  initialRating: trip.rating,
+                                  initialReviewsCount: trip.reviewCount,
+                                  routeLabel:
+                                      trip.fromCityName.isNotEmpty &&
+                                          trip.toCityName.isNotEmpty
+                                      ? '${trip.fromCityName} - ${trip.toCityName}'
+                                      : null,
+                                ),
                               ),
                             Text(
                               '• ${trip.vehicleType}',

@@ -567,7 +567,7 @@
   "uiSignInToViewAllTickets": "Đăng nhập để xem tất cả vé",
   "uiEnterTicketCodeVxgOrPhoneNumber": "Nhập mã vé (VXG-...) hoặc SĐT tra cứu...",
   "uiClearSearch": "Xóa tìm kiếm",
-  "uiUpcoming": "Sắp đi",
+  "uiUpcoming": "Chưa đi",
   "uiPastTrips": "Đã đi",
   "uiUnableToLoadTickets": "Không thể tải danh sách vé",
   "uiAnErrorOccurredWhileLoadingDataTryAgain": "Đã xảy ra lỗi trong quá trình tải dữ liệu. Vui lòng thử lại.",
@@ -3385,5 +3385,57 @@
     }
   },
   "uiHeightCm": "Cao (cm)",
-  "uiSelectPickUpPoint": "Chọn điểm đón"
+  "uiSelectPickUpPoint": "Chọn điểm đón",
+  "uiOperatorReviews": "Đánh giá nhà xe",
+  "uiViewOperatorReviews": "Xem đánh giá nhà xe",
+  "uiReviewsCountSummary": "{p0} đánh giá",
+  "@uiReviewsCountSummary": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiReviewsWithComments": "Có bình luận ({p0})",
+  "@uiReviewsWithComments": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiLowRatings12Stars": "1–2 sao",
+  "uiSortNewest": "Mới nhất",
+  "uiSortOldest": "Cũ nhất",
+  "uiSortHighestRating": "Điểm cao nhất",
+  "uiSortLowestRating": "Điểm thấp nhất",
+  "uiNoReviewsYet": "Nhà xe chưa có đánh giá nào.",
+  "uiNoMatchingReviews": "Không có đánh giá phù hợp bộ lọc.",
+  "uiResetReviewFilters": "Xóa bộ lọc",
+  "uiOperatorReply": "Phản hồi từ {p0}",
+  "@uiOperatorReply": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "uiUnableToLoadReviews": "Không thể tải danh sách đánh giá.",
+  "uiVexgoCustomerFallback": "Khách hàng VexGo",
+  "uiNotDeparted": "Chưa khởi hành",
+  "uiDeparted": "Đã khởi hành",
+  "uiUnpaidTicketCancelNotice": "Vé chưa thanh toán. Hủy vé sẽ giải phóng chỗ và không phát sinh phí hủy hay hoàn tiền.",
+  "uiUnpaidTicketCancelAgree": "Tôi đồng ý hủy vé chưa thanh toán này.",
+  "uiPayNow": "Thanh toán ngay",
+  "uiRemainingHoldTime": "Thời gian giữ vé còn lại: {time}",
+  "@uiRemainingHoldTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "uiHoldTimeExpiredRefreshing": "Hết thời gian giữ vé. Đang cập nhật trạng thái...",
+  "uiCheckPayment": "Kiểm tra thanh toán",
+  "uiPaymentNotConfirmedYet": "Chưa ghi nhận thanh toán. Nếu bạn vừa chuyển khoản, vui lòng đợi vài giây rồi kiểm tra lại."
 }

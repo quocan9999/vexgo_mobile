@@ -30,7 +30,7 @@ class ServiceCategoryTabs extends StatelessWidget {
                   child: InkWell(
                     onTap: () {
                       if (service == ServiceType.ticketLookup) {
-                        context.push('/my-tickets');
+                        context.go('/my-tickets');
                         return;
                       }
                       if (service == ServiceType.cargo) {

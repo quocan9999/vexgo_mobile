@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:vexgo_app/core/localization/client_labels.dart';
 import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ import 'package:vexgo_app/features/user/my_bookings/presentation/widgets/boardin
 import 'package:vexgo_app/features/user/my_bookings/presentation/widgets/cancel_ticket_sheet.dart';
 import 'package:vexgo_app/features/user/my_bookings/presentation/widgets/review_bottom_sheet.dart';
 import 'package:vexgo_app/features/user/my_bookings/presentation/widgets/ticket_cargo_section.dart';
+import 'package:vexgo_app/features/user/my_bookings/presentation/widgets/unpaid_ticket_payment_sheet.dart';
 import '../../bloc/ticket_read_cubit.dart';
 
 class TicketDetailScreen extends StatefulWidget {
@@ -428,6 +430,30 @@ class _TicketDetailContent extends StatelessWidget {
 
             const SizedBox(height: AppDimensions.base),
 
+            // Unpaid ticket countdown + Pay now action
+            if (ticket.status == TicketStatus.upcoming &&
+                !ticket.isPaid &&
+                canManage &&
+                ticket.bookingId != null &&
+                ticket.effectivePaymentExpiresAt != null) ...[
+              _UnpaidHoldCountdownCard(
+                ticket: ticket,
+                onExpired: () => context.read<TicketReadCubit>().refresh(),
+                onPayNow: () async {
+                  final paid = await UnpaidTicketPaymentSheet.show(
+                    context,
+                    ticket,
+                    context.read<MyTicketsBloc>().bookingRepository,
+                  );
+                  if (!context.mounted) return;
+                  if (paid == true) {
+                    context.read<TicketReadCubit>().refresh();
+                  }
+                },
+              ),
+              const SizedBox(height: AppDimensions.base),
+            ],
+
             // Bottom Action buttons depending on ticket status
             if (ticket.status == TicketStatus.upcoming && canManage) ...[
               LayoutBuilder(
@@ -443,7 +469,7 @@ class _TicketDetailContent extends StatelessWidget {
                             color: Colors.white,
                             size: 18,
                           ),
-                          onPressed: () => context.go('/search-trips'),
+                          onPressed: () => context.push('/search-trips'),
                         ),
                         const SizedBox(height: AppDimensions.sm),
                         CustomButton(
@@ -489,7 +515,7 @@ class _TicketDetailContent extends StatelessWidget {
                             color: Colors.white,
                             size: 18,
                           ),
-                          onPressed: () => context.go('/search-trips'),
+                          onPressed: () => context.push('/search-trips'),
                         ),
                       ),
                     ],
@@ -541,7 +567,7 @@ class _TicketDetailContent extends StatelessWidget {
                         color: Colors.white,
                         size: 18,
                       ),
-                      onPressed: () => context.go('/search-trips'),
+                      onPressed: () => context.push('/search-trips'),
                     ),
                   ],
                 ),
@@ -588,13 +614,146 @@ class _TicketDetailContent extends StatelessWidget {
               const SizedBox(height: AppDimensions.sm),
               CustomButton(
                 text: context.l10n.uiFindANewTicket,
-                onPressed: () => context.go('/search-trips'),
+                onPressed: () => context.push('/search-trips'),
               ),
             ],
 
             const SizedBox(height: AppDimensions.xl),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _UnpaidHoldCountdownCard extends StatefulWidget {
+  final TicketModel ticket;
+  final VoidCallback onPayNow;
+  final VoidCallback onExpired;
+
+  const _UnpaidHoldCountdownCard({
+    required this.ticket,
+    required this.onPayNow,
+    required this.onExpired,
+  });
+
+  @override
+  State<_UnpaidHoldCountdownCard> createState() =>
+      _UnpaidHoldCountdownCardState();
+}
+
+class _UnpaidHoldCountdownCardState extends State<_UnpaidHoldCountdownCard> {
+  Timer? _timer;
+  late Duration _remaining;
+  bool _expiredTriggered = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _remaining = widget.ticket.remainingPaymentTime;
+    if (_remaining > Duration.zero) {
+      _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+        if (!mounted) return;
+        final next = widget.ticket.remainingPaymentTime;
+        setState(() => _remaining = next);
+        if (next == Duration.zero) {
+          _timer?.cancel();
+          if (!_expiredTriggered) {
+            _expiredTriggered = true;
+            widget.onExpired();
+          }
+        }
+      });
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_expiredTriggered) {
+          _expiredTriggered = true;
+          widget.onExpired();
+        }
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(_UnpaidHoldCountdownCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.ticket.id != widget.ticket.id ||
+        oldWidget.ticket.effectivePaymentExpiresAt !=
+            widget.ticket.effectivePaymentExpiresAt) {
+      _expiredTriggered = false;
+      _remaining = widget.ticket.remainingPaymentTime;
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  String _format(Duration d) {
+    final m = d.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final s = d.inSeconds.remainder(60).toString().padLeft(2, '0');
+    return '$m:$s';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isExpired = _remaining == Duration.zero;
+    return Container(
+      padding: const EdgeInsets.all(AppDimensions.base),
+      decoration: BoxDecoration(
+        color: isExpired
+            ? DiscoveryColors.errorLight
+            : DiscoveryColors.warningLight,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isExpired
+              ? DiscoveryColors.error.withValues(alpha: 0.35)
+              : DiscoveryColors.warningDark.withValues(alpha: 0.3),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.timer_outlined,
+                size: 20,
+                color: isExpired
+                    ? DiscoveryColors.errorDark
+                    : DiscoveryColors.warningDark,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isExpired
+                      ? context.l10n.uiHoldTimeExpiredRefreshing
+                      : context.l10n.uiRemainingHoldTime(_format(_remaining)),
+                  style: DiscoveryTextStyles.bodyMedium.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: isExpired
+                        ? DiscoveryColors.errorDark
+                        : DiscoveryColors.warningDark,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          if (!isExpired) ...[
+            const SizedBox(height: AppDimensions.sm),
+            CustomButton(
+              text: context.l10n.uiPayNow,
+              prefixIcon: const Icon(
+                Icons.qr_code_scanner_rounded,
+                color: Colors.white,
+                size: 18,
+              ),
+              onPressed: widget.onPayNow,
+            ),
+          ],
+        ],
       ),
     );
   }

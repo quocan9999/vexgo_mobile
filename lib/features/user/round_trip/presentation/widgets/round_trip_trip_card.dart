@@ -3,6 +3,7 @@ import 'package:vexgo_app/core/localization/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:vexgo_app/core/design/discovery_theme.dart';
 import 'package:vexgo_app/core/utils/currency_formatter.dart';
+import 'package:vexgo_app/core/widgets/operator_reviews_sheet.dart';
 import 'package:vexgo_app/core/widgets/rating_badge.dart';
 import 'package:vexgo_app/data/models/trip_model.dart';
 import 'package:vexgo_app/features/user/search_trips/presentation/widgets/trip_detail_sheet.dart';
@@ -130,6 +131,20 @@ class RoundTripTripCard extends StatelessWidget {
               child: RatingBadge(
                 rating: trip.rating!,
                 reviewCount: trip.reviewCount,
+                showChevron: true,
+                onTap: () => OperatorReviewsSheet.show(
+                  context,
+                  busCompanyId: int.tryParse(trip.operatorId),
+                  tripId: int.tryParse(trip.id),
+                  operatorName: trip.operatorName,
+                  initialRating: trip.rating,
+                  initialReviewsCount: trip.reviewCount,
+                  routeLabel:
+                      trip.fromCityName.isNotEmpty &&
+                          trip.toCityName.isNotEmpty
+                      ? '${trip.fromCityName} - ${trip.toCityName}'
+                      : null,
+                ),
               ),
             ),
 

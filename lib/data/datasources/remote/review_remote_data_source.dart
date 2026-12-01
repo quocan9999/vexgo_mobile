@@ -19,6 +19,10 @@ abstract class ReviewRemoteDataSource {
   }) => throw UnsupportedError('Review update is unavailable');
   Future<void> deleteReview({required int reviewId, required int tripId}) =>
       throw UnsupportedError('Review delete is unavailable');
+  Future<OperatorReviewsSummary> getBusCompanyReviews(int busCompanyId) =>
+      throw UnsupportedError('Bus company reviews read is unavailable');
+  Future<OperatorReviewsSummary> getTripReviews(int tripId) =>
+      throw UnsupportedError('Trip reviews read is unavailable');
 }
 
 class ReviewRemoteDataSourceImpl implements ReviewRemoteDataSource {
@@ -158,5 +162,39 @@ class ReviewRemoteDataSourceImpl implements ReviewRemoteDataSource {
     if (mine.any((r) => r.reviewId == reviewId || r.tripId == tripId)) {
       throw const FormatException('Đánh giá vẫn tồn tại sau yêu cầu xóa.');
     }
+  }
+
+  @override
+  Future<OperatorReviewsSummary> getBusCompanyReviews(int busCompanyId) async {
+    if (busCompanyId <= 0) {
+      throw ArgumentError('Mã nhà xe không hợp lệ.');
+    }
+    final data = _data(
+      await client.get(
+        '${ApiConfig.reviews}/bus-companies/$busCompanyId',
+        requiresAuth: false,
+      ),
+    );
+    if (data is! Map) {
+      throw const FormatException('Dữ liệu đánh giá nhà xe chưa hợp lệ.');
+    }
+    return OperatorReviewsSummary.fromJson(Map<String, dynamic>.from(data));
+  }
+
+  @override
+  Future<OperatorReviewsSummary> getTripReviews(int tripId) async {
+    if (tripId <= 0) {
+      throw ArgumentError('Mã chuyến xe không hợp lệ.');
+    }
+    final data = _data(
+      await client.get(
+        '${ApiConfig.reviews}/trips/$tripId',
+        requiresAuth: false,
+      ),
+    );
+    if (data is! Map) {
+      throw const FormatException('Dữ liệu đánh giá chuyến xe chưa hợp lệ.');
+    }
+    return OperatorReviewsSummary.fromJson(Map<String, dynamic>.from(data));
   }
 }

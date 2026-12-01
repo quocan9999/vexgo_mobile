@@ -809,9 +809,16 @@ class _BoardingPassCardState extends State<BoardingPassCard> {
 
     switch (ticket.status) {
       case TicketStatus.upcoming:
-        bg = DiscoveryColors.primaryLight;
-        text = DiscoveryColors.primary;
-        label = context.l10n.uiUpcoming;
+        final departed = ticket.hasDeparted;
+        bg = departed
+            ? DiscoveryColors.warningLight
+            : DiscoveryColors.primaryLight;
+        text = departed
+            ? DiscoveryColors.warningDark
+            : DiscoveryColors.primary;
+        label = departed
+            ? context.l10n.uiDeparted
+            : context.l10n.uiNotDeparted;
         break;
       case TicketStatus.completed:
         bg = DiscoveryColors.successLight;

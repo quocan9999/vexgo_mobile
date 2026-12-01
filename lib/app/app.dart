@@ -7,8 +7,10 @@ import '../features/user/notification/bloc/notification_event.dart';
 import 'package:flutter/material.dart';
 import '../data/repositories/ai_chatbot_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../core/network/api_client.dart';
 import '../core/network/api_config.dart';
 import '../core/theme/app_theme.dart';
+import '../data/datasources/remote/review_remote_data_source.dart';
 import '../data/repositories/auth_repository.dart';
 import '../data/repositories/booking_repository.dart';
 import '../data/repositories/booking_receipt_repository.dart';
@@ -72,6 +74,9 @@ class VexGoApp extends StatelessWidget {
           create: (context) => RealLuggageRepository(
             cargoRepository: context.read<CargoRepository>(),
           ),
+        ),
+        RepositoryProvider<ReviewRemoteDataSource>(
+          create: (_) => ReviewRemoteDataSourceImpl(client: ApiClient()),
         ),
       ],
       child: MultiBlocProvider(
